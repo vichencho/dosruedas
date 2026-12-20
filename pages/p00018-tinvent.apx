@@ -1,0 +1,2035 @@
+page 18 (
+    name: Tinvent
+    alias: TINVENT
+    title: Detalles Producto Inventario
+    pageGroup: @administration
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 900
+        maxWidth: 1200
+        chained: false
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            // Define los items que deseas controlar
+            var item_PR1 = $('#P18_INVENT_PR1'); 
+            var item_PR2 = $('#P18_INVENT_PR2'); 
+            var item_PR1 = $('#P18_INVENT_PR1'); 
+            var item_PR1_PCT = $('#P18_INVENT_PR1_PCT'); 
+            var item_PR2_PCT = $('#P18_INVENT_PR2_PCT'); 
+            var item_PR3_PCT = $('#P18_INVENT_PR3_PCT'); 
+            //
+            /*
+            // Obtener el valores para evaluar si Gerente Edita producto Venta Moto
+            var user_puede_ver_prod = apex.item("P18_USER_PUEDE_VER_PROD").getValue();
+            //
+            
+            // Si restringe campos para Venta Motos no Gerente
+            if (user_puede_ver_prod === 'N') {
+            
+                // Define los items a poner en solo lectura
+                var readOnlyItems = [
+                    $('#P18_INVENT_PR1')  
+                  , $('#P18_INVENT_PR2')  
+                  , $('#P18_INVENT_PR3')  
+                  , $('#P18_INVENT_ENVENTA')  
+                  , $('#P18_INVENT_APARTADO')  
+                  , $('#P18_INVENT_ENTRASLADO')  
+                  , $('#P18_INVENT_CONSIGNADOS')          
+                ];
+                //
+            
+                readOnlyItems.forEach(function(item) {
+                        // Establecer como solo lectura
+                        item.prop('readonly', true);  
+                        // Opcionalmente, puedes añadir una clase CSS para indicar visualmente el solo lectura
+                        item.addClass('apex-item-readonly');
+                });
+            }
+            //
+            */
+            //
+            // Obtener el valor seleccionado de aplica_gananciaespvp
+            var aplica_gananciaespvp = apex.item("P41_INVENT_APLICA_GANANCIAESPVP").getValue();
+            
+            // Ocultar todos inicialmente
+            //apex.item("P41_FRACCION_USD").hide();
+            //apex.item("P41_FRACCION_VES").hide();
+            
+            // Mostrar según la selección
+            if (aplica_gananciaespvp === 'S') {
+                apex.item("P41_GANANCIAESPVP").show();
+                apex.item("P41_INVENT_CONSIGNADOS").show();
+            } else {
+                apex.item("P41_GANANCIAESPVP").hide();
+                apex.item("P41_INVENT_CONSIGNADOS").hide();
+            }
+            ```
+    }
+    security {
+        authorizationScheme: @drm-rol-inventario-admin
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region inventario-sedes (
+        name: Inventario-Sedes
+        type: form
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT invent_id
+                     , invent_tproducto
+                     , invent_tproducto producto_producto
+                     , invent_tsede
+                     , invent_pcosto
+                     , invent_enventa
+                     , invent_apartado
+                     , invent_entraslado
+                     , invent_consignados
+                     , invent_pr1
+                     , invent_pr2
+                     , invent_pr3
+                     , invent_existencia
+                     , invent_promocion
+                     , invent_aplica_dctoven_ves
+                     , invent_aplica_dctoven_usd
+                     , invent_aplica_gananciaespvp
+                     , created
+                     , created_by
+                     , updated
+                     , updated_by  
+                  FROM drm_tinvent
+                ```
+        }
+        layout {
+            sequence: 25
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                update
+                delete
+            ]
+        }
+    )
+
+    pageItem P18_CREATED (
+        type: displayOnly
+        label {
+            label: Creado el
+            alignment: left
+        }
+        layout {
+            sequence: 230
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: CREATED
+            dataType: date
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    pageItem P18_CREATED_BY (
+        type: displayOnly
+        label {
+            label: Creado por
+            alignment: left
+        }
+        layout {
+            sequence: 240
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: CREATED_BY
+            dataType: varchar2
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    pageItem P18_INVENT_APARTADO (
+        type: numberField
+        label {
+            label: Apartados
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 150
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_APARTADO
+            dataType: number
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_APLICA_DCTOVEN_USD (
+        type: selectList
+        label {
+            label: Aplica Dscto USD
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @drm-activo-lov
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 60
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_APLICA_DCTOVEN_USD
+            dataType: varchar2
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        security {
+            authorizationScheme: @drm-rol-superadmin
+        }
+    )
+
+    pageItem P18_INVENT_APLICA_DCTOVEN_VES (
+        type: selectList
+        label {
+            label: Aplica Dscto VES
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @drm-activo-lov
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 50
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_APLICA_DCTOVEN_VES
+            dataType: varchar2
+        }
+        security {
+            authorizationScheme: @drm-rol-superadmin
+        }
+    )
+
+    pageItem P18_INVENT_APLICA_GANANCIAESPVP (
+        type: selectList
+        label {
+            label: Aplica Ganancia=PVP
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @drm-activo-lov
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 70
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_APLICA_GANANCIAESPVP
+            dataType: varchar2
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+        help {
+            helpText: Puede setearse en 'Sí' para permitir al vendedor si desea el comportamiento de hacer que el Precio de Venta sea la ganancia. Esto normalmente aplicado cuando el artículo a vender es a consignción o con otro objetivo.
+        }
+    )
+
+    pageItem P18_INVENT_CONSIGNADOS (
+        type: numberField
+        label {
+            label: Consignados
+            alignment: left
+        }
+        layout {
+            sequence: 140
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_CONSIGNADOS
+            dataType: number
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_ENTRASLADO (
+        type: numberField
+        label {
+            label: En Traslado
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 160
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_ENTRASLADO
+            dataType: number
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_ENVENTA (
+        type: numberField
+        label {
+            label: En Venta
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 130
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 9999999990
+            width: 30
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_ENVENTA
+            dataType: number
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_EXISTENCIA (
+        type: numberField
+        label {
+            label: Existencia
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 120
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            valueRequired: true
+            maxLength: 255
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_EXISTENCIA
+            dataType: number
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Depositario(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_ID (
+        type: hidden
+        layout {
+            sequence: 80
+            region: @inventario-sedes
+            slot: regionBody
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_ID
+            dataType: number
+            primaryKey: true
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P18_INVENT_PCOSTO (
+        type: numberField
+        label {
+            label: Precio de Costo (USD)
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 110
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G990D00
+            width: 32
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_PCOSTO
+            dataType: number
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Depositario(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_PR1 (
+        type: numberField
+        label {
+            label: PVP Normal (USD)
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 170
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G990D00
+            width: 32
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_PR1
+            dataType: number
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Depositario(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_PR1_PCT (
+        type: numberField
+        label {
+            label: % Ganancia(Normal)
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 200
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G990D00
+            width: 30
+        }
+        sessionState {
+            storage: request
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Depositario(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_PR2 (
+        type: numberField
+        label {
+            label: PVP Mayorista (USD)
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 180
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G990D00
+            width: 32
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_PR2
+            dataType: number
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    pageItem P18_INVENT_PR2_PCT (
+        type: numberField
+        label {
+            label: % Ganancia(Mayorista)
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 210
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G990D00
+            width: 30
+        }
+        sessionState {
+            storage: request
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    pageItem P18_INVENT_PR3 (
+        type: numberField
+        label {
+            label: PVP Especial/Promoción (USD)
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 190
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G990D00
+            width: 32
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_PR3
+            dataType: number
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_PR3_PCT (
+        type: numberField
+        label {
+            label: % Ganancia(Promoción)
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 220
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G990D00
+            width: 30
+        }
+        sessionState {
+            storage: request
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN
+                    CASE WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) OR
+                              DRM_QSYSAPP.Is_Super_Cajero(v('APP_USER'))
+                            THEN 
+                            RETURN FALSE;
+                         ELSE
+                            RETURN TRUE;
+                    END CASE;
+                END;
+                ```
+        }
+        security {
+            authorizationScheme: @drm-rol-inventario-admin
+        }
+    )
+
+    pageItem P18_INVENT_PROMOCION (
+        type: selectList
+        label {
+            label: En Promoción ?
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @drm-activo-lov
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 30
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_PROMOCION
+            dataType: varchar2
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    pageItem P18_INVENT_TPRODUCTO (
+        type: numberField
+        label {
+            label: ID Producto
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 90
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            columnSpan: 2
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_TPRODUCTO
+            dataType: number
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P18_INVENT_TSEDE (
+        type: selectList
+        label {
+            label: Sede
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @drm-tsede-sede-por-rol-cerrado
+            displayExtraValues: false
+            nullDisplayValue: - Seleccione Sede -
+            nullReturnValue: NULL
+        }
+        layout {
+            sequence: 20
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: INVENT_TSEDE
+            dataType: number
+        }
+        readOnly {
+            type: itemIsNotNull
+            item: P18_INVENT_TSEDE
+        }
+    )
+
+    pageItem P18_PRODUCTO_PRODUCTO (
+        type: selectList
+        label {
+            label: Producto Producto
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @drm-tproducto-producto-marca
+        }
+        layout {
+            sequence: 100
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: PRODUCTO_PRODUCTO
+            dataType: number
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P18_UPDATED (
+        type: displayOnly
+        label {
+            label: Actualizado el
+            alignment: left
+        }
+        layout {
+            sequence: 250
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: UPDATED
+            dataType: timestamp
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    pageItem P18_UPDATED_BY (
+        type: displayOnly
+        label {
+            label: Actualizado por
+            alignment: left
+        }
+        layout {
+            sequence: 260
+            region: @inventario-sedes
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @inventario-sedes
+            column: UPDATED_BY
+            dataType: varchar2
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    button audit (
+        buttonName: AUDIT
+        label: Auditoría
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 10062
+                items: {
+                    P10062_IDTABLA_IN: &P18_INVENT_ID.
+                }
+                clearCache: 10062
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancelar
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--warning
+            ]
+        }
+        behavior {
+            action: triggerAction
+        }
+
+        triggerAction native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Crear
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--success
+            ]
+        }
+        behavior {
+            action: triggerAction
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P18_INVENT_ID
+        }
+
+        triggerAction native-dialog-close (
+            action: closeDialog
+            execution {
+                sequence: 30
+            }
+        )
+
+        triggerAction native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    BEGIN
+                        INSERT INTO drm_tinvent ( invent_tproducto
+                                                , invent_tsede
+                                                , invent_pcosto
+                                                , invent_pr1
+                                                , invent_pr2
+                                                , invent_pr3
+                                                , invent_existencia
+                                                , invent_promocion
+                                                , invent_aplica_dctoven_ves
+                                                , invent_aplica_dctoven_usd
+                                                , invent_aplica_gananciaespvp
+                                                , invent_consignados
+                        ) VALUES ( :P18_INVENT_TPRODUCTO
+                                 , :P18_INVENT_TSEDE 
+                                 , :P18_INVENT_PCOSTO
+                                 , :P18_INVENT_PR1
+                                 , :P18_INVENT_PR2
+                                 , :P18_INVENT_PR3
+                                 , :P18_INVENT_EXISTENCIA
+                                 , :P18_INVENT_PROMOCION
+                                 , :P18_INVENT_APLICA_DCTOVEN_VES
+                                 , :P18_INVENT_APLICA_DCTOVEN_USD
+                                 , :P18_INVENT_APLICA_GANANCIAESPVP
+                                 , :P18_INVENT_CONSIGNADOS
+                        );
+                    END;
+                    --
+                    -- P18_INVENT_TPRODUCTO, P18_INVENT_TSEDE, P18_INVENT_PCOSTO, P18_INVENT_PR1, P18_INVENT_PR2, P18_INVENT_PR3, P18_INVENT_EXISTENCIA, P18_INVENT_PROMOCION, P18_INVENT_APLICA_DCTOVEN_VES, P18_INVENT_APLICA_DCTOVEN_USD, P18_INVENT_APLICA_GANANCIAESPVP, P18_INVENT_CONSIGNADOS
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_TPRODUCTO
+                    " P18_INVENT_TSEDE"
+                    " P18_INVENT_PCOSTO"
+                    " P18_INVENT_PR1"
+                    " P18_INVENT_PR2"
+                    " P18_INVENT_PR3"
+                    " P18_INVENT_EXISTENCIA"
+                    " P18_INVENT_PROMOCION"
+                    " P18_INVENT_APLICA_DCTOVEN_VES"
+                    " P18_INVENT_APLICA_DCTOVEN_USD"
+                    " P18_INVENT_APLICA_GANANCIAESPVP"
+                    " P18_INVENT_CONSIGNADOS"
+                ]
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Aplicar Cambios
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--success
+            ]
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P18_INVENT_ID
+        }
+    )
+
+    dynamicAction recalcula-pct-pr (
+        name: Recalcula PCT PR1
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P18_INVENT_PR1
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_costo    NUMBER := NVL(TO_NUMBER(:P18_INVENT_PCOSTO, '999G999G999G990D00'), 0);
+                        v_venta    NUMBER := TO_NUMBER(:P18_INVENT_PR1, '999G999G999G990D00');
+                        v_pct      NUMBER;
+                    BEGIN
+                        IF v_costo > 0 THEN
+                            -- Fórmula estándar
+                            v_pct := ROUND(((v_venta - v_costo)  * 100 ) / v_costo, 2);
+                        ELSIF v_costo = 0 AND v_venta > 0 THEN
+                            -- Interpretación: Si el costo e s 0, la ganancia es "total"
+                            -- Puedes asignar NULL o 100 según tu política contable
+                            v_pct := 100; 
+                        ELSE
+                            v_pct := 0;
+                        END IF;
+                        --
+                        RETURN v_pct;
+                        --
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_PR1
+                    " P18_INVENT_PCOSTO"
+                ]
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P18_INVENT_PR1_PCT
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction recalcula-pct-pr-2 (
+        name: Recalcula PCT PR2
+        execution {
+            sequence: 70
+        }
+        when {
+            selectionType: items
+            items: P18_INVENT_PR2
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_costo    NUMBER := NVL(TO_NUMBER(:P18_INVENT_PCOSTO, '999G999G999G990D00'), 0);
+                        v_venta    NUMBER := TO_NUMBER(:P18_INVENT_PR2, '999G999G999G990D00');
+                        v_pct      NUMBER;
+                    BEGIN
+                        IF v_costo > 0 THEN
+                            -- Fórmula estándar
+                            v_pct := ((v_venta - v_costo) / v_costo) * 100;
+                        ELSIF v_costo = 0 AND v_venta > 0 THEN
+                            -- Interpretación: Si el costo es 0, la ganancia es "total"
+                            -- Puedes asignar NULL o 100 según tu política contable
+                            v_pct := 100; 
+                        ELSE
+                            v_pct := 0;
+                        END IF;
+                        --
+                        RETURN v_pct;
+                        --
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_PR2
+                    " P18_INVENT_PCOSTO"
+                ]
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P18_INVENT_PR2_PCT
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction recalcula-pct-pr-3 (
+        name: Recalcula PCT PR3
+        execution {
+            sequence: 80
+        }
+        when {
+            selectionType: items
+            items: P18_INVENT_PR3
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_costo    NUMBER := NVL(TO_NUMBER(:P18_INVENT_PCOSTO, '999G999G999G990D00'), 0);
+                        v_venta    NUMBER := TO_NUMBER(:P18_INVENT_PR3, '999G999G999G990D00');
+                        v_pct      NUMBER;
+                    BEGIN
+                        IF v_costo > 0 THEN
+                            -- Fórmula estándar
+                            v_pct := ((v_venta - v_costo) / v_costo) * 100;
+                        ELSIF v_costo = 0 AND v_venta > 0 THEN
+                            -- Interpretación: Si el costo es 0, la ganancia es "total"
+                            -- Puedes asignar NULL o 100 según tu política contable
+                            v_pct := 100; 
+                        ELSE
+                            v_pct := 0;
+                        END IF;
+                        --
+                        RETURN v_pct;
+                        --
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_PR3
+                    " P18_INVENT_PCOSTO"
+                ]
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P18_INVENT_PR3_PCT
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction recalcula-pvp-especial (
+        name: Recalcula PVP Especial
+        execution {
+            sequence: 100
+        }
+        when {
+            selectionType: items
+            items: P18_INVENT_PR3_PCT
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P18_INVENT_PR3_PCT
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_costo    NUMBER := NVL(TO_NUMBER(:P18_INVENT_PCOSTO, '999G999G999G990D00'), 0);
+                        v_pct      NUMBER := TO_NUMBER(:P18_INVENT_PR3_PCT, '999G999G999G990D00');
+                        v_venta    NUMBER;
+                    BEGIN
+                        IF v_costo > 0 THEN
+                            -- Fórmula: Precio Venta = Costo * (1 + %Ganancia/100)
+                            v_venta := v_costo * (1 + (v_pct / 100));
+                        ELSE
+                            -- Si el costo es 0, el sistema no puede "adivinar" el precio 
+                            -- basándose en un porcentaje. Se suele dejar en 0 o mantener el precio actual.
+                            v_venta := TO_NUMBER(:P18_INVENT_PR3, '999G999G999G990D00'); 
+                        END IF;
+                        --
+                        RETURN v_venta;
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_PR3_PCT
+                    " P18_INVENT_PCOSTO"
+                ]
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P18_INVENT_PR3
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction recalcula-pvp-mayorista (
+        name: Recalcula PVP Mayorista
+        execution {
+            sequence: 90
+        }
+        when {
+            selectionType: items
+            items: P18_INVENT_PR2_PCT
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P18_INVENT_PR2_PCT
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_costo    NUMBER := NVL(TO_NUMBER(:P18_INVENT_PCOSTO, '999G999G999G990D00'), 0);
+                        v_pct      NUMBER := TO_NUMBER(:P18_INVENT_PR2_PCT, '999G999G999G990D00');
+                        v_venta    NUMBER;
+                    BEGIN
+                        IF v_costo > 0 THEN
+                            -- Fórmula: Precio Venta = Costo * (1 + %Ganancia/100)
+                            v_venta := v_costo * (1 + (v_pct / 100));
+                        ELSE
+                            -- Si el costo es 0, el sistema no puede "adivinar" el precio 
+                            -- basándose en un porcentaje. Se suele dejar en 0 o mantener el precio actual.
+                            v_venta := TO_NUMBER(:P18_INVENT_PR2, '999G999G999G990D00'); 
+                        END IF;
+                        --
+                        RETURN v_venta;
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_PR2_PCT
+                    " P18_INVENT_PCOSTO"
+                ]
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P18_INVENT_PR2
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction recalcula-pvp-normal (
+        name: Recalcula PVP Normal
+        execution {
+            sequence: 60
+        }
+        when {
+            selectionType: items
+            items: P18_INVENT_PR1_PCT
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P18_INVENT_PR1_PCT
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_costo    NUMBER := NVL(TO_NUMBER(:P18_INVENT_PCOSTO, '999G999G999G990D00'), 0);
+                        v_pct      NUMBER := TO_NUMBER(:P18_INVENT_PR1_PCT, '999G999G999G990D00');
+                        v_pventa    NUMBER;
+                    BEGIN
+                        IF v_costo > 0 THEN
+                            -- Fórmula: Precio Venta = Costo * (1 + %Ganancia/100)
+                            v_pventa := v_costo * (1 + (v_pct / 100));
+                        ELSE
+                            -- Si el costo es 0, el sistema no puede "adivinar" el precio 
+                            -- basándose en un porcentaje. Se suele dejar en 0 o mantener el precio actual.
+                            v_pventa := TO_NUMBER(:P18_INVENT_PR1, '999G999G999G990D00'); 
+                        END IF;
+                        --
+                        RETURN v_pventa;
+                        --
+                    END;
+                    
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_PR1_PCT
+                    " P18_INVENT_PCOSTO"
+                ]
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P18_INVENT_PR1
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction recalcula-pvp-todos (
+        name: Recalcula PVP Todos
+        execution {
+            sequence: 50
+        }
+        when {
+            selectionType: items
+            items: P18_INVENT_PCOSTO
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_costo    NUMBER := NVL(TO_NUMBER(:P18_INVENT_PCOSTO, '999G999G999G990D00'), 0);
+                        v_venta    NUMBER := TO_NUMBER(:P18_INVENT_PR1, '999G999G999G990D00');
+                        v_pct      NUMBER;
+                    BEGIN
+                        IF v_costo > 0 THEN
+                            -- Fórmula estándar
+                            v_pct := ROUND(((v_venta - v_costo)  * 100 ) / v_costo, 2);
+                        ELSIF v_costo = 0 AND v_venta > 0 THEN
+                            -- Interpretación: Si el costo e s 0, la ganancia es "total"
+                            -- Puedes asignar NULL o 100 según tu política contable
+                            v_pct := 100; 
+                        ELSE
+                            v_pct := 0;
+                        END IF;
+                        --
+                        RETURN v_pct;
+                        --
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_PR1
+                    " P18_INVENT_PCOSTO"
+                ]
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P18_INVENT_PR1_PCT
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value-2 (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_costo    NUMBER := NVL(TO_NUMBER(:P18_INVENT_PCOSTO, '999G999G999G990D00'), 0);
+                        v_venta    NUMBER := TO_NUMBER(:P18_INVENT_PR2, '999G999G999G990D00');
+                        v_pct      NUMBER;
+                    BEGIN
+                        IF v_costo > 0 THEN
+                            -- Fórmula estándar
+                            v_pct := ROUND(((v_venta - v_costo)  * 100 ) / v_costo, 2);
+                        ELSIF v_costo = 0 AND v_venta > 0 THEN
+                            -- Interpretación: Si el costo e s 0, la ganancia es "total"
+                            -- Puedes asignar NULL o 100 según tu política contable
+                            v_pct := 100; 
+                        ELSE
+                            v_pct := 0;
+                        END IF;
+                        --
+                        RETURN v_pct;
+                        --
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_PR2
+                    " P18_INVENT_PCOSTO"
+                ]
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P18_INVENT_PR2_PCT
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value-3 (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_costo    NUMBER := NVL(TO_NUMBER(:P18_INVENT_PCOSTO, '999G999G999G990D00'), 0);
+                        v_venta    NUMBER := TO_NUMBER(:P18_INVENT_PR3, '999G999G999G990D00');
+                        v_pct      NUMBER;
+                    BEGIN
+                        IF v_costo > 0 THEN
+                            -- Fórmula estándar
+                            v_pct := ROUND(((v_venta - v_costo)  * 100 ) / v_costo, 2);
+                        ELSIF v_costo = 0 AND v_venta > 0 THEN
+                            -- Interpretación: Si el costo e s 0, la ganancia es "total"
+                            -- Puedes asignar NULL o 100 según tu política contable
+                            v_pct := 100; 
+                        ELSE
+                            v_pct := 0;
+                        END IF;
+                        --
+                        RETURN v_pct;
+                        --
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P18_INVENT_PR3
+                    " P18_INVENT_PCOSTO"
+                ]
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P18_INVENT_PR3_PCT
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation apartados-no-negativo (
+        name: Apartados No Negativo
+        execution {
+            sequence: 40
+        }
+        validation {
+            plsqlExpression: NVL(:P18_INVENT_APARTADO, 0) >= 0
+        }
+        error {
+            errorMessage: Valor de 'Apartados' debe ser un núumero positivo.
+            associatedItem: @P18_INVENT_APARTADO
+        }
+    )
+
+    validation consignados-no-negativo (
+        name: Consignados No Negativo
+        execution {
+            sequence: 20
+        }
+        validation {
+            plsqlExpression: NVL(:P18_INVENT_CONSIGNADOS, 0) >= 0
+        }
+        error {
+            errorMessage: Valor en 'Consignados' debe ser un núumero positivo.
+            associatedItem: @P18_INVENT_CONSIGNADOS
+        }
+    )
+
+    validation costo-no-nulo (
+        name: No Nulo
+        execution {
+            sequence: 90
+        }
+        validation {
+            type: itemIsNotNull
+            item: P18_INVENT_PCOSTO
+        }
+        error {
+            errorMessage: Costo no puede ser nulo cuando existen valores o ceros en precios.
+            associatedItem: @P18_INVENT_PCOSTO
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression:
+                ```plsql
+                (:P18_INVENT_PR1 IS NOT NULL) OR
+                (:P18_INVENT_PR2 IS NOT NULL) OR
+                (:P18_INVENT_PR3 IS NOT NULL)
+                ```
+        }
+    )
+
+    validation en-venta-no-negativo (
+        name: En Venta No Negativo
+        execution {
+            sequence: 30
+        }
+        validation {
+            plsqlExpression: NVL(:P18_INVENT_ENVENTA, 0) >= 0
+        }
+        error {
+            errorMessage: Valor de 'En Venta' debe ser un núumero positivo.
+            associatedItem: @P18_INVENT_ENVENTA
+        }
+    )
+
+    validation mayorista-mayor-o-igual-a-costo (
+        name: Mayor o Igual a Costo
+        execution {
+            sequence: 70
+        }
+        validation {
+            plsqlExpression: TO_NUMBER(NVL(:P18_INVENT_PR2, '0')) >= TO_NUMBER(NVL(:P18_INVENT_PCOSTO, '0'))
+        }
+        error {
+            errorMessage: El Precio de Mayorista (&P18_INVENT_PR2.) no puede ser menor al valor del costo (&P18_INVENT_PCOSTO.).
+            associatedItem: @P18_INVENT_PR2
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P18_INVENT_PR2
+        }
+    )
+
+    validation no-negativo (
+        name: No Negativo
+        execution {
+            sequence: 100
+        }
+        validation {
+            plsqlExpression: TO_NUMBER(NVL(:P18_INVENT_PCOSTO, '0')) >= 0
+        }
+        error {
+            errorMessage: El Valor del Costo No puede ser negativo.
+            associatedItem: @P18_INVENT_PCOSTO
+        }
+    )
+
+    validation no-negativo_1 (
+        name: No Negativo
+        execution {
+            sequence: 110
+        }
+        validation {
+            plsqlExpression: TO_NUMBER(NVL(:P18_INVENT_PR1, '0')) >= 0
+        }
+        error {
+            errorMessage: El Precio de Venta (&P18_INVENT_PR1.) No puede ser negativo.
+            associatedItem: @P18_INVENT_PR1
+        }
+    )
+
+    validation no-negativo_2 (
+        name: No Negativo
+        execution {
+            sequence: 120
+        }
+        validation {
+            plsqlExpression: TO_NUMBER(NVL(:P18_INVENT_PR2, '0')) >= 0
+        }
+        error {
+            errorMessage: El Precio de Mayorista (&P18_INVENT_PR2.) No puede ser negativo.
+            associatedItem: @P18_INVENT_PR2
+        }
+    )
+
+    validation no-negativo_3 (
+        name: No Negativo
+        execution {
+            sequence: 130
+        }
+        validation {
+            plsqlExpression: TO_NUMBER(NVL(:P18_INVENT_PR3, '0')) >= 0
+        }
+        error {
+            errorMessage: El Precio Promoción (&P18_INVENT_PR3.) No puede ser negativo.
+            associatedItem: @P18_INVENT_PR3
+        }
+    )
+
+    validation promocion-mayor-o-igual-a-costo (
+        name: Mayor o Igual a Costo
+        execution {
+            sequence: 80
+        }
+        validation {
+            plsqlExpression: TO_NUMBER(NVL(:P18_INVENT_PR3, '0')) >= TO_NUMBER(NVL(:P18_INVENT_PCOSTO, '0'))
+        }
+        error {
+            errorMessage: El Precio de Venta Promoción (&P18_INVENT_PR3.) no puede ser menor al valor del costo (&P18_INVENT_PCOSTO.).
+            associatedItem: @P18_INVENT_PR3
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P18_INVENT_PR3
+        }
+    )
+
+    validation unicidad-sede-producto (
+        name: Unicidad Sede Producto
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                SELECT 1
+                  FROM drm_tinvent
+                 WHERE invent_tsede = :P18_INVENT_TSEDE
+                   AND invent_tproducto = :P18_INVENT_TPRODUCTO
+                ;
+                ```
+        }
+        error {
+            errorMessage: Este producto ya se encuentra registrado en el inventario de esta Sede
+        }
+        serverSideCondition {
+            whenButtonPressed: @create
+        }
+    )
+
+    validation valida-promocion-con-monto (
+        name: Valida Promocion con monto
+        execution {
+            sequence: 50
+        }
+        validation {
+            plsqlExpression: NVL(:P18_INVENT_PR3, 0) != 0
+        }
+        error {
+            errorMessage: Si se promociona el artículo, debe existir un monto de promoción
+            associatedItem: @P18_INVENT_PROMOCION
+        }
+        serverSideCondition {
+            type: item=value
+            item: P18_INVENT_PROMOCION
+            value: S
+        }
+    )
+
+    validation venta-mayor-o-igual-a-costo (
+        name: Mayor o Igual a Costo
+        execution {
+            sequence: 60
+        }
+        validation {
+            plsqlExpression: TO_NUMBER(NVL(:P18_INVENT_PR1, '0')) >= TO_NUMBER(NVL(:P18_INVENT_PCOSTO, '0'))
+        }
+        error {
+            errorMessage: El Precio de Venta Normal (&P18_INVENT_PR1.) no puede ser menor al valor del costo (&P18_INVENT_PCOSTO.).
+            associatedItem: @P18_INVENT_PR1
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P18_INVENT_PR1
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 42419974451772827
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE
+        }
+    )
+
+    process initialize-form-tinvent (
+        name: Initialize form Tinvent
+        type: formInitialization
+        formRegion: @inventario-sedes
+        execution {
+            sequence: 20
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 42419156357772825
+        }
+    )
+
+    process process-form-tinvent (
+        name: Process form Tinvent
+        type: formAutoRowProcessing
+        formRegion: @inventario-sedes
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Registro procesado...
+        }
+        advanced {
+            executionMappingIdentifier: 42419584892772826
+        }
+    )
+
+)
+

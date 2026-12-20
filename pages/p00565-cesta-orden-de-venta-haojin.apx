@@ -1,0 +1,2670 @@
+page 565 (
+    name: Cesta Orden de Venta HAOJIN
+    alias: CESTA-ORDEN-DE-VENTA-HAOJIN
+    title: Cesta Orden de Venta HAOJIN
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            // =================================================================
+            // CÓDIGO A PEGAR EN EL DYNAMIC ACTION (Una sola acción JavaScript)
+            // =================================================================
+            
+            // 1. FUNCIÓN AUXILIAR (Debe estar definida antes de ser usada)
+            function cleanAndParseFloat(itemValue) {
+                if (!itemValue) return 0;
+                var cleanedValue = String(itemValue).replace(/\./g, '');
+                cleanedValue = cleanedValue.replace(',', '.');
+                return parseFloat(cleanedValue) || 0;
+            }
+            
+            // 2. FUNCIÓN PRINCIPAL (Necesita la función auxiliar)
+            function calcularMontoRestante(itemIndexToZero) {
+                var multiplicadores = ['P565_PDV', 'P565_PAGOMOVIL', 'P565_BIOPAGO', 'P565_EFECTIVO'];
+                var montos          = ['P565_PDV_VES', 'P565_PAGOMOVIL_VES', 'P565_BIOPAGO_VES', 'P565_EFECTIVO_VES'];
+                
+                var totalGlobal = cleanAndParseFloat($v('P565_TOTAL_VES'));
+                var totalGlobalCentavos = Math.round(totalGlobal * 100);
+                //var totalGlobalCentavos = Math.round(totalGlobal);
+                var sumatoriaCentavos = 0;
+                
+                for (var i = 0; i < multiplicadores.length; i++) {
+                    var multiplicadorValor = cleanAndParseFloat($v(multiplicadores[i])); 
+                    var montoValor = cleanAndParseFloat($v(montos[i]));
+                    var montoValorCentavos = Math.round(montoValor * 100);
+                    //var montoValorCentavos = Math.round(montoValor);
+                    
+                    if (i + 1 === itemIndexToZero) {
+                        multiplicadorValor = 0;
+                    }
+                    
+                    sumatoriaCentavos += (multiplicadorValor * montoValorCentavos);
+                }
+                
+                var resultadoCentavos = totalGlobalCentavos - sumatoriaCentavos;
+                var resultadoFinal = resultadoCentavos / 100;
+                
+               // return resultadoFinal.toFixed(2);
+                return sumatoriaCentavos.toFixed(2);
+            }
+            
+            // Define el estilo de resaltado (verde)
+            var highlightStyleVerde = 'border: 3px solid green; color: green; font-weight: bold; font-size: 1.1em; text-align: center;';
+            // Define el estilo de resaltado (Azul)
+            var highlightStyleAzul = 'border: 3px solid blue; color: blue; font-weight: bold; font-size: 1.1em; text-align: center;';
+            // Define el estilo de resaltado (Rojo)
+            var highlightStyleRojo = 'border: 3px solid red; color: red; font-weight: bold; font-size: 1.2em; text-align: center;';
+            // Define el estilo de resaltado (Naranja)
+            var highlightStyleNaranja = 'border: 3px solid #b46415; color: #b46415; font-weight: bold; font-size: 1.2em; text-align: center;';
+            //
+            // Define el estilo de resaltado tenue (Azul Claro)
+            var highlightStyleAzulTenue = 'border: 2px solid #94cff6; color: #0a3e61; background-color: #b6dcf9; font-weight: bold; font-size: 1.05em; text-align: center;';
+            //
+            // Define el estilo de Observación Resaltado
+            var highlightStyleObs = 'border: 4px solid #94cff6; color: #0a3e61; background-color: #b6dcf9; font-weight: bold; font-size: 1.4em; text-align: left;';
+            //
+            
+            // Define el estilo normal (sin borde y con negrita)
+            var normalStyleA = 'border: none; font-size: 1em; text-align: center;';
+            // Define el estilo normal (sin borde y con negrita)
+            var normalStyleB = 'border: none; font-size: 0.9em; text-align: center;';
+            // Define el estilo normal (sin borde y con negrita)
+            var normalStyleC = 'border: none; font-size: 0.8em; text-align: center;';
+            // Define el estilo normal (sin borde y con negrita)
+            var normalStyleD = 'border: none; font-size: 1em; text-align: center;';
+            //
+            
+            // Define los items que deseas controlar
+            var item_PDV_VES       = $('#P565_PDV_VES'); 
+            var item_PAGOMOVIL_VES = $('#P565_PAGOMOVIL_VES'); 
+            var item_BIOPAGO_VES   = $('#P565_BIOPAGO_VES'); 
+            var item_EFECTIVO_VES  = $('#P565_EFECTIVO_VES'); 
+            //
+            var item_EFECTIVO_USD  = $('#P565_EFECTIVE_USD'); 
+            var item_ZELLE_USD     = $('#P565_ZELLE_USD'); 
+            var item_CRYPTO_USD   = $('#P565_CRYPTO_USD'); 
+            //
+            //
+            // Define los items a poner en solo lectura
+            var readOnlyItems = [
+                  $('#P565_UNIDADES_VES')  
+                , $('#P565_TOTAL_VES')  
+                , $('#P565_UNIDADES_USD')  
+                , $('#P565_TOTAL_USD')  
+            ];
+            readOnlyItems.forEach(function(item) {
+                    // Establecer como solo lectura
+                    item.prop('readonly', true);  
+                    // Opcionalmente, puedes añadir una clase CSS para indicar visualmente el solo lectura
+                    item.addClass('apex-item-readonly');
+            });
+            
+            ```
+    }
+    css {
+        inline:
+            ```css
+            .mi-boton-personalizado-edit {
+              background-color: hwb(199 55% 12%) !important;
+              color: rgb(14, 13, 13) !important;
+            }mi-boton-personalizado-volver {
+              background-color: hwb(60 9% 11%) !important;
+              color: rgb(14, 13, 13) !important;
+            }
+            ```
+    }
+    security {
+        authorizationScheme: @drm-hao-gestion-oper
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region bolivares (
+        name: Bolivares
+        type: staticContent
+        layout {
+            sequence: 80
+            parentRegion: @informacion-orden-venta
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region cesta-orden-venta (
+        name: Cesta Orden Venta
+        title: <h3>Elementos en la Cesta</h3>
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT a.seq_id item
+                     , TO_NUMBER(c002)                                  invent_id
+                    -- , manage_orders.get_sede_id                        sede_id
+                     , TO_NUMBER(c008)                                  sede_id
+                    -- , (select sede_sede from drm_tsede where sede_id = i.invent_tsede) sede_sede
+                     , DRM_QSYSAPP.get_sede_sede(TO_NUMBER(c008))       sede_sede
+                     , p.producto_image
+                     , p.producto_id
+                     , p.producto_producto                              producto
+                    -- , TO_CHAR(a.n003, '999G999G999G990D00')            precio_final
+                     , DECODE(a.c004, NULL, '', 'Placa: ' || a.c004 ||  '<br>')   placa
+                     , a.n002                                           precio_final
+                     , a.c001                                           divisa
+                     , TO_CHAR(TO_NUMBER(c003), '999999999999')         cantidad
+                     , c004                                             tipo_cliente
+                     , c009                                             tipo_cliente_des
+                     --, TO_CHAR(a.n005 * TO_NUMBER(c002), '999G999G999G990D00')  C
+                     --, (a.n004 + a.n005) AS subtotal
+                     , TO_CHAR(a.n002*TO_NUMBER(c003), '999G999G999G990D00') || ' $' ||
+                            CASE a.c001
+                                WHEN 'USD' THEN ''
+                                WHEN 'VES' THEN ' (' || TO_CHAR(a.n005, '999G999G999G990D00') || ' Bs)'
+                                WHEN 'USD-VES' THEN ' (' || TO_CHAR(a.n004, '999G999G999G990D00') || ' $ / ' || TO_CHAR(a.n005, '999G999G999G990D00') || ' Bs)'
+                            END AS subtotal
+                     , a.n004 AS fraccion_usd
+                     , a.n005 AS fraccion_ves
+                  FROM apex_collections a
+                     , hao_tproducto p
+                WHERE a.collection_name = 'PRODUCTS_HAO'
+                  AND p.producto_id = TO_NUMBER(a.c002)
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+            columnSpan: 5
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--accent13
+                t-Region--scrollBody
+            ]
+        }
+        componentAppearance {
+            layout: horizontal
+        }
+        card {
+            primaryKeyColumn1: ITEM
+        }
+        title {
+            column: PRODUCTO
+        }
+        subtitle {
+            column: SEDE_SEDE
+        }
+        body {
+            advancedFormatting: true
+            htmlExpression:
+                ```html
+                &PLACA!RAW.
+                Cantidad:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      
+                    <b>&CANTIDAD.</b><BR>
+                Tipo Precio Venta:                                      
+                    <b>&TIPO_CLIENTE_DES.</b> <BR>
+                Precio Unitario:&nbsp;                                                           
+                    <b>&PRECIO_FINAL. USD</b> <BR>
+                <h4>Subtotal:<BR>
+                    <b>&SUBTOTAL.</b></h4>
+                ```
+        }
+        secondaryBody {
+            advancedFormatting: true
+            htmlExpression: <b>&GANESPVPTEXT.</b>
+        }
+        media {
+            source: blobColumn
+            blobColumn: PRODUCTO_IMAGE
+        }
+        messages {
+            whenNoDataFound: La Cesta está Vacía!
+            noDataFoundIcon: fa-cart-empty
+        }
+
+        action action (
+            label: Editar
+            layout {
+                sequence: 10
+            }
+            behavior {
+                target: {
+                    page: 46
+                    items: {
+                        P46_INVENT_ID: &INVENT_ID.
+                        P46_TIPOS_CLIENTES: &TIPO_CLIENTE.
+                        P46_DIVISA_PAGO: &DIVISA.
+                        P46_SUBTOTAL: &SUBTOTAL.
+                        P46_FRACCION_USD: &FRACCION_USD.
+                        P46_FRACCION_VES: &FRACCION_VES.
+                        P46_CANTIDAD_AUX: &CANTIDAD.
+                        P46_ACTION: &ITEM.
+                    }
+                    clearCache: 46
+                }
+            }
+            appearance {
+                displayType: textWithIcon
+                icon: fa-cart-edit
+                cssClasses: mi-boton-personalizado-edit
+            }
+            serverSideCondition {
+                type: expression
+                plsqlExpression: MANAGE_ORDERS.Get_Count_Products > 1
+            }
+            security {
+                authorizationScheme: @drm-rol-vendedor
+            }
+        )
+
+    )
+
+    region dolares (
+        name: Dolares
+        type: staticContent
+        layout {
+            sequence: 60
+            parentRegion: @informacion-orden-venta
+            slot: regionBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region informacion-orden-venta (
+        name: Informacion Orden Venta
+        title: <h3>Información Orden de Venta DR MultiMarcas</h3>
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: body
+            startNewRow: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--accent13
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: Resumen_Orden_Venta
+        }
+    )
+
+    pageItem P565_BIOPAGO (
+        type: switch
+        label {
+            label: BioPago
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: 1
+            offValue: 0
+        }
+        layout {
+            sequence: 85
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+    )
+
+    pageItem P565_BIOPAGO_VES (
+        type: numberField
+        label {
+            label: BioPago VES
+            alignment: left
+        }
+        layout {
+            sequence: 95
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G999G990D00
+            width: 30
+        }
+    )
+
+    pageItem P565_BOLIVARES (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 5
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            columnSpan: 4
+            columnAttributes: [
+                Style='color:
+                #b46415;
+                font-weight:
+                bold;
+                font-size:
+                1em;
+                text-align:
+                center'
+            ]
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--boldDisplay
+            ]
+        }
+        default {
+            type: static
+            staticValue: BOLÍVARES
+        }
+    )
+
+    pageItem P565_CLIENTE_ID (
+        type: selectList
+        label {
+            label: Cliente
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @drm-clientes
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 70
+            region: @informacion-orden-venta
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+    )
+
+    pageItem P565_CRYPTO (
+        type: switch
+        label {
+            label: Crypto
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: 1
+            offValue: 0
+        }
+        layout {
+            sequence: 100
+            region: @dolares
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+    )
+
+    pageItem P565_CRYPTO_USD (
+        type: numberField
+        label {
+            label: Crypto USDT
+            alignment: left
+        }
+        layout {
+            sequence: 110
+            region: @dolares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G999G990D00
+            width: 30
+        }
+    )
+
+    pageItem P565_DOLARES (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @dolares
+            slot: regionBody
+            alignment: left
+            columnSpan: 4
+            columnAttributes: [
+                Style='color:
+                red;
+                font-weight:
+                bold;
+                font-size:
+                1em;
+                text-align:
+                center'
+            ]
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--boldDisplay
+            ]
+        }
+        default {
+            type: static
+            staticValue: DÓLARES
+        }
+    )
+
+    pageItem P565_EFECTIVE (
+        type: switch
+        label {
+            label: Efectivo
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: 1
+            offValue: 0
+        }
+        layout {
+            sequence: 40
+            region: @dolares
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+    )
+
+    pageItem P565_EFECTIVE_USD (
+        type: numberField
+        label {
+            label: Efectivo USD
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @dolares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G999G990D00
+            width: 30
+        }
+    )
+
+    pageItem P565_EFECTIVO (
+        type: switch
+        label {
+            label: Efectivo
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: 1
+            offValue: 0
+        }
+        layout {
+            sequence: 105
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+    )
+
+    pageItem P565_EFECTIVO_VES (
+        type: numberField
+        label {
+            label: Efectivo VES
+            alignment: left
+        }
+        layout {
+            sequence: 115
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G999G990D00
+            width: 30
+        }
+    )
+
+    pageItem P565_FECHA (
+        type: displayOnly
+        label {
+            label: Fecha Hora Inicio
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @informacion-orden-venta
+            slot: regionBody
+            alignment: left
+            column: 1
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P565_ORDEN_FISCAL (
+        type: switch
+        label {
+            label: Orden Fiscal ?
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: S
+            offValue: N
+        }
+        layout {
+            sequence: 110
+            region: @informacion-orden-venta
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+    )
+
+    pageItem P565_ORDEN_ID (
+        type: hidden
+        layout {
+            sequence: 100
+            region: @informacion-orden-venta
+            slot: regionBody
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+    )
+
+    pageItem P565_PAGOMOVIL (
+        type: switch
+        label {
+            label: Pago Móvil
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: 1
+            offValue: 0
+        }
+        layout {
+            sequence: 65
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+    )
+
+    pageItem P565_PAGOMOVIL_VES (
+        type: numberField
+        label {
+            label: Pago Móvil VES
+            alignment: left
+        }
+        layout {
+            sequence: 75
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G999G990D00
+            width: 30
+        }
+    )
+
+    pageItem P565_PDV (
+        type: switch
+        label {
+            label: Punto de Venta
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: 1
+            offValue: 0
+        }
+        layout {
+            sequence: 45
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+    )
+
+    pageItem P565_PDV_VES (
+        type: numberField
+        label {
+            label: Punto de Venta VES
+            alignment: left
+        }
+        layout {
+            sequence: 55
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G999G990D00
+            width: 30
+        }
+    )
+
+    pageItem P565_ROLUSUARIO (
+        type: displayOnly
+        label {
+            label: Rol Usuario
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @informacion-orden-venta
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P565_TOTAL_USD (
+        type: numberField
+        label {
+            label: Total Dólares (USD)
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 30
+            region: @dolares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--boldDisplay
+            ]
+            formatMask: 999G999G999G999G990D00
+            width: 30
+        }
+        advanced {
+            customAttributes: Style="font-weight: bold;"
+        }
+    )
+
+    pageItem P565_TOTAL_VES (
+        type: numberField
+        label {
+            label: Total Bolívares (VES)
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 35
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--boldDisplay
+            ]
+            formatMask: 999G999G999G999G990D00
+            width: 30
+        }
+        advanced {
+            customAttributes: Style="font-weight: bold;"
+        }
+    )
+
+    pageItem P565_UNIDADES_USD (
+        type: numberField
+        label {
+            label: # Unidades
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 20
+            region: @dolares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--boldDisplay
+            ]
+            width: 30
+        }
+        advanced {
+            customAttributes: Style="text-align: center;"
+        }
+    )
+
+    pageItem P565_UNIDADES_VES (
+        type: numberField
+        label {
+            label: # Unidades
+            alignment: left
+        }
+        settings {
+            numberAlignment: center
+        }
+        layout {
+            sequence: 25
+            region: @bolivares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--boldDisplay
+            ]
+            width: 30
+        }
+        advanced {
+            customAttributes: Style="text-align: center;"
+        }
+    )
+
+    pageItem P565_USUARIO (
+        type: displayOnly
+        label {
+            label: Usuario
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @informacion-orden-venta
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 4
+            columnSpan: 4
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P565_ZELLE (
+        type: switch
+        label {
+            label: Zelle
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: 1
+            offValue: 0
+        }
+        layout {
+            sequence: 70
+            region: @dolares
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+    )
+
+    pageItem P565_ZELLE_USD (
+        type: numberField
+        label {
+            label: Zelle USD
+            alignment: left
+        }
+        layout {
+            sequence: 90
+            region: @dolares
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            formatMask: 999G999G999G999G990D00
+            width: 30
+        }
+    )
+
+    button procesar-orden (
+        buttonName: Procesar_Orden
+        label: Procesar Orden de Venta
+        layout {
+            sequence: 70
+            region: @informacion-orden-venta
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--success
+                t-Button--iconLeft
+            ]
+            icon: fa-check-square
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: SHOPPING_CART_ITEMS_HAO
+        }
+    )
+
+    button refrescar-informacion (
+        buttonName: Refrescar_Informacion
+        label: Refrescar Información
+        layout {
+            sequence: 70
+            region: @informacion-orden-venta
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--warning
+                t-Button--iconLeft
+            ]
+            icon: fa-refresh
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: MANAGE_ORDERS.Valida_Monto(NVL(:P565_TOTAL_VES, 0) + NVL(:P565_TOTAL_USD, 0)) = 0
+        }
+    )
+
+    button seguir-agregando-artículos (
+        buttonName: Seguir_Agregando_Artículos
+        label: Seguir Agregando Artículos
+        layout {
+            sequence: 70
+            region: @informacion-orden-venta
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            cssClasses: mi-boton-personalizado-edit
+            icon: fa-cart-arrow-down
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 562
+                clearCache: 562
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button vaciar-cesta (
+        buttonName: Vaciar_Cesta
+        label: Vaciar la Cesta
+        layout {
+            sequence: 70
+            region: @informacion-orden-venta
+            slot: change
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--warning
+                t-Button--iconLeft
+            ]
+            icon: fa-cart-empty
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: SHOPPING_CART_ITEMS_HAO
+        }
+    )
+
+    dynamicAction click-refrescar (
+        name: Click Refrescar
+        execution {
+            sequence: 102
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @refrescar-informacion
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                value: 0
+            }
+            affectedElements {
+                selectionType: items
+                items: [
+                    P565_UNIDADES_VES
+                    P565_TOTAL_VES
+                    P565_PDV
+                    P565_PDV_VES
+                    P565_PAGOMOVIL
+                    P565_PAGOMOVIL_VES
+                    P565_BIOPAGO
+                    P565_BIOPAGO_VES
+                    P565_EFECTIVO
+                    P565_EFECTIVO_VES
+                    P565_UNIDADES_USD
+                    P565_TOTAL_USD
+                    P565_EFECTIVE_USD
+                    P565_ZELLE
+                    P565_ZELLE_USD
+                    P565_CRYPTO
+                    P565_CRYPTO_USD
+                ]
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction refrescar-orden-detalles (
+        name: Refrescar Orden Detalles
+        execution {
+            sequence: 72
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @cesta-orden-venta
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    DECLARE
+                        --
+                        v_unidades_ves  INTEGER;
+                        v_unidades_usd  INTEGER;
+                        v_total_ves     NUMBER;
+                        v_total_usd     NUMBER;
+                        --
+                    BEGIN
+                        --
+                        SELECT SUM(DECODE(a.c001,'VES',1,0)*TO_NUMBER(NVL(a.c002, '0')))
+                             , SUM(NVL(a.n004, 0))
+                             , SUM(DECODE(a.c001,'USD', 1, 'USD-VES', 1, 0) * TO_NUMBER(NVL(a.c002, '0')))
+                            -- , NVL2(a.c002, 1, 0) * TO_NUMBER(NVL(a.c002, '0'))
+                             , SUM(NVL(a.n002, 0))
+                        INTO v_unidades_ves
+                           , v_total_ves
+                           , v_unidades_usd
+                           , v_total_usd
+                        FROM apex_collections a
+                        WHERE a.collection_name = 'PRODUCTS_HAO'
+                        ;
+                        --
+                        :P565_UNIDADES_VES := v_unidades_ves;
+                        :P565_TOTAL_VES    := v_total_ves;
+                        :P565_UNIDADES_USD := v_unidades_usd;
+                        :P565_TOTAL_USD    := v_total_usd;
+                        --
+                        --
+                        :P565_PDV           := NULL;
+                        :P565_PDV_VES       := NULL;
+                        :P565_PAGOMOVIL     := NULL;  
+                        :P565_PAGOMOVIL_VES := NULL;
+                        :P565_BIOPAGO       := NULL;
+                        :P565_BIOPAGO_VES   := NULL;
+                        :P565_EFECTIVO      := NULL;
+                        :P565_EFECTIVO_VES  := NULL;
+                        --
+                        --
+                        :P565_EFECTIVE      := NULL;
+                        :P565_EFECTIVE_USD  := NULL;
+                        :P565_ZELLE         := NULL;
+                        :P565_ZELLE_USD     := NULL;
+                        :P565_CRYPTO        := NULL;
+                        :P565_CRYPTO_USD    := NULL;
+                        --
+                        --:P565_CUADRADO := MANAGE_ORDERS.Valida_Monto(NVL(:P565_TOTAL_VES, 0) + NVL(:P565_TOTAL_USD, 0));
+                    END; 
+                    
+                    
+                    ```
+                itemsToReturn: [
+                    P565_UNIDADES_VES
+                    P565_UNIDADES_USD
+                    P565_TOTAL_VES
+                    P565_TOTAL_USD
+                    " P565_PAGOMOVIL"
+                    " P565_PAGOMOVIL_VES"
+                    " P565_BIOPAGO"
+                    " P565_BIOPAGO_VES"
+                    " P565_EFECTIVO"
+                    " P565_EFECTIVO_VES"
+                    " P565_ZELLE"
+                    " P565_ZELLE_USD"
+                    " P565_CRYPTO"
+                    " P565_CRYPTO_USD"
+                ]
+                showProcessing: true
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @cesta-orden-venta
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction reset-pagomovil (
+        name: Reset PagoMovil
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P565_PAGOMOVIL
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_PAGOMOVIL
+            value: 0
+        }
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: P565_PAGOMOVIL_VES
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P565_PAGOMOVIL_VES
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction resetear-biopago (
+        name: Resetear BioPago
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P565_BIOPAGO
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_BIOPAGO
+            value: 0
+        }
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: P565_BIOPAGO_VES
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P565_BIOPAGO_VES
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction resetear-crypto (
+        name: Resetear Crypto
+        execution {
+            sequence: 60
+        }
+        when {
+            selectionType: items
+            items: P565_CRYPTO
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_CRYPTO
+            value: 0
+        }
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: P565_CRYPTO_USD
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P565_CRYPTO_USD
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction resetear-efective (
+        name: Resetear Efective
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P565_EFECTIVE
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_EFECTIVE
+            value: 0
+        }
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVE_USD
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVE_USD
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction resetear-efectivo (
+        name: Resetear Efectivo
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P565_EFECTIVO
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_EFECTIVO
+            value: 0
+        }
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVO_VES
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVO_VES
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction resetear-pdv (
+        name: Resetear PDV
+        execution {
+            sequence: 30
+        }
+        when {
+            selectionType: items
+            items: P565_PDV
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_PDV
+            value: 0
+        }
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: P565_PDV_VES
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P565_PDV_VES
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction resetear-zelle (
+        name: Resetear Zelle
+        execution {
+            sequence: 40
+        }
+        when {
+            selectionType: items
+            items: P565_ZELLE
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_ZELLE
+            value: 0
+        }
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: P565_ZELLE_USD
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P565_ZELLE_USD
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction setear-biopago (
+        name: Setear BioPago
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P565_BIOPAGO
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_BIOPAGO
+            value: 1
+        }
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: P565_BIOPAGO_VES
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-set-focus (
+            action: setFocus
+            affectedElements {
+                selectionType: items
+                items: P565_BIOPAGO_VES
+            }
+            execution {
+                sequence: 30
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_BIOPAGO
+                value: 1
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_getsumandos NUMBER := TO_NUMBER(:P565_PDV) * NVL(TO_NUMBER(:P565_PDV_VES, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_PAGOMOVIL) * NVL(TO_NUMBER(:P565_PAGOMOVIL_VES, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_EFECTIVO) * NVL(TO_NUMBER(:P565_EFECTIVO_VES, '999G999G999G999G990D00'), 0);
+                        v_total NUMBER       := NVL(TO_NUMBER(:P565_TOTAL_VES, '999G999G999G999G990D00'), 0);
+                        v_salida NUMBER      := NULL;
+                    BEGIN
+                        --
+                        v_salida := v_total - v_getsumandos;
+                        --
+                        IF v_salida = 0 THEN
+                            RETURN NULL;
+                        ELSE
+                            RETURN v_salida;
+                        END IF;
+                        --
+                    END;   
+                    ```
+                itemsToSubmit: [
+                    P565_TOTAL_VES
+                    P565_PDV
+                    P565_PDV_VES
+                    P565_PAGOMOVIL
+                    P565_PAGOMOVIL_VES
+                    P565_EFECTIVO
+                    P565_EFECTIVO_VES
+                ]
+            }
+            affectedElements {
+                selectionType: items
+                items: P565_BIOPAGO_VES
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_BIOPAGO
+                value: 1
+            }
+        )
+
+    )
+
+    dynamicAction setear-crypto (
+        name: Setear Crypto
+        execution {
+            sequence: 50
+        }
+        when {
+            selectionType: items
+            items: P565_CRYPTO
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_CRYPTO
+            value: 1
+        }
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: P565_CRYPTO_USD
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-set-focus (
+            action: setFocus
+            affectedElements {
+                selectionType: items
+                items: P565_CRYPTO_USD
+            }
+            execution {
+                sequence: 30
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_CRYPTO
+                value: 1
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_getsumandos NUMBER := TO_NUMBER(:P565_EFECTIVE) * NVL(TO_NUMBER(:P565_EFECTIVE_USD, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_ZELLE) * NVL(TO_NUMBER(:P565_ZELLE_USD, '999G999G999G999G990D00'), 0);
+                        v_total NUMBER       := NVL(TO_NUMBER(:P565_TOTAL_USD, '999G999G999G999G990D00'), 0);
+                        v_salida NUMBER      := NULL;
+                    BEGIN
+                        --
+                        v_salida := v_total - v_getsumandos;
+                        --
+                        IF v_salida = 0 THEN
+                            RETURN NULL;
+                        ELSE
+                            RETURN v_salida;
+                        END IF;
+                        --
+                    END;   
+                    ```
+                itemsToSubmit: [
+                    P565_TOTAL_USD
+                    P565_EFECTIVE_USD
+                    P565_ZELLE
+                    P565_ZELLE_USD
+                ]
+            }
+            affectedElements {
+                selectionType: items
+                items: P565_CRYPTO_USD
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_CRYPTO
+                value: 1
+            }
+        )
+
+    )
+
+    dynamicAction setear-efective (
+        name: Setear Efective
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P565_EFECTIVE
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_EFECTIVE
+            value: 1
+        }
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVE_USD
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+        action native-set-focus (
+            action: setFocus
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVE_USD
+            }
+            execution {
+                sequence: 40
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_EFECTIVE
+                value: 1
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_getsumandos NUMBER := TO_NUMBER(:P565_ZELLE) * NVL(TO_NUMBER(:P565_ZELLE_USD, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_CRYPTO) * NVL(TO_NUMBER(:P565_CRYPTO_USD, '999G999G999G999G990D00'), 0);
+                        v_total NUMBER       := NVL(TO_NUMBER(:P565_TOTAL_USD, '999G999G999G999G990D00'), 0);
+                        v_salida NUMBER      := NULL;
+                    BEGIN
+                        --
+                        v_salida := v_total - v_getsumandos;
+                        --
+                        IF v_salida = 0 THEN
+                            RETURN NULL;
+                        ELSE
+                            RETURN v_salida;
+                        END IF;
+                        --
+                    END;   
+                    ```
+                itemsToSubmit: [
+                    P565_TOTAL_USD
+                    P565_ZELLE
+                    P565_ZELLE_USD
+                    P565_CRYPTO
+                    P565_CRYPTO_USD
+                ]
+            }
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVE_USD
+            }
+            execution {
+                sequence: 10
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_EFECTIVE
+                value: 1
+            }
+        )
+
+    )
+
+    dynamicAction setear-efectivo (
+        name: Setear Efectivo
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P565_EFECTIVO
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_EFECTIVO
+            value: 1
+        }
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVO_VES
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+        action native-set-focus (
+            action: setFocus
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVO_VES
+            }
+            execution {
+                sequence: 40
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_EFECTIVO
+                value: 1
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_getsumandos NUMBER := TO_NUMBER(:P565_PDV) * NVL(TO_NUMBER(:P565_PDV_VES, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_PAGOMOVIL) * NVL(TO_NUMBER(:P565_PAGOMOVIL_VES, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_BIOPAGO) * NVL(TO_NUMBER(:P565_BIOPAGO_VES, '999G999G999G999G990D00'), 0);
+                        v_total NUMBER       := NVL(TO_NUMBER(:P565_TOTAL_VES, '999G999G999G999G990D00'), 0);
+                        v_salida NUMBER      := NULL;
+                    BEGIN
+                        --
+                        v_salida := v_total - v_getsumandos;
+                        --
+                        IF v_salida = 0 THEN
+                            RETURN NULL;
+                        ELSE
+                            RETURN v_salida;
+                        END IF;
+                        --
+                    END;   
+                    ```
+                itemsToSubmit: [
+                    P565_TOTAL_VES
+                    P565_PDV
+                    P565_PDV_VES
+                    P565_PAGOMOVIL
+                    P565_PAGOMOVIL_VES
+                    P565_BIOPAGO
+                    P565_BIOPAGO_VES
+                ]
+            }
+            affectedElements {
+                selectionType: items
+                items: P565_EFECTIVO_VES
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_EFECTIVO
+                value: 1
+            }
+        )
+
+    )
+
+    dynamicAction setear-pagomovil (
+        name: Setear PagoMovil
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P565_PAGOMOVIL
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_PAGOMOVIL
+            value: 1
+        }
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: P565_PAGOMOVIL_VES
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+        action native-set-focus (
+            action: setFocus
+            affectedElements {
+                selectionType: items
+                items: P565_PAGOMOVIL_VES
+            }
+            execution {
+                sequence: 40
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_PAGOMOVIL
+                value: 1
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_getsumandos NUMBER := TO_NUMBER(:P565_PDV) * NVL(TO_NUMBER(:P565_PDV_VES, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_BIOPAGO) * NVL(TO_NUMBER(:P565_BIOPAGO_VES, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_EFECTIVO) * NVL(TO_NUMBER(:P565_EFECTIVO_VES, '999G999G999G999G990D00'), 0);
+                        v_total NUMBER       := NVL(TO_NUMBER(:P565_TOTAL_VES, '999G999G999G999G990D00'), 0);
+                        v_salida NUMBER      := NULL;
+                    BEGIN
+                        --
+                        v_salida := v_total - v_getsumandos;
+                        --
+                        IF v_salida = 0 THEN
+                            RETURN NULL;
+                        ELSE
+                            RETURN v_salida;
+                        END IF;
+                        --
+                    END;    
+                    ```
+                itemsToSubmit: [
+                    P565_TOTAL_VES
+                    P565_PDV
+                    P565_PDV_VES
+                    P565_BIOPAGO
+                    P565_BIOPAGO_VES
+                    P565_EFECTIVO
+                    P565_EFECTIVO_VES
+                ]
+            }
+            affectedElements {
+                selectionType: items
+                items: P565_PAGOMOVIL_VES
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_PAGOMOVIL
+                value: 1
+            }
+        )
+
+    )
+
+    dynamicAction setear-pdv (
+        name: Setear PDV
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P565_PDV
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_PDV
+            value: 1
+        }
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: P565_PDV_VES
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-set-focus (
+            action: setFocus
+            affectedElements {
+                selectionType: items
+                items: P565_PDV_VES
+            }
+            execution {
+                sequence: 30
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_PDV
+                value: 1
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_getsumandos NUMBER := TO_NUMBER(:P565_PAGOMOVIL) * NVL(TO_NUMBER(:P565_PAGOMOVIL_VES, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_BIOPAGO) * NVL(TO_NUMBER(:P565_BIOPAGO_VES, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_EFECTIVO) * NVL(TO_NUMBER(:P565_EFECTIVO_VES, '999G999G999G999G990D00'), 0);
+                        v_total NUMBER       := NVL(TO_NUMBER(:P565_TOTAL_VES, '999G999G999G999G990D00'), 0);
+                        v_salida NUMBER      := NULL;
+                    BEGIN
+                        --
+                        v_salida := v_total - v_getsumandos;
+                        --
+                        IF v_salida = 0 THEN
+                            RETURN NULL;
+                        ELSE
+                            RETURN v_salida;
+                        END IF;
+                        --
+                    END; 
+                    ```
+                itemsToSubmit: [
+                    P565_TOTAL_VES
+                    P565_PAGOMOVIL
+                    P565_PAGOMOVIL_VES
+                    P565_BIOPAGO
+                    P565_BIOPAGO_VES
+                    P565_EFECTIVO
+                    P565_EFECTIVO_VES
+                ]
+            }
+            affectedElements {
+                selectionType: items
+                items: P565_PDV_VES
+            }
+            execution {
+                sequence: 10
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_PDV
+                value: 1
+            }
+        )
+
+    )
+
+    dynamicAction setear-zelle (
+        name: Setear Zelle
+        execution {
+            sequence: 30
+        }
+        when {
+            selectionType: items
+            items: P565_ZELLE
+        }
+        clientSideCondition {
+            type: item=value
+            item: P565_ZELLE
+            value: 1
+        }
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: P565_ZELLE_USD
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+        action native-set-focus (
+            action: setFocus
+            affectedElements {
+                selectionType: items
+                items: P565_ZELLE_USD
+            }
+            execution {
+                sequence: 50
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_ZELLE
+                value: 1
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlFunctionBody
+                plsqlFunctionBody:
+                    ```plsql
+                    DECLARE
+                        v_getsumandos NUMBER := TO_NUMBER(:P565_EFECTIVE) * NVL(TO_NUMBER(:P565_EFECTIVE_USD, '999G999G999G999G990D00'), 0) +
+                                                TO_NUMBER(:P565_CRYPTO) * NVL(TO_NUMBER(:P565_CRYPTO_USD, '999G999G999G999G990D00'), 0);
+                        v_total NUMBER       := NVL(TO_NUMBER(:P565_TOTAL_USD, '999G999G999G999G990D00'), 0);
+                        v_salida NUMBER      := NULL;
+                    BEGIN
+                        --
+                        v_salida := v_total - v_getsumandos;
+                        --
+                        IF v_salida = 0 THEN
+                            RETURN NULL;
+                        ELSE
+                            RETURN v_salida;
+                        END IF;
+                        --
+                    END;   
+                    ```
+                itemsToSubmit: [
+                    P565_TOTAL_USD
+                    P565_EFECTIVE
+                    P565_EFECTIVE_USD
+                    P565_CRYPTO
+                    P565_CRYPTO_USD
+                ]
+            }
+            affectedElements {
+                selectionType: items
+                items: P565_ZELLE_USD
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            clientSideCondition {
+                type: item=value
+                item: P565_ZELLE
+                value: 1
+            }
+        )
+
+    )
+
+    dynamicAction solo-numeros (
+        name: Solo Numeros
+        execution {
+            sequence: 20
+        }
+        when {
+            event: keypress
+            selectionType: items
+            items: P565_PDV
+        }
+
+        action native-set-css (
+            action: setStyle
+            settings {
+                styleName: solo-numeros
+            }
+            affectedElements {
+                selectionType: items
+                items: P565_PDV_VES
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation cuadran-los-montos (
+        name: Cuadran los Montos
+        execution {
+            sequence: 10
+        }
+        validation {
+            plsqlExpression:
+                ```plsql
+                TO_NUMBER(NVL(:P565_PDV_VES, '0'), '999G999G999G999G990D00') +
+                TO_NUMBER(NVL(:P565_EFECTIVO_VES, '0'), '999G999G999G999G990D00') +
+                TO_NUMBER(NVL(:P565_PAGOMOVIL_VES, '0'), '999G999G999G999G990D00') +
+                TO_NUMBER(NVL(:P565_BIOPAGO_VES, '0'), '999G999G999G999G990D00') = TO_NUMBER(NVL(:P565_TOTAL_VES, '0'), '999G999G999G999G990D00')
+                AND
+                TO_NUMBER(NVL(:P565_EFECTIVE_USD, '0'), '999G999G999G999G990D00') +
+                TO_NUMBER(NVL(:P565_ZELLE_USD, '0'), '999G999G999G999G990D00') +
+                TO_NUMBER(NVL(:P565_CRYPTO_USD, '0'), '999G999G999G999G990D00') = TO_NUMBER(NVL(:P565_TOTAL_USD, '0'), '999G999G999G999G990D00')
+                ```
+        }
+        error {
+            errorMessage: Verifique la distribución de los medios de pago con el(los) monto(s) general de la orden.
+            displayLocation: inlineInNotification
+        }
+        serverSideCondition {
+            whenButtonPressed: @procesar-orden
+        }
+    )
+
+    validation totales-mayor-a-cero (
+        name: Totales Mayor a Cero
+        execution {
+            sequence: 20
+        }
+        validation {
+            plsqlExpression: TO_NUMBER(NVL(:P565_TOTAL_VES, '0'), '999G999G999G999G990D00') + TO_NUMBER(NVL(:P565_TOTAL_USD, '0'), '999G999G999G999G990D00') > 0
+        }
+        error {
+            errorMessage: NO hay artículos o Total errado
+        }
+        serverSideCondition {
+            whenButtonPressed: @procesar-orden
+        }
+    )
+
+    computation p565-biopago (
+        itemName: P565_BIOPAGO
+        execution {
+            sequence: 100
+        }
+        computation {
+            type: staticValue
+            staticValue: 0
+        }
+    )
+
+    computation p565-crypto (
+        itemName: P565_CRYPTO
+        execution {
+            sequence: 140
+        }
+        computation {
+            type: staticValue
+            staticValue: 0
+        }
+    )
+
+    computation p565-efective (
+        itemName: P565_EFECTIVE
+        execution {
+            sequence: 120
+        }
+        computation {
+            type: staticValue
+            staticValue: 0
+        }
+    )
+
+    computation p565-efectivo (
+        itemName: P565_EFECTIVO
+        execution {
+            sequence: 110
+        }
+        computation {
+            type: staticValue
+            staticValue: 0
+        }
+    )
+
+    computation p565-fecha (
+        itemName: P565_FECHA
+        execution {
+            sequence: 30
+        }
+        computation {
+            type: expression
+            plsqlExpression: TO_CHAR(LOCALTIMESTAMP,'DD/MM/YYYY HH:MI')
+        }
+    )
+
+    computation p565-pagomovil (
+        itemName: P565_PAGOMOVIL
+        execution {
+            sequence: 90
+        }
+        computation {
+            type: staticValue
+            staticValue: 0
+        }
+    )
+
+    computation p565-pdv (
+        itemName: P565_PDV
+        execution {
+            sequence: 80
+        }
+        computation {
+            type: staticValue
+            staticValue: 0
+        }
+    )
+
+    computation p565-rolusuario (
+        itemName: P565_ROLUSUARIO
+        execution {
+            sequence: 50
+        }
+        computation {
+            type: expression
+            plsqlExpression: DRM_QSYSAPP.user_rol_des(:APP_USER)
+        }
+    )
+
+    computation p565-usuario (
+        itemName: P565_USUARIO
+        execution {
+            sequence: 40
+        }
+        computation {
+            type: expression
+            plsqlExpression: :APP_USER
+        }
+    )
+
+    computation p565-zelle (
+        itemName: P565_ZELLE
+        execution {
+            sequence: 130
+        }
+        computation {
+            type: staticValue
+            staticValue: 0
+        }
+    )
+
+    process checkout-orden (
+        name: Checkout Orden
+        type: invokeApi
+        invoke {
+            package: HAO_QORDERS
+            procedureOrFunction: CREATE_ORDER
+        }
+        execution {
+            sequence: 20
+        }
+        successMessage {
+            successMessage: Orden MD HAOJIN &P565_ORDEN_ID. creada correctamente
+        }
+        advanced {
+            executionMappingIdentifier: 36101996317429483
+        }
+        serverSideCondition {
+            whenButtonPressed: @procesar-orden
+            type: itemIsNotNull
+            item: SHOPPING_CART_ITEMS_HAO
+        }
+
+        parameter p_app_user (
+            value {
+                type: expression
+                plsqlExpression: :APP_USER
+            }
+            advanced {
+                displaySequence: 30
+            }
+        )
+
+        parameter p_biopago_ves (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: item
+                item: P565_BIOPAGO_VES
+            }
+            advanced {
+                displaySequence: 130
+            }
+        )
+
+        parameter p_cliente_email (
+            value {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT cliente_email
+                      FROM drm_tcliente
+                     WHERE cliente_id = :P565_CLIENTE_ID
+                    ;
+                    ```
+            }
+            advanced {
+                displaySequence: 20
+            }
+        )
+
+        parameter p_cliente_nombre (
+            value {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT cliente_nombre
+                      FROM drm_tcliente
+                     WHERE cliente_id = :P565_CLIENTE_ID
+                    ;
+                    ```
+            }
+            advanced {
+                displaySequence: 10
+            }
+        )
+
+        parameter p_crypto_usd (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: item
+                item: P565_CRYPTO_USD
+            }
+            advanced {
+                displaySequence: 170
+            }
+        )
+
+        parameter p_efective_usd (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: item
+                item: P565_EFECTIVE_USD
+            }
+            advanced {
+                displaySequence: 150
+            }
+        )
+
+        parameter p_efectivo_ves (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: item
+                item: P565_EFECTIVO_VES
+            }
+            advanced {
+                displaySequence: 140
+            }
+        )
+
+        parameter p_orden_fiscal (
+            value {
+                type: item
+                item: P565_ORDEN_FISCAL
+            }
+            advanced {
+                displaySequence: 180
+            }
+        )
+
+        parameter p_orden_id (
+            parameter {
+                direction: out
+                dataType: number
+            }
+            value {
+                item: P565_ORDEN_ID
+            }
+            advanced {
+                displaySequence: 80
+            }
+        )
+
+        parameter p_orden_tclasemov (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: staticValue
+                staticValue: 2
+            }
+            advanced {
+                displaySequence: 50
+            }
+        )
+
+        parameter p_orden_tcliente (
+            parameter {
+                direction: out
+                dataType: number
+            }
+            value {
+                item: P565_CLIENTE_ID
+            }
+            advanced {
+                displaySequence: 70
+            }
+        )
+
+        parameter p_order_observacion (
+            value {
+                type: staticValue
+                staticValue: Prueba
+            }
+            advanced {
+                displaySequence: 60
+            }
+        )
+
+        parameter p_pagomovil_ves (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: item
+                item: P565_PAGOMOVIL_VES
+            }
+            advanced {
+                displaySequence: 120
+            }
+        )
+
+        parameter p_pdv_ves (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: item
+                item: P565_PDV_VES
+            }
+            advanced {
+                displaySequence: 110
+            }
+        )
+
+        parameter p_tasabcv (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT paramempresa_number
+                      FROM drm_tparamempresa
+                     WHERE paramempresa_codigo = 'TDBCV'
+                    ;
+                    ```
+            }
+            advanced {
+                displaySequence: 100
+            }
+        )
+
+        parameter p_tasaparalela (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT paramempresa_number
+                      FROM drm_tparamempresa
+                     WHERE paramempresa_codigo = 'TDPAR'
+                    ;
+                    ```
+            }
+            advanced {
+                displaySequence: 90
+            }
+        )
+
+        parameter p_zelle_usd (
+            parameter {
+                dataType: number
+            }
+            value {
+                type: item
+                item: P565_ZELLE_USD
+            }
+            advanced {
+                displaySequence: 160
+            }
+        )
+
+    )
+
+    process inicializar-items (
+        name: Inicializar Items
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN
+                    :P565_PDV_VES := NULL;
+                    :P565_PAGOMOVIL_VES:= NULL;
+                    :P565_BIOPAGO_VES:= NULL;
+                    :P565_EFECTIVO_VES:= NULL;
+                    :P565_EFECTIVE_USD:= NULL;
+                    :P565_ZELLE_USD := NULL;
+                    :P565_CRYPTO_USD:= NULL;
+                    --
+                    SELECT SUM(TO_NUMBER(NVL(c003,'0')) * DECODE(c001, 'USD', 1, 'USD-VES', 1, 0))
+                         , SUM(TO_NUMBER(NVL(n004,'0')))
+                         , SUM(TO_NUMBER(NVL(c003,'0')) * DECODE(c001, 'VES', 1, 0))
+                         , SUM(TO_NUMBER(NVL(n005,'0')))
+                      INTO :P565_UNIDADES_USD
+                         , :P565_TOTAL_USD
+                         , :P565_UNIDADES_VES
+                         , :P565_TOTAL_VES
+                      FROM apex_collections
+                     WHERE collection_name = 'PRODUCTS_HAO'
+                    ;
+                    --
+                END;    
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 36110856205429511
+        }
+    )
+
+    process vaciar-cesta (
+        name: Vaciar Cesta
+        type: invokeApi
+        invoke {
+            package: HAO_QORDERS
+            procedureOrFunction: CLEAR_CART
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 36101505749429480
+        }
+        serverSideCondition {
+            whenButtonPressed: @vaciar-cesta
+            type: itemIsNotNull
+            item: SHOPPING_CART_ITEMS_HAO
+        }
+    )
+
+    branch (
+        name: Go To Page 562
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 562
+                clearCache: 562
+            }
+        }
+    )
+
+)
+

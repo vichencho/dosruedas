@@ -1,0 +1,2387 @@
+page 761 (
+    name: Venta Productos MM
+    alias: VENTA-PRODUCTOS-MM1
+    title: Venta Productos MM
+    pageGroup: @administration
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            function getSelectedPlacasYPrecios() {
+                const regionId = "GRID_DETALLE"; 
+                const placaColumn = "UNIDADMOTO_PLACA"; 
+                const precioColumn = "PRECIO_SELECCIONADO";  // "PRECIO_SELECCIONADO"; // Cambia esto por el nombre técnico de tu columna de precio
+                
+                const targetPlacas = "762_PLACAS_AGREGAR";
+                const targetPrecios = "PRECIOS_AGREGAR"; 
+            
+                try {
+                    const igRegion = apex.region(regionId);
+                    const gridView = igRegion.call("getViews", "grid");
+                    const model = gridView.model;
+                    const selectedRecords = igRegion.call("getSelectedRecords");
+            
+                    if (selectedRecords.length === 0) {
+                        apex.item(targetPlacas).setValue('');
+                        apex.item(targetPrecios).setValue('');
+                        return;
+                    }
+            
+                    // 1. Extraer Placas (Texto plano)
+                    const placas = selectedRecords
+                        .map(record => model.getValue(record, placaColumn))
+                        .filter(p => p !== null && p !== undefined && String(p).trim() !== '');
+            
+                    // 2. Extraer Precios (Evitando el [object Object])
+                    const precios = selectedRecords
+                        .map(record => {
+                            const rawValue = model.getValue(record, precioColumn);
+                            
+                            // Si el valor es un objeto (típico de campos con LOV/Radio en IG), extraemos su valor real (v)
+                            if (typeof rawValue === 'object' && rawValue !== null) {
+                                return rawValue.v; // '.v' devuelve el valor de retorno (ej: 1255.00). Si quieres el texto visible, usa rawValue.d
+                            }
+                            
+                            // Si no es un objeto, intentamos obtener el valor visible por seguridad
+                            return model.getDisplayValue(record, precioColumn) || rawValue;
+                        })
+                        .filter(p => p !== null && p !== undefined && String(p).trim() !== '');
+            
+                    // 3. Inyectar en los ítems de la página 762
+                    apex.item(targetPlacas).setValue(placas.join(','));
+                    apex.item(targetPrecios).setValue(precios.join(','));
+            
+                    console.log("Placas listas:", placas.join(','));
+                    alert("Placas listas:" + placas.join(','));
+                    console.log("Precios listos:", precios.join(','));
+                    alert("Precios listos:" + precios.join(','));
+                    //
+                    apex.item('P762_PLACAS_AGREGAR').setValue(placas.join(','));
+                    apex.item('P762_PRECIOS_AGREGAR').setValue(precios.join(','));
+            
+                } catch (e) {
+                    console.error("Error en getSelectedPlacasYPrecios:", e);
+                }
+            }
+            ```
+    }
+    css {
+        inline:
+            ```css
+            .a-GV-controlBreakLabel {
+                font-weight: bold !important;
+                color: #566063; /* Opcional: un tono más oscuro para resaltar en el fondo gris del break */
+            }
+            
+            /* Estilos personalizados para las celdas del IG */
+            .celda-critica {
+                background-color: #ffcccc !important; /* Rojo suave */
+                color: #990000 !important;            /* Texto oscuro para legibilidad */
+                font-weight: bold;
+            }
+            
+            .celda-advertencia {
+                background-color: #fff3cd !important; /* Amarillo/Naranja suave */
+                color: #856404 !important;
+            }
+            
+            .celda-ok {
+                background-color: #d4edda !important; /* Verde suave */
+                color: #155724 !important;
+            }
+            
+            .producto-resaltar {
+                background-color: #e3e8ea ; /*  */
+                color: #131244 !important;
+            }
+            
+            .unidad-resaltar {
+                background-color: #cfeed1 ; /*  */
+                color: #131244 !important;
+            }
+            
+            
+            /* Definimos las clases que JS aplicará */
+            .col-negativo {
+              color: #0a0a0a;
+              background-color: #c27175;
+              font-family: 'Arial', sans-serif;
+              font-weight: bold;
+              padding: 10px;
+            }
+            
+            
+            /* Cuando el estado es 'N', APEX inyectará estilos que simulan el disabled */
+            .btn-procesar-maestro {
+                transition: all 0.2s ease;
+            }
+            
+            /* Selector que busca cuando el campo de control no es 'S' */
+            [data-value="N"] .btn-procesar-maestro,
+            .btn-procesar-maestro:not([class*="celda-ok"]) { /* Opción si manejas las clases previas */
+                opacity: 0.4 !important;
+                pointer-events: none !important; /* Deshabilita por completo el clic en el navegador */
+                cursor: not-allowed !important;
+            }
+            
+            .btn-procesar-master:([class="t-Button t-Button--simple t-Button--small t-Button--primary btn-procesar-maestro celda-critica"]) { /* Opción si manejas las clases previas */
+                opacity: 0.4 !important;
+                pointer-events: none !important; /* Deshabilita por completo el clic en el navegador */
+                cursor: not-allowed !important;
+            }
+            ```
+    }
+    security {
+        authorizationScheme: @drm-mm-gestion-oper
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+    help {
+        helpText:
+            ```html
+            <p>Para buscar datos, ingresa un término de búsqueda en el cuadro de diálogo de búsqueda o haz clic en los encabezados de las columnas para limitar los registros devueltos.</p>
+            
+            <p>Puedes realizar numerosas funciones haciendo clic en el botón de Acciones. Esto incluye seleccionar las columnas que se muestran/ocultan y su secuencia de visualización, además de numerosas funciones de datos y formato. También puedes definir vistas adicionales de los datos usando las opciones de gráfico, agrupar por y tabla dinámica.</p>
+            
+            <p>Si deseas guardar tus personalizaciones, selecciona informe, o haz clic en descargar para descargar los datos. Ingresa tu dirección de correo electrónico y el marco de tiempo en suscripción para que los datos te sean enviados regularmente.<p>
+            
+            <p>Para obtener información adicional, haz clic en Ayuda en la parte inferior del menú de Acciones.</p>
+            
+            <p>Haz clic en el botón de Reiniciar para restaurar el informe interactivo a la configuración predeterminada.</p>
+            ```
+    }
+
+    region blank (
+        name: Blank
+        type: staticContent
+        layout {
+            sequence: 40
+            parentRegion: @productos
+            slot: regionBody
+            startNewRow: false
+            columnSpan: 4
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--noUI
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region botones (
+        name: Botones
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @productos
+            slot: regionBody
+            startNewRow: false
+            columnSpan: 4
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--removeHeader js-removeLandmark
+                t-Region--noUI
+                t-Region--scrollBody
+                t-Form--noPadding
+                margin-top-none
+                margin-bottom-none
+                margin-left-none
+                margin-right-none
+            ]
+        }
+    )
+
+    region productos (
+        name: Productos
+        title: Productos DR MultiMarca
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT  p.producto_id
+                      , p.producto_producto || ' ' || (select marca_marca from drm_tmarca where marca_id = p.producto_tmarca) producto
+                    --  , (select marca_marca from drm_tmarca where marca_id = p.producto_tmarca) producto_marca
+                      --, sys.dbms_lob.getlength("PRODUCTO_DESCRI") producto_descri
+                      , (select categoria_categoria from dmm_tcategoria where categoria_id = p.producto_tcategoria) producto_categoria
+                      -- Decodifica 'Y' a 'Yes' y 'N' a 'No' para la disponibilidad del producto.
+                      --, DECODE(p.producto_activo, 'S','Sí','N','No') producto_activo
+                      , p.producto_activo producto_activo
+                   --   , (select sum(INVENT_EXISTENCIA) from drm_tinvent where INVENT_TPRODUCTO = p.producto_id) units  
+                      , p.producto_id AS img
+                      , p.producto_pnormal
+                      , P.producto_ppor2
+                      , CASE p.producto_aprueba_pcliente
+                            WHEN 'S' THEN p.producto_pcliente
+                            ELSE NULL
+                        END AS producto_pcliente
+                      , CASE p.producto_aprueba_pjefe
+                            WHEN 'S' THEN p.producto_pjefe
+                            ELSE NULL
+                        END AS producto_pjefe
+                      -- Genera un enlace APEX para ver los detalles del producto.
+                      , APEX_UTIL.PREPARE_URL( p_url => 'f?p='
+                                                     || :APP_ID
+                                                     || ':753:'
+                                                     || :APP_SESSION
+                                                     || '::::P753_PRODUCTO_ID:'
+                                                     || p.producto_id
+                        ) AS icon_link
+                      -- Genera una etiqueta <img> con estilo para la imagen del producto si existe.
+                      , DECODE(NVL(DBMS_LOB.GETLENGTH(p.producto_image), 0), 0, NULL,
+                          '<img alt="' || p.producto_producto || '" ' ||
+                          'title="' || p.producto_producto || '" ' ||
+                          'style="border: 4px solid #CCC; -moz-border-radius: 4px; -webkit-border-radius: 4px;" ' ||
+                          'src="' || APEX_UTIL.GET_BLOB_FILE_SRC('P753_PRODUCTO_IMAGE', p.producto_id) || '" ' ||
+                          'height="75" width="75" />'
+                        ) AS detail_img
+                      -- Obtiene la URL de la imagen del producto sin estilos.
+                      , DECODE(NVL(DBMS_LOB.GETLENGTH(p.producto_image), 0), 0, NULL,
+                          APEX_UTIL.GET_BLOB_FILE_SRC('P753_PRODUCTO_IMAGE', p.producto_id)
+                        ) AS detail_img_no_style
+                    -- , DRM_QPRODUCTO.User_Puede_Ver_Prod(:APP_USER, p.producto_id) User_Puede_Ver_Prod
+                     , CASE producto_tcategoria
+                            WHEN 1 
+                            THEN
+                                (select COUNT(*) from dmm_tunidadmoto where unidadmoto_tproducto = PRODUCTO_ID)
+                            ELSE
+                                NVL(producto_existencia_la, 0) + NVL(producto_existencia_vr, 0) + NVL(producto_existencia_lv, 0) + NVL(producto_existencia_ee, 0)  
+                       END UNIDADES
+                     --
+                     , CASE WHEN p.producto_tcategoria = 1 
+                            THEN (select COUNT(1) from dmm_tunidadmoto where unidadmoto_tproducto = p.producto_id and unidadmoto_tsede = 2)
+                            ELSE NVL(p.producto_existencia_la, 0)
+                       END AS producto_existencia_la 
+                       
+                     , CASE WHEN p.producto_tcategoria = 1 AND
+                                 (select COUNT(1) from dmm_tunidadmoto where unidadmoto_tproducto = p.producto_id and unidadmoto_tsede = 2) > 0
+                            THEN 'celda-ok'
+                            WHEN p.producto_tcategoria != 1 AND NVL(p.producto_existencia_la, 0) > 0 -- Se usa la columna origen en lugar del alias
+                            THEN 'celda-ok' 
+                            ELSE 'celda-critica'
+                       END AS producto_existencia_la_class 
+                     --
+                     , CASE WHEN p.producto_tcategoria = 1 
+                            THEN (select COUNT(1) from dmm_tunidadmoto where unidadmoto_tproducto = p.producto_id and unidadmoto_tsede = 1)
+                            ELSE NVL(p.producto_existencia_vr, 0)
+                       END AS producto_existencia_vr 
+                       
+                     , CASE WHEN p.producto_tcategoria = 1 AND
+                                 (select COUNT(1) from dmm_tunidadmoto where unidadmoto_tproducto = p.producto_id and unidadmoto_tsede = 1) > 0
+                            THEN 'celda-ok'
+                            WHEN p.producto_tcategoria != 1 AND NVL(p.producto_existencia_vr, 0) > 0 -- Se usa la columna origen en lugar del alias
+                            THEN 'celda-ok' 
+                            -- ELSE 'celda-critica'
+                            ELSE 'celda-critica!RAW'
+                       END AS producto_existencia_vr_class 
+                     --
+                     , CASE WHEN p.producto_tcategoria = 1 
+                            THEN (select COUNT(1) from dmm_tunidadmoto where unidadmoto_tproducto = p.producto_id and unidadmoto_tsede = 3)
+                            ELSE NVL(p.producto_existencia_lv, 0)
+                       END AS producto_existencia_lv 
+                       
+                     , CASE WHEN p.producto_tcategoria = 1 AND
+                                 (select COUNT(1) from dmm_tunidadmoto where unidadmoto_tproducto = p.producto_id and unidadmoto_tsede = 3) > 0
+                            THEN 'celda-ok'
+                            WHEN p.producto_tcategoria != 1 AND NVL(p.producto_existencia_lv, 0) > 0 -- Se usa la columna origen en lugar del alias
+                            THEN 'celda-ok' 
+                            ELSE 'celda-critica'
+                       END AS producto_existencia_lv_class 
+                     --
+                     , CASE WHEN p.producto_tcategoria = 1 
+                            THEN (select COUNT(1) from dmm_tunidadmoto where unidadmoto_tproducto = p.producto_id and unidadmoto_tsede = 4)
+                            ELSE NVL(p.producto_existencia_ee, 0)
+                       END AS producto_existencia_ee 
+                       
+                     , CASE WHEN p.producto_tcategoria = 1 AND
+                                 (select COUNT(1) from dmm_tunidadmoto where unidadmoto_tproducto = p.producto_id and unidadmoto_tsede = 4) > 0
+                            THEN 'celda-ok'
+                            WHEN p.producto_tcategoria != 1 AND NVL(p.producto_existencia_ee, 0) > 0 -- Se usa la columna origen en lugar del alias
+                            THEN 'celda-ok' 
+                            ELSE 'celda-critica'
+                       END AS producto_existencia_ee_class 
+                     --
+                     , CASE WHEN producto_tcategoria != 1 
+                            THEN 'Agregar'
+                            ELSE ''
+                       END AS accion
+                     --
+                     , '' SELECCIONAR_PRECIO
+                FROM dmm_tproducto p
+                 WHERE (
+                    -- Tu búsqueda dinámica actual por descripción o marca (Recuadro Verde)
+                    TRANSLATE(UPPER((select producto_marca from dmm_vproducto_descripcion where producto_id = p.producto_id)), 'ÁÉÍÓÚÜ', 'AEIOUU') 
+                    LIKE '%' || 
+                    REPLACE(TRIM(REGEXP_REPLACE(REGEXP_REPLACE(TRANSLATE(UPPER(:P761_BUSCAR), 'ÁÉÍÓÚÜ', 'AEIOUU'), '\b(EL|LOS|LA|LAS|DE|DEL|Y|CON)\b', ' ', 1, 0, 'i'), ' +', ' ')), ' ', '%') || '%'
+                 )
+                 -- NUEVA CONDICIÓN: Si ingresan una placa, filtra el maestro por el ID del producto vinculado a ella
+                 AND (:P761_BUSCAR_PLACA IS NULL OR p.producto_id IN (
+                        SELECT u.unidadmoto_tproducto 
+                          FROM dmm_tunidadmoto u 
+                         WHERE UPPER(u.unidadmoto_placa) = UPPER(TRIM(:P761_BUSCAR_PLACA))
+                           AND unidadmoto_testatus IN (1, 3)
+                     ))
+                FETCH FIRST 50 ROWS ONLY
+                ;
+                ```
+            pageItemsToSubmit: [
+                P761_BUSCAR
+                " P761_BUSCAR_PLACA"
+            ]
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: [
+                #DEFAULT#
+                t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+            icon: &P2_MI_ICONO.
+        }
+        advanced {
+            htmlDomId: GRID_MAESTRO
+        }
+        headerAndFooter {
+            headerText: <h2>Ventas MultiMarcas</h2>
+        }
+        edit {
+            enabled: true
+            allowedOperations: update
+        }
+        toolbar {
+            show: false
+        }
+        enableUsersTo {
+            flashback: false
+            defineChartView: false
+            download: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 219361741472792593
+        }
+
+        savedReport 1083798 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @PRODUCTO_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO
+                layout {
+                    width: 150
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_CATEGORIA
+                layout {
+                    show: false
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_ACTIVO
+                layout {
+                    width: 62.349999999999994
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @IMG
+                layout {
+                    sequence: 6
+                }
+            )
+
+            displayColumn (
+                column: @ICON_LINK
+                layout {
+                    sequence: 7
+                }
+            )
+
+            displayColumn (
+                column: @DETAIL_IMG
+                layout {
+                    sequence: 8
+                }
+            )
+
+            displayColumn (
+                column: @DETAIL_IMG_NO_STYLE
+                layout {
+                    sequence: 9
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADES
+                layout {
+                    width: 72
+                    sequence: 10
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_EXISTENCIA_LA
+                layout {
+                    sequence: 11
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_EXISTENCIA_VR
+                layout {
+                    sequence: 12
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_EXISTENCIA_LV
+                layout {
+                    sequence: 13
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_EXISTENCIA_EE
+                layout {
+                    sequence: 14
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_EXISTENCIA_LA_CLASS
+                layout {
+                    sequence: 16
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_EXISTENCIA_VR_CLASS
+                layout {
+                    sequence: 17
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_EXISTENCIA_LV_CLASS
+                layout {
+                    sequence: 18
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_EXISTENCIA_EE_CLASS
+                layout {
+                    sequence: 19
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_PNORMAL
+                layout {
+                    sequence: 15
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_PCLIENTE
+                layout {
+                    sequence: 21
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_PJEFE
+                layout {
+                    sequence: 22
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCTO_PPOR2
+                layout {
+                    sequence: 20
+                }
+            )
+
+            displayColumn (
+                column: @ACCION
+                layout {
+                    sequence: 26
+                }
+            )
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @SELECCIONAR_PRECIO
+                layout {
+                    sequence: 28
+                }
+            )
+
+            controlBreak (
+                column: @PRODUCTO_CATEGORIA
+                sort {
+                    nulls: last
+                }
+                layout {
+                    sequence: 1
+                }
+            )
+
+        )
+
+        column ACCION (
+            type: link
+            heading {
+                heading: Accion
+            }
+            layout {
+                sequence: 250
+            }
+            link {
+                target: {
+                    page: 764
+                    items: {
+                        P764_PRODUCTO_ID: &PRODUCTO_ID.
+                    }
+                    clearCache: 764
+                }
+                linkText: &ACCION.
+            }
+            source {
+                databaseColumn: ACCION
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            settings {
+                enableMultiSelect: false
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column DETAIL_IMG (
+            type: hidden
+            layout {
+                sequence: 190
+            }
+            source {
+                databaseColumn: DETAIL_IMG
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column DETAIL_IMG_NO_STYLE (
+            type: hidden
+            layout {
+                sequence: 200
+            }
+            source {
+                databaseColumn: DETAIL_IMG_NO_STYLE
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column ICON_LINK (
+            type: hidden
+            layout {
+                sequence: 180
+            }
+            source {
+                databaseColumn: ICON_LINK
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column IMG (
+            type: hidden
+            layout {
+                sequence: 170
+            }
+            source {
+                databaseColumn: IMG
+                dataType: number
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column PRODUCTO (
+            type: displayOnly
+            heading {
+                heading: Producto
+            }
+            layout {
+                sequence: 60
+            }
+            appearance {
+                cssClasses: producto-resaltar
+            }
+            source {
+                databaseColumn: PRODUCTO
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: none
+            }
+            enableUsersTo {
+                sort: false
+            }
+        )
+
+        column PRODUCTO_ACTIVO (
+            type: hidden
+            layout {
+                sequence: 160
+            }
+            source {
+                databaseColumn: PRODUCTO_ACTIVO
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column PRODUCTO_CATEGORIA (
+            type: displayOnly
+            heading {
+                heading: Categoría
+            }
+            layout {
+                sequence: 30
+            }
+            appearance {
+                cssClasses: .bold
+            }
+            source {
+                databaseColumn: PRODUCTO_CATEGORIA
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: none
+            }
+        )
+
+        column PRODUCTO_EXISTENCIA_EE (
+            type: displayOnly
+            heading {
+                heading: El Espinal
+            }
+            layout {
+                sequence: 150
+                columnAlignment: center
+            }
+            appearance {
+                cssClasses: &PRODUCTO_EXISTENCIA_EE_CLASS.
+            }
+            source {
+                databaseColumn: PRODUCTO_EXISTENCIA_EE
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column PRODUCTO_EXISTENCIA_EE_CLASS (
+            type: hidden
+            layout {
+                sequence: 240
+            }
+            source {
+                databaseColumn: PRODUCTO_EXISTENCIA_EE_CLASS
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column PRODUCTO_EXISTENCIA_LA (
+            type: displayOnly
+            heading {
+                heading: La Asunción
+            }
+            layout {
+                sequence: 120
+                columnAlignment: center
+            }
+            appearance {
+                cssClasses: &PRODUCTO_EXISTENCIA_LA_CLASS.
+            }
+            source {
+                databaseColumn: PRODUCTO_EXISTENCIA_LA
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+            advanced {
+                columnInitJavaScriptFunction:
+                    ```javascript-browser
+                    function( options ) {
+                        options.features = options.features || {};
+                        options.features.sort = false;
+                        return options;
+                    }
+                    ```
+            }
+        )
+
+        column PRODUCTO_EXISTENCIA_LA_CLASS (
+            type: hidden
+            layout {
+                sequence: 210
+            }
+            source {
+                databaseColumn: PRODUCTO_EXISTENCIA_LA_CLASS
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column PRODUCTO_EXISTENCIA_LV (
+            type: displayOnly
+            heading {
+                heading: La Vecindad
+            }
+            layout {
+                sequence: 140
+                columnAlignment: center
+            }
+            appearance {
+                cssClasses: &PRODUCTO_EXISTENCIA_LV_CLASS.
+            }
+            source {
+                databaseColumn: PRODUCTO_EXISTENCIA_LV
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column PRODUCTO_EXISTENCIA_LV_CLASS (
+            type: hidden
+            layout {
+                sequence: 230
+            }
+            source {
+                databaseColumn: PRODUCTO_EXISTENCIA_LV_CLASS
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column PRODUCTO_EXISTENCIA_VR (
+            type: displayOnly
+            heading {
+                heading: Villa Rosa
+            }
+            layout {
+                sequence: 130
+                columnAlignment: center
+            }
+            appearance {
+                cssClasses: &PRODUCTO_EXISTENCIA_VR_CLASS.
+            }
+            source {
+                databaseColumn: PRODUCTO_EXISTENCIA_VR
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column PRODUCTO_EXISTENCIA_VR_CLASS (
+            type: hidden
+            layout {
+                sequence: 220
+            }
+            source {
+                databaseColumn: PRODUCTO_EXISTENCIA_VR_CLASS
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column PRODUCTO_ID (
+            type: hidden
+            layout {
+                sequence: 50
+            }
+            source {
+                databaseColumn: PRODUCTO_ID
+                dataType: number
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+            advanced {
+                htmlDomId: PRODUCTO_ID
+            }
+        )
+
+        column PRODUCTO_PCLIENTE (
+            type: displayOnly
+            heading {
+                heading: PVP</br>Cliente
+            }
+            layout {
+                sequence: 90
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G990D00
+            }
+            source {
+                databaseColumn: PRODUCTO_PCLIENTE
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column PRODUCTO_PJEFE (
+            type: displayOnly
+            heading {
+                heading: PVP</br>Jefe
+            }
+            layout {
+                sequence: 100
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G990D00
+            }
+            source {
+                databaseColumn: PRODUCTO_PJEFE
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column PRODUCTO_PNORMAL (
+            type: displayOnly
+            heading {
+                heading: PVP</br>Normal
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G990D00
+            }
+            source {
+                databaseColumn: PRODUCTO_PNORMAL
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column PRODUCTO_PPOR2 (
+            type: displayOnly
+            heading {
+                heading: Precio</br>Si 2
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G990D00
+            }
+            source {
+                databaseColumn: PRODUCTO_PPOR2
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column SELECCIONAR_PRECIO (
+            type: selectList
+            heading {
+                heading: Precio</br>Seleccionado
+            }
+            lov {
+                type: sharedComponent
+                lov: @dmm-precios-venta-din
+                displayExtraValues: false
+                nullDisplayValue: -Seleccione Precio-
+            }
+            cascadingLov {
+                parentColumns: PRODUCTO_ID
+                itemsToSubmit: PRODUCTO_ID
+            }
+            layout {
+                sequence: 270
+            }
+            source {
+                databaseColumn: SELECCIONAR_PRECIO
+                dataType: varchar2
+            }
+        )
+
+        column UNIDADES (
+            type: displayOnly
+            heading {
+                heading: #
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                databaseColumn: UNIDADES
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+    )
+
+    region unidades (
+        name: Unidades
+        title: Unidades
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT unidadmoto_id
+                     , unidadmoto_tproducto
+                     , (select sede_sede from drm_tsede where sede_id = unidadmoto_tsede ) unidadmoto_tsede
+                     , (select condicion_condicion from dmm_tcondicion where condicion_id = unidadmoto_tcondicion ) unidadmoto_tcondicion
+                     , (select color_color from dmm_tcolor where color_id = unidadmoto_tcolor ) unidadmoto_tcolor
+                     , (select estatus_estatus from dmm_testatus where estatus_id = unidadmoto_testatus ) unidadmoto_testatus
+                     , unidadmoto_placa
+                     , unidadmoto_detallecondicion
+                     , unidadmoto_descuento
+                     , created
+                     , created_by
+                     , updated
+                     , updated_by
+                  FROM dmm_tunidadmoto
+                 WHERE unidadmoto_testatus = 1
+                   AND unidadmoto_placa = DECODE(:P761_BUSCAR_PLACA, NULL, unidadmoto_placa, :P761_BUSCAR_PLACA)
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: [
+                #DEFAULT#
+                t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        masterDetail {
+            masterRegion: @productos
+        }
+        advanced {
+            htmlDomId: GRID_DETALLE
+        }
+        edit {
+            enabled: true
+            allowedOperations: update
+        }
+        componentAppearance {
+            selectFirstRow: false
+        }
+        toolbar {
+            controls: [
+                actionsMenu
+                resetButton
+            ]
+        }
+        enableUsersTo {
+            flashback: false
+            defineChartView: false
+            download: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 324232038611024510
+        }
+
+        savedReport 1060251 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @PRECIO_SELECCIONADO
+                layout {
+                    sequence: 15
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADMOTO_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADMOTO_TPRODUCTO
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADMOTO_TSEDE
+                layout {
+                    show: false
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADMOTO_TCONDICION
+                layout {
+                    sequence: 7
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADMOTO_TCOLOR
+                layout {
+                    sequence: 6
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADMOTO_TESTATUS
+                layout {
+                    sequence: 10
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADMOTO_PLACA
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADMOTO_DESCUENTO
+                layout {
+                    sequence: 9
+                }
+            )
+
+            displayColumn (
+                column: @CREATED
+                layout {
+                    sequence: 11
+                }
+            )
+
+            displayColumn (
+                column: @CREATED_BY
+                layout {
+                    sequence: 12
+                }
+            )
+
+            displayColumn (
+                column: @UPDATED
+                layout {
+                    sequence: 13
+                }
+            )
+
+            displayColumn (
+                column: @UPDATED_BY
+                layout {
+                    sequence: 14
+                }
+            )
+
+            displayColumn (
+                column: @UNIDADMOTO_DETALLECONDICION
+                layout {
+                    sequence: 8
+                }
+            )
+
+            controlBreak (
+                column: @UNIDADMOTO_TSEDE
+                sort {
+                    nulls: last
+                }
+                layout {
+                    sequence: 1
+                }
+            )
+
+            highlight con-imperfecciones (
+                name: Con Imperfecciones
+                condition {
+                    column: @UNIDADMOTO_TCONDICION
+                    operator: notIn
+                    value: NormalExtra
+                }
+                colors {
+                    background: #fbfbdb
+                }
+                execution {
+                    sequence: 5
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column CREATED (
+            type: hidden
+            layout {
+                sequence: 120
+            }
+            source {
+                databaseColumn: CREATED
+                dataType: date
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column CREATED_BY (
+            type: hidden
+            layout {
+                sequence: 130
+            }
+            source {
+                databaseColumn: CREATED_BY
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column PRECIO_SELECCIONADO (
+            type: selectList
+            heading {
+                heading: Precio a Aplicar
+                alignment: center
+            }
+            lov {
+                type: sharedComponent
+                lov: @dmm-precios-ventamoto-din
+                displayExtraValues: false
+                nullDisplayValue: - Seleccione Precio -
+            }
+            cascadingLov {
+                parentColumns: [
+                    UNIDADMOTO_ID
+                    APEX$ROW_SELECTOR
+                ]
+                itemsToSubmit: UNIDADMOTO_TPRODUCTO
+            }
+            layout {
+                sequence: 160
+                columnAlignment: center
+            }
+            source {
+                type: none
+            }
+            enableUsersTo {
+                hide: false
+            }
+            readOnly {
+                type: never
+            }
+        )
+
+        column UNIDADMOTO_DESCUENTO (
+            type: displayOnly
+            heading {
+                heading: Descuento ($)
+                alignment: center
+            }
+            layout {
+                sequence: 100
+                columnAlignment: center
+            }
+            appearance {
+                formatMask: 999G999G999G990D00
+            }
+            source {
+                databaseColumn: UNIDADMOTO_DESCUENTO
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+            security {
+                authorizationScheme: @drm-mm-gestion-oper
+            }
+        )
+
+        column UNIDADMOTO_DETALLECONDICION (
+            type: displayOnly
+            heading {
+                heading: Detalle Condición
+                alignment: center
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                databaseColumn: UNIDADMOTO_DETALLECONDICION
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: none
+            }
+            enableUsersTo {
+                sort: false
+            }
+        )
+
+        column UNIDADMOTO_ID (
+            type: hidden
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: UNIDADMOTO_ID
+                dataType: number
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column UNIDADMOTO_PLACA (
+            type: displayOnly
+            heading {
+                heading: Placa
+                alignment: center
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                databaseColumn: UNIDADMOTO_PLACA
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column UNIDADMOTO_TCOLOR (
+            type: displayOnly
+            heading {
+                heading: Color
+                alignment: center
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                databaseColumn: UNIDADMOTO_TCOLOR
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: useLov
+            }
+        )
+
+        column UNIDADMOTO_TCONDICION (
+            type: displayOnly
+            heading {
+                heading: Condición
+                alignment: center
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                databaseColumn: UNIDADMOTO_TCONDICION
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: useLov
+            }
+        )
+
+        column UNIDADMOTO_TESTATUS (
+            type: hidden
+            layout {
+                sequence: 110
+            }
+            source {
+                databaseColumn: UNIDADMOTO_TESTATUS
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column UNIDADMOTO_TPRODUCTO (
+            type: hidden
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: UNIDADMOTO_TPRODUCTO
+                dataType: number
+            }
+            masterDetail {
+                masterColumn: @PRODUCTO_ID
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column UNIDADMOTO_TSEDE (
+            type: displayOnly
+            heading {
+                heading: Sede
+                alignment: center
+            }
+            lov {
+                type: sharedComponent
+                lov: @drm-tsede-sede-conteo
+                displayExtraValues: false
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                databaseColumn: UNIDADMOTO_TSEDE
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: useLov
+            }
+        )
+
+        column UPDATED (
+            type: hidden
+            layout {
+                sequence: 140
+            }
+            source {
+                databaseColumn: UPDATED
+                dataType: date
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column UPDATED_BY (
+            type: hidden
+            layout {
+                sequence: 150
+            }
+            source {
+                databaseColumn: UPDATED_BY
+                dataType: varchar2
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+    )
+
+    pageItem P761_BUSCAR (
+        type: textField
+        label {
+            label: Búscar por descripción y/o marca
+            alignment: left
+        }
+        settings {
+            textCase: upper
+        }
+        layout {
+            sequence: 10
+            region: @productos
+            slot: regionBody
+            alignment: left
+            columnSpan: 4
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                margin-right-none
+            ]
+            width: 30
+        }
+    )
+
+    pageItem P761_BUSCAR_PLACA (
+        type: textField
+        label {
+            label: Buscar por placa
+            alignment: left
+        }
+        settings {
+            textCase: upper
+        }
+        layout {
+            sequence: 20
+            region: @blank
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    pageItem P761_CANTIDAD_SELECCIONADA (
+        type: numberField
+        label {
+            label: Cantidad Seleccionada
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @blank
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P761_PLACAS_AGREGAR (
+        type: textField
+        label {
+            label: P761_PLACAS_AGREGAR
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            slot: body
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    pageItem P761_PRECIOS_AGREGAR (
+        type: textField
+        label {
+            label: P761_PRECIOS_AGREGAR
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            slot: body
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    pageItem P761_PRODUCTO_ID (
+        type: numberField
+        label {
+            label: Producto Id
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            slot: body
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    button agregar (
+        buttonName: Agregar
+        label: Agregar
+        layout {
+            sequence: 10
+            region: @unidades
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: [
+                t-Button--large
+                t-Button--success
+                t-Button--stretch
+            ]
+        }
+        behavior {
+            action: triggerAction
+        }
+
+        triggerAction native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: NULL;
+                itemsToSubmit: [
+                    P761_PLACAS_AGREGAR
+                    P761_PRECIOS_AGREGAR
+                ]
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        triggerAction native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: getSelectedPlacasYPrecios();
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        triggerAction native-submit-page (
+            action: submitPage
+            settings {
+                requestButtonName: Agregar
+                showProcessing: false
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+    )
+
+    button atras (
+        buttonName: Atras
+        label: Atrás
+        layout {
+            sequence: 20
+            region: @botones
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--large
+                t-Button--primary
+                t-Button--iconLeft
+                t-Button--padLeft
+                t-Button--gapRight
+                t-Button--padTop
+            ]
+            icon: fa-backward
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 701
+                clearCache: 761
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button buscar-placa (
+        buttonName: Buscar_Placa
+        label: Buscar Placa
+        layout {
+            sequence: 30
+            region: @blank
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+                t-Button--gapTop
+            ]
+            cssClasses: unidad-resaltar
+            icon: fa-search
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Agregar Producto
+        layout {
+            sequence: 20
+            region: @productos
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--success
+                t-Button--iconLeft
+                t-Button--gapRight
+            ]
+            icon: fa-table-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 753
+                clearCache: 753
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button limpiar (
+        buttonName: Limpiar
+        label: Limpiar
+        layout {
+            sequence: 10
+            region: @botones
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--large
+                t-Button--warning
+                t-Button--iconLeft
+                t-Button--gapLeft
+                t-Button--gapRight
+                t-Button--padTop
+            ]
+            icon: fa-refresh
+        }
+        behavior {
+            action: triggerAction
+        }
+
+        triggerAction native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    apex.item("P761_BUSCAR").setValue("");
+                    apex.item("P761_BUSCAR_PLACA").setValue("");
+                    apex.item("P761_PRODUCTO_ID").setValue("");
+                    apex.item("P761_PLACAS_AGREGAR").setValue("");
+                    apex.item("P761_PRECIOS_AGREGAR").setValue("");
+                    apex.region("GRID_MAESTRO").refresh();
+                    apex.item("P761_BUSCAR").setFocus();
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction busca-placa (
+        name: Busca Placa
+        execution {
+            sequence: 140
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @buscar-placa
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P761_BUSCAR_PLACA
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @productos
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction cambiar-seleccion (
+        name: Cambiar Seleccion
+        execution {
+            sequence: 190
+        }
+        when {
+            selectionType: columns
+            interactiveGrid: @unidades
+            columns: APEX$ROW_SELECTOR
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: columns
+                columns: UNIDADMOTO_ID
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction cambio-en-seleccion (
+        name: Cambio en Seleccion
+        execution {
+            sequence: 150
+        }
+        when {
+            event: region/interactiveGrid/interactivegridselectionchange
+            selectionType: region
+            region: @unidades
+        }
+
+        action js-conteo (
+            name: JS Conteo
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    //alert('Entró a Cambio en Seleccion - JS Conteo');
+                    // Obtener el conteo de filas seleccionadas en el Grid Detalle
+                    let regDetalle = apex.region("GRID_DETALLE");
+                    if (regDetalle) {
+                        let gridView = regDetalle.call("getViews", "grid");
+                        if (gridView && gridView.model) {
+                            let nroSeleccionados = gridView.model.getSelectedRecords().length;
+                            
+                            // Si el proceso de autoselección por placa acaba de marcar una, forzar mínimo 1
+                            if (nroSeleccionados === 0 && apex.item("P761_BUSCAR_PLACA").getValue() !== "") {
+                                nroSeleccionados = 1;
+                            }
+                            
+                            // Guardar el valor en el item de sesión de forma síncrona
+                            apex.item("P761_CANTIDAD_SELECCIONADA").setValue(nroSeleccionados);
+                        }
+                    }
+                    ```
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction cambio-en-seleccion-maestro (
+        name: Cambio en Seleccion Maestro
+        execution {
+            sequence: 10
+        }
+        when {
+            event: region/interactiveGrid/interactivegridselectionchange
+            selectionType: region
+            region: @productos
+        }
+
+        action js-setear-id (
+            name: JS Setear ID
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    // Setear item P761_PRODUCTO_ID en fila seleccionada en el Grid Maestro
+                    let regMaestro = apex.region("GRID_MAESTRO");
+                    
+                    if (regMaestro) {
+                        let gridView = regMaestro.call("getViews", "grid");
+                        
+                        if (gridView && gridView.model) {
+                            let selectedRecords = gridView.model.getSelectedRecords();
+                            
+                            if (selectedRecords.length > 0) {
+                                let firstSelectedRecord = selectedRecords[0];
+                                
+                                // *** AÑADE ESTA LÍNEA PARA INSPECCIONAR EL OBJETO ***
+                                // console.log("Primer registro seleccionado:", firstSelectedRecord); 
+                                // *** Esto te mostrará todas las propiedades disponibles y sus nombres correctos. ***
+                                
+                                // Busca en la salida de la consola la propiedad que contiene el ID del producto
+                                // Por ejemplo, podría ser C_PRODUCTO_ID, PRODUCT_ID, ID_PRODUCTO, etc.
+                                //let vproductoid = firstSelectedRecord.PRODUCTO_ID; // 2 es la columna del registro seleccionado
+                                let vproductoid = firstSelectedRecord[1];
+                    
+                                // Log para verificar el valor obtenido
+                                // console.log("Valor de PRODUCTO_ID en la fila seleccionada:", vproductoid);
+                                
+                                // Guardar el valor en el item de sesión
+                                if (vproductoid !== undefined && vproductoid !== null) { // Solo setear si el valor se encontró en el registro y no es nulo
+                                    apex.item("P761_PRODUCTO_ID").setValue(vproductoid);
+                                    // console.log("Item P761_PRODUCTO_ID seteado a:", vproductoid);
+                                } else {
+                                    // console.warn("La columna 'PRODUCTO_ID' no fue encontrada o es undefined/null en el registro seleccionado.");
+                                    apex.item("P761_PRODUCTO_ID").setValue(null); // Limpiar si no se encontró el valor
+                                }
+                            } else {
+                                // console.log("No hay filas seleccionadas en el Grid Maestro.");
+                                apex.item("P761_PRODUCTO_ID").setValue(null); 
+                            }
+                        } else {
+                            console.error("No se pudo obtener la vista de cuadrícula o el modelo para GRID_MAESTRO.");
+                        }
+                    } else {
+                        console.error("No se encontró la región con Static ID 'GRID_MAESTRO'.");
+                    }
+                    ```
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction click-boton-atras (
+        name: Click Boton Atras
+        execution {
+            sequence: 70
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @atras
+        }
+
+        action native-clear (
+            action: clear
+            affectedElements {
+                selectionType: items
+                items: P761_BUSCAR
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction edit-report-dialog-closed (
+        name: Edit Report - Dialog Closed
+        execution {
+            sequence: 20
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @productos
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @productos
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction enable-disable-accion (
+        name: Enable  Disable Accion
+        execution {
+            sequence: 180
+        }
+        when {
+            selectionType: columns
+            interactiveGrid: @productos
+            columns: SELECCIONAR_PRECIO
+        }
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: columns
+                columns: ACCION
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction enfocar-item-buscar (
+        name: Enfocar Item Buscar
+        execution {
+            sequence: 110
+        }
+        when {
+            event: ready
+        }
+
+        action native-set-focus (
+            action: setFocus
+            affectedElements {
+                selectionType: items
+                items: P761_BUSCAR
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction refrescar-busqueda (
+        name: Refrescar Busqueda
+        execution {
+            sequence: 20
+        }
+        when {
+            event: keyup
+            selectionType: items
+            items: P761_BUSCAR
+        }
+        clientSideCondition {
+            type: jsExpression
+            javaScriptExpression: $v('P761_BUSCAR').length >= 4
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @productos
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction refresco-inicial (
+        name: Refresco Inicial
+        execution {
+            sequence: 80
+        }
+        when {
+            event: ready
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @productos
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction seleccionar-unidad-por-placa-post-carga (
+        name: Seleccionar Unidad por Placa Post-Carga_1
+        execution {
+            sequence: 170
+        }
+        when {
+            event: region/interactiveGrid/gridpagechange
+            selectionType: region
+            region: @unidades
+        }
+
+        action js-busca-placa-en-detalle (
+            name: JS Busca Placa en Detalle
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    //alert('Entró a Seleccionar Unidad por Placa Post-Carga - JS Busca Placa en Detalle');
+                    let placaBuscada = apex.item("P761_BUSCAR_PLACA").getValue().trim().toUpperCase();
+                    
+                    if (placaBuscada !== "") {
+                        let regDetalle = apex.region("GRID_DETALLE");
+                        
+                        if (regDetalle) {
+                            let gridView = regDetalle.call("getViews", "grid");
+                            
+                            if (gridView && gridView.view$ && gridView.model) {
+                                let modelo = gridView.model;
+                                let registroEncontrado = null;
+                    
+                                // Buscamos el registro en el modelo
+                                modelo.forEach(function(record) {
+                                    let placaFila = modelo.getValue(record, "UNIDADMOTO_PLACA");
+                                    
+                                    if (placaFila && typeof placaFila === 'object') {
+                                        placaFila = placaFila.v;
+                                    }
+                    
+                                    if (placaFila && String(placaFila).toUpperCase().trim() === placaBuscada) {
+                                        registroEncontrado = record;
+                                    }
+                                });
+                    
+                                if (registroEncontrado) {
+                                    // ESTA ES LA LÍNEA CLAVE: Le ordenamos directamente al Widget visual 
+                                    // que pinte el renglón y el checkbox usando el registro del modelo.
+                                    gridView.view$.grid("setSelectedRecords", [registroEncontrado], true);
+                                    
+                                    // Buscamos la fila en el HTML para hacer el scroll
+                                    let recordId = modelo.getRecordId(registroEncontrado);
+                                    let filaHtml$ = gridView.view$.find(`tr[data-id="${recordId}"]`);
+                                    
+                                    if (filaHtml$.length > 0) {
+                                        // Limpiamos cualquier otra fila seleccionada previamente en el Grid
+                                        gridView.view$.grid("setSelectedRecords", [], true);
+                                        
+                                        // 3. EL TRUCO: Buscamos el elemento de selección (el checkbox o la primera celda) y simulamos un Click físico
+                                        let selector$ = filaHtml$.find('.a-GV-selCheckbox, td:first');
+                                        let selectorFila$ = filaHtml$.find('.a-GV-cell');
+                                        
+                                        if (selector$.length > 0) {
+                                            selector$.trigger('click'); // Simula la interacción humana exacta
+                                            selectorFila$.css('background-color', '#CFEED1'); // Sintaxis correcta
+                    
+                                        } else {
+                                            filaHtml$.trigger('click'); // Contingencia si no halla el elemento interno
+                                        }
+                    
+                                        //filaHtml$[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                        
+                                        // Destello amarillo de confirmación
+                                        filaHtml$.css('background-color', '#DD5E0F');
+                                        setTimeout(function() {
+                                            filaHtml$.css("background-color", "");
+                                        }, 1500);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction si-mayor-a-cero (
+        name: Si Mayor a Cero
+        execution {
+            sequence: 130
+        }
+        when {
+            selectionType: items
+            items: P761_CANTIDAD_SELECCIONADA
+        }
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: button
+                button: @agregar
+            }
+            execution {
+                sequence: 20
+            }
+            clientSideCondition {
+                type: item=value
+                item: P761_CANTIDAD_SELECCIONADA
+                value: 0
+            }
+        )
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: button
+                button: @agregar
+            }
+            execution {
+                sequence: 10
+            }
+            clientSideCondition {
+                type: item>value
+                item: P761_CANTIDAD_SELECCIONADA
+                value: 0
+            }
+        )
+
+    )
+
+    process new (
+        name: New
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                :P761_BUSCAR := NULL;
+                :P761_BUSCAR_PLACA := NULL;
+                :P761_PRODUCTO_ID := NULL;
+                :P761_PLACAS_AGREGAR := NULL;
+                :P761_PRECIOS_AGREGAR := NULL;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 111094401661314201
+        }
+    )
+
+    process productos-save-interactive-grid-data (
+        name: Productos - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @productos
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 111082182914314144
+        }
+    )
+
+    process unidades-save-interactive-grid-data (
+        name: Unidades - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @unidades
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 111093084604314177
+        }
+    )
+
+    branch (
+        name: Pre Orden de Venta
+        execution {
+            sequence: 10
+            point: processing
+        }
+        behavior {
+            target: {
+                page: 763
+                items: {
+                    P763_PRODUCTO_ID: &P761_PRODUCTO_ID.
+                    P763_PLACAS_AGREGAR: &P761_PLACAS_AGREGAR.
+                    P763_PRECIOS_AGREGAR: &P761_PRECIOS_AGREGAR.
+                }
+                clearCache: 763
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @agregar
+        }
+    )
+
+)
+

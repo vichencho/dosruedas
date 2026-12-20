@@ -1,0 +1,54 @@
+page 701 (
+    name: DR Multi Marcas
+    alias: DR-MULTI-MARCA
+    title: DR Multi Marca
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        authorizationScheme: @drm-mm-gestion-oper
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region page-navigation-operaciones (
+        name: Page Navigation Operaciones
+        type: list
+        source {
+            list: @dr-multimarcas
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        headerAndFooter {
+            headerText: <h2>Gestión DR MultiMarcas</h2>
+        }
+        security {
+            authorizationScheme: @drm-mm-gestion-oper
+        }
+        componentAppearance {
+            listTemplate: @/cards
+            templateOptions: [
+                #DEFAULT#
+                u-colors
+                t-Cards--displaySubtitle
+                t-Cards--featured t-Cards--block force-fa-lg
+                t-Cards--displayIcons
+                t-Cards--4cols
+                t-Cards--hideBody
+                t-Cards--animColorFill
+            ]
+        }
+    )
+
+)
+

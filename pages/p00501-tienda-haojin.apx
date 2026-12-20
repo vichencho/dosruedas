@@ -1,0 +1,54 @@
+page 501 (
+    name: Tienda HAOJIN
+    alias: TIENDA-HAOJIN
+    title: Tienda HAOJIN
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        authorizationScheme: @hao-gestion-admin
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region page-navigation-operaciones (
+        name: Page Navigation Operaciones
+        type: list
+        source {
+            list: @gestión-tienda-haojin
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        headerAndFooter {
+            headerText: <h2>Gestión DR Multimarcas</h2>
+        }
+        security {
+            authorizationScheme: @drm-hao-gestion-oper
+        }
+        componentAppearance {
+            listTemplate: @/cards
+            templateOptions: [
+                #DEFAULT#
+                u-colors
+                t-Cards--displaySubtitle
+                t-Cards--featured t-Cards--block force-fa-lg
+                t-Cards--displayIcons
+                t-Cards--4cols
+                t-Cards--hideBody
+                t-Cards--animColorFill
+            ]
+        }
+    )
+
+)
+

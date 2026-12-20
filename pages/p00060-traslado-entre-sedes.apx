@@ -1,0 +1,1993 @@
+page 60 (
+    name: Traslado Entre Sedes
+    alias: TRASLADO-ENTRE-SEDES
+    title: Traslado Entre Sedes
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region entradas (
+        name: Entradas
+        title: Entradas (Solicitudes)
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT traslado_id 
+                     , traslado_tclasemov
+                     , tinvent_rec_id traslado_tinvent_rec
+                     , producto_id
+                     , producto producto_producto
+                     , sede_envia sede_sede_env
+                     , sede_solicita sede_sede_rec
+                     , tinvent_env_id traslado_tinvent_env
+                     , traslado_cantidad
+                     , tusuario_sol_id traslado_tusuario_sol
+                     , usuario_solicita usuario_usuario_solicita
+                     , usuario_usuario_sol usuario_usuario_sol
+                     , tusuario_env_id traslado_tusuario_env
+                     , usuario_envia usuario_usuario_env
+                     , tusuario_rec_id traslado_tusuario_rec
+                     , USUARIO_RECIBE usuario_usuario_rec
+                     , fecha_solicitado traslado_fecha_sol
+                     , fecha_enviado traslado_fecha_env
+                     , fecha_recibido traslado_fecha_rec
+                     , observacion_solicitud traslado_observacion_sol
+                     , observacion_enviado traslado_observacion_env
+                     , observacion_recibido traslado_observacion_rec
+                     , estatus
+                     , DECODE(accion,'Enviar', 'Ver', accion) accion
+                     , created
+                     , created_by
+                     , updated
+                     , updated_by
+                  FROM drm_vtraslado
+                WHERE sede_rec_id = DECODE(drm_qsysapp.user_sede(:APP_USER), 999, sede_rec_id, drm_qsysapp.user_sede(:APP_USER))
+                /*WHERE sede_rec_id = DECODE(
+                                      drm_qsysapp.is_super_administrator(:APP_USER), 
+                                      TRUE, 
+                                      sede_rec_id, 
+                                      drm_qsysapp.user_sede(:APP_USER)
+                                    )*/
+                  AND (
+                      (:P60_INCLUIR_PROCESADOS = 1)                      -- Incluir todos
+                      OR 
+                      (:P60_INCLUIR_PROCESADOS = 2 AND accion != 'Ver')  -- No incluir completados
+                      OR 
+                      (:P60_INCLUIR_PROCESADOS = 3 AND accion = 'Ver')   -- Solo completados
+                  )
+                ```
+            pageItemsToSubmit: P60_INCLUIR_PROCESADOS
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            rowsPerPage: false
+            savePublicReport: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 65798503418634342
+        }
+
+        column ACCION (
+            type: link
+            heading {
+                heading: Acción
+            }
+            layout {
+                sequence: 240
+            }
+            link {
+                target: {
+                    page: 61
+                    items: {
+                        P61_TRASLADO_ID: #TRASLADO_ID#
+                        P61_USUARIO_SOLICITA: #USUARIO_USUARIO_SOL#
+                    }
+                    clearCache: 61
+                }
+                linkText: #ACCION#
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column CREATED (
+            type: hidden
+            heading {
+                heading: Created
+            }
+            layout {
+                sequence: 250
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column CREATED_BY (
+            type: hidden
+            heading {
+                heading: Created By
+            }
+            layout {
+                sequence: 260
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column ESTATUS (
+            type: plainText
+            heading {
+                heading: Estatus
+            }
+            layout {
+                sequence: 230
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column PRODUCTO_ID (
+            type: plainText
+            heading {
+                heading: "ID<br>Producto "
+                alignment: center
+            }
+            layout {
+                sequence: 40
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        column PRODUCTO_PRODUCTO (
+            type: plainText
+            heading {
+                heading: Producto
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column SEDE_SEDE_ENV (
+            type: plainText
+            heading {
+                heading: Sede<br>Envía
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column SEDE_SEDE_REC (
+            type: plainText
+            heading {
+                heading: Sede<br>Solicita
+                alignment: center
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column TRASLADO_CANTIDAD (
+            type: plainText
+            heading {
+                heading: Cantidad
+                alignment: center
+            }
+            layout {
+                sequence: 140
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column TRASLADO_FECHA_ENV (
+            type: plainText
+            heading {
+                heading: Fecha<br>Enviado
+                alignment: center
+            }
+            layout {
+                sequence: 180
+            }
+            appearance {
+                formatMask: DD/MM/YYYY HH24:MI:SS
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column TRASLADO_FECHA_REC (
+            type: plainText
+            heading {
+                heading: Fecha<br>Recibido
+                alignment: center
+            }
+            layout {
+                sequence: 190
+            }
+            appearance {
+                formatMask: DD/MM/YYYY HH24:MI:SS
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column TRASLADO_FECHA_SOL (
+            type: plainText
+            heading {
+                heading: Fecha<br>Solicitado
+                alignment: center
+            }
+            layout {
+                sequence: 170
+            }
+            appearance {
+                formatMask: DD/MM/YYYY HH24:MI:SS
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column TRASLADO_ID (
+            type: hidden
+            heading {
+                heading: Traslado Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                primaryKey: true
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column TRASLADO_OBSERVACION_ENV (
+            type: plainText
+            heading {
+                heading: Observación Envío
+                alignment: center
+            }
+            layout {
+                sequence: 210
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column TRASLADO_OBSERVACION_REC (
+            type: plainText
+            heading {
+                heading: Observación Recibo
+                alignment: center
+            }
+            layout {
+                sequence: 220
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column TRASLADO_OBSERVACION_SOL (
+            type: plainText
+            heading {
+                heading: Observación Solicitud
+                alignment: center
+            }
+            layout {
+                sequence: 200
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column TRASLADO_TCLASEMOV (
+            type: hidden
+            heading {
+                heading: Traslado Tclasemov
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column TRASLADO_TINVENT_ENV (
+            type: hidden
+            heading {
+                heading: Traslado Tinvent Env
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column TRASLADO_TINVENT_REC (
+            type: hidden
+            heading {
+                heading: Traslado Tinvent Rec
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column TRASLADO_TUSUARIO_ENV (
+            type: hidden
+            heading {
+                heading: Usuario Envía
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column TRASLADO_TUSUARIO_REC (
+            type: hidden
+            heading {
+                heading: Usuario<br>Recibe
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column TRASLADO_TUSUARIO_SOL (
+            type: hidden
+            heading {
+                heading: Usuario Solicita
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column UPDATED (
+            type: hidden
+            heading {
+                heading: Updated
+            }
+            layout {
+                sequence: 270
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column UPDATED_BY (
+            type: hidden
+            heading {
+                heading: Updated By
+            }
+            layout {
+                sequence: 280
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        column USUARIO_USUARIO_ENV (
+            type: plainText
+            heading {
+                heading: Usuario<br>Envía
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column USUARIO_USUARIO_REC (
+            type: plainText
+            heading {
+                heading: Usuario<br>Recibe
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column USUARIO_USUARIO_SOL (
+            type: plainText
+            heading {
+                heading: Usuario<br>Solicita
+                alignment: center
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column USUARIO_USUARIO_SOLICITA (
+            type: plainText
+            heading {
+                heading: Usuario Usuario Solicita
+            }
+            layout {
+                sequence: 290
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: AB
+            }
+        )
+
+        page {
+            size: a4
+            units: millimeters
+            width: 297
+            height: 210
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Entradas (Solicitudes)
+        }
+
+        savedReport 658778 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACCION (
+                sequence: 13
+            )
+
+            displayColumn ESTATUS (
+                sequence: 12
+            )
+
+            displayColumn PRODUCTO_ID (
+                sequence: 5
+            )
+
+            displayColumn PRODUCTO_PRODUCTO (
+                sequence: 4
+            )
+
+            displayColumn SEDE_SEDE_ENV (
+                sequence: 2
+            )
+
+            displayColumn SEDE_SEDE_REC (
+                sequence: 1
+            )
+
+            displayColumn TRASLADO_CANTIDAD (
+                sequence: 3
+            )
+
+            displayColumn TRASLADO_FECHA_ENV (
+                sequence: 8
+            )
+
+            displayColumn TRASLADO_FECHA_REC (
+                sequence: 10
+            )
+
+            displayColumn TRASLADO_FECHA_SOL (
+                sequence: 6
+            )
+
+            displayColumn USUARIO_USUARIO_ENV (
+                sequence: 9
+            )
+
+            displayColumn USUARIO_USUARIO_REC (
+                sequence: 11
+            )
+
+            displayColumn USUARIO_USUARIO_SOL (
+                sequence: 7
+            )
+
+        )
+
+    )
+
+    region salidas (
+        name: Salidas
+        title: Salidas (Envíos)
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT traslado_id 
+                     , traslado_tclasemov
+                     , tinvent_rec_id traslado_tinvent_rec
+                     , producto_id
+                     , producto producto_producto
+                     , sede_envia sede_sede_env
+                     , sede_solicita sede_sede_rec
+                     , tinvent_env_id traslado_tinvent_env
+                     , traslado_cantidad
+                     , tusuario_sol_id traslado_tusuario_sol
+                     , usuario_solicita usuario_usuario_sol
+                     , tusuario_env_id traslado_tusuario_env
+                     , usuario_envia usuario_usuario_env
+                     , tusuario_rec_id traslado_tusuario_rec
+                     , USUARIO_RECIBE usuario_usuario_rec
+                     , fecha_solicitado traslado_fecha_sol
+                     , fecha_enviado traslado_fecha_env
+                     , fecha_recibido traslado_fecha_rec
+                     , observacion_solicitud traslado_observacion_sol
+                     , observacion_enviado traslado_observacion_env
+                     , observacion_recibido traslado_observacion_rec
+                     , existencia_env
+                     , disponibilidad_env
+                     , estatus
+                     , DECODE(accion,'Recibir', NULL, accion) accion
+                     , created
+                     , created_by
+                     , updated
+                     , updated_by
+                  FROM drm_vtraslado
+                 WHERE sede_env_id = DECODE(drm_qsysapp.user_sede(:APP_USER), 999, sede_env_id, drm_qsysapp.user_sede(:APP_USER))
+                /*WHERE sede_env_id = DECODE(
+                                      drm_qsysapp.is_super_administrator(:APP_USER), TRUE, 
+                                        sede_env_id, 
+                                        drm_qsysapp.user_sede(:APP_USER)
+                                    )*/
+                  AND (
+                      (:P60_INCLUIR_PROCESADOS = 1)                      -- Incluir todos
+                      OR 
+                      (:P60_INCLUIR_PROCESADOS = 2 AND accion != 'Ver')  -- No incluir completados
+                      OR 
+                      (:P60_INCLUIR_PROCESADOS = 3 AND accion = 'Ver')   -- Solo completados
+                  )
+                ```
+            pageItemsToSubmit: P60_INCLUIR_PROCESADOS
+        }
+        layout {
+            sequence: 40
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            rowsPerPage: false
+            savePublicReport: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 66211444226667144
+        }
+
+        column ACCION (
+            type: link
+            heading {
+                heading: Acción
+            }
+            layout {
+                sequence: 300
+            }
+            link {
+                target: {
+                    page: 61
+                    items: {
+                        P61_TRASLADO_ID: #TRASLADO_ID#
+                    }
+                    clearCache: 61
+                }
+                linkText: #ACCION#
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column CREATED (
+            type: hidden
+            heading {
+                heading: Created
+            }
+            layout {
+                sequence: 260
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column CREATED_BY (
+            type: hidden
+            heading {
+                heading: Created By
+            }
+            layout {
+                sequence: 270
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column DISPONIBILIDAD_ENV (
+            type: plainText
+            heading {
+                heading: Disponibilidad
+                alignment: end
+            }
+            layout {
+                sequence: 240
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column ESTATUS (
+            type: plainText
+            heading {
+                heading: Estatus
+            }
+            layout {
+                sequence: 250
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column EXISTENCIA_ENV (
+            type: plainText
+            heading {
+                heading: Existencia
+                alignment: center
+            }
+            layout {
+                sequence: 230
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: AB
+            }
+        )
+
+        column PRODUCTO_ID (
+            type: plainText
+            heading {
+                heading: "ID<br>Producto "
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        column PRODUCTO_PRODUCTO (
+            type: plainText
+            heading {
+                heading: Producto
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column SEDE_SEDE_ENV (
+            type: plainText
+            heading {
+                heading: Sede<br>Envía
+                alignment: center
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column SEDE_SEDE_REC (
+            type: plainText
+            heading {
+                heading: Sede<br>Recibe
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column TRASLADO_CANTIDAD (
+            type: plainText
+            heading {
+                heading: Cantidad
+                alignment: center
+            }
+            layout {
+                sequence: 100
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column TRASLADO_FECHA_ENV (
+            type: plainText
+            heading {
+                heading: Fecha<br>Enviado
+                alignment: center
+            }
+            layout {
+                sequence: 180
+            }
+            appearance {
+                formatMask: DD/MM/YYYY HH24:MI:SS
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column TRASLADO_FECHA_REC (
+            type: plainText
+            heading {
+                heading: Fecha<br>Recibido
+                alignment: center
+            }
+            layout {
+                sequence: 190
+            }
+            appearance {
+                formatMask: DD/MM/YYYY HH24:MI:SS
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column TRASLADO_FECHA_SOL (
+            type: plainText
+            heading {
+                heading: Fecha<br>Solicitado
+                alignment: center
+            }
+            layout {
+                sequence: 170
+            }
+            appearance {
+                formatMask: DD/MM/YYYY HH24:MI:SS
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column TRASLADO_ID (
+            type: hidden
+            heading {
+                heading: Traslado Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                primaryKey: true
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column TRASLADO_OBSERVACION_ENV (
+            type: plainText
+            heading {
+                heading: Observación Envío
+                alignment: center
+            }
+            layout {
+                sequence: 210
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column TRASLADO_OBSERVACION_REC (
+            type: plainText
+            heading {
+                heading: Observación Recibo
+                alignment: center
+            }
+            layout {
+                sequence: 220
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column TRASLADO_OBSERVACION_SOL (
+            type: plainText
+            heading {
+                heading: Observación Solicitud
+                alignment: center
+            }
+            layout {
+                sequence: 200
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column TRASLADO_TCLASEMOV (
+            type: hidden
+            heading {
+                heading: Traslado Tclasemov
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column TRASLADO_TINVENT_ENV (
+            type: hidden
+            heading {
+                heading: Traslado Tinvent Env
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column TRASLADO_TINVENT_REC (
+            type: hidden
+            heading {
+                heading: Traslado Tinvent Rec
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column TRASLADO_TUSUARIO_ENV (
+            type: plainText
+            heading {
+                heading: Traslado Tusuario Env
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column TRASLADO_TUSUARIO_REC (
+            type: plainText
+            heading {
+                heading: Traslado Tusuario Rec
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column TRASLADO_TUSUARIO_SOL (
+            type: plainText
+            heading {
+                heading: Usuario Solicita
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column UPDATED (
+            type: hidden
+            heading {
+                heading: Updated
+            }
+            layout {
+                sequence: 280
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column UPDATED_BY (
+            type: hidden
+            heading {
+                heading: Updated By
+            }
+            layout {
+                sequence: 290
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        column USUARIO_USUARIO_ENV (
+            type: hidden
+            heading {
+                heading: Usuario<br>Envía
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column USUARIO_USUARIO_REC (
+            type: hidden
+            heading {
+                heading: Usuario<br>Recibe
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column USUARIO_USUARIO_SOL (
+            type: hidden
+            heading {
+                heading: Usuario<br>Solicita
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        page {
+            size: a4
+            units: millimeters
+            width: 297
+            height: 210
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Salidas (Envíos)
+        }
+
+        savedReport 666526 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACCION (
+                sequence: 15
+            )
+
+            displayColumn DISPONIBILIDAD_ENV (
+                sequence: 13
+            )
+
+            displayColumn ESTATUS (
+                sequence: 14
+            )
+
+            displayColumn EXISTENCIA_ENV (
+                sequence: 12
+            )
+
+            displayColumn PRODUCTO_ID (
+                sequence: 5
+            )
+
+            displayColumn PRODUCTO_PRODUCTO (
+                sequence: 4
+            )
+
+            displayColumn SEDE_SEDE_ENV (
+                sequence: 1
+            )
+
+            displayColumn SEDE_SEDE_REC (
+                sequence: 2
+            )
+
+            displayColumn TRASLADO_CANTIDAD (
+                sequence: 3
+            )
+
+            displayColumn TRASLADO_FECHA_ENV (
+                sequence: 8
+            )
+
+            displayColumn TRASLADO_FECHA_REC (
+                sequence: 10
+            )
+
+            displayColumn TRASLADO_FECHA_SOL (
+                sequence: 6
+            )
+
+            displayColumn USUARIO_USUARIO_ENV (
+                sequence: 9
+            )
+
+            displayColumn USUARIO_USUARIO_REC (
+                sequence: 11
+            )
+
+            displayColumn USUARIO_USUARIO_SOL (
+                sequence: 7
+            )
+
+        )
+
+    )
+
+    region solicitud-traslado (
+        name: Solicitud Traslado
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--scrollBody
+                margin-bottom-none
+            ]
+        }
+    )
+
+    pageItem P60_CANTIDAD (
+        type: numberField
+        label {
+            label: Cantidad
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @solicitud-traslado
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 1
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: [
+                #DEFAULT#
+                margin-left-none
+            ]
+            formatMask: 999999999
+            width: 10
+        }
+        validation {
+            valueRequired: true
+        }
+    )
+
+    pageItem P60_EXISTENCIA_ORG (
+        type: hidden
+        layout {
+            sequence: 90
+            region: @solicitud-traslado
+            slot: regionBody
+        }
+    )
+
+    pageItem P60_INCLUIR_PROCESADOS (
+        type: radioGroup
+        label {
+            label: Traslados Completados
+            alignment: left
+        }
+        settings {
+            noOfCols: 3
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:Incluir;1,No Incluir;2,Sólo Incluir;3
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 20
+            slot: body
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--boldDisplay
+            ]
+        }
+        default {
+            type: static
+            staticValue: 2
+        }
+    )
+
+    pageItem P60_INVENT_ENV (
+        type: selectList
+        label {
+            label: Producto Inventario
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT '('||i.invent_existencia||') '||p.producto_producto, i.invent_id
+                  FROM drm_tproducto p
+                     , drm_tinvent i
+                 WHERE p.producto_id = i.invent_tproducto
+                   AND i.invent_tsede = :P60_SEDE_ORIGEN
+                   AND p.producto_id = NVL(:P60_PRODUCTO_ID, p.producto_id)
+                   AND UPPER(p.producto_producto) LIKE '%'||UPPER(NVL(:P60_PRODUCTO_BUSCAR, UPPER(p.producto_producto)))||'%'
+                ORDER BY p.producto_producto
+                ```
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        cascadingLov {
+            parentItems: [
+                P60_PRODUCTO_ID
+                P60_PRODUCTO_BUSCAR
+                P60_SEDE_ORIGEN
+            ]
+            itemsToSubmit: [
+                P60_PRODUCTO_ID
+                P60_PRODUCTO_BUSCAR
+                P60_SEDE_ORIGEN
+            ]
+            parentRequired: false
+        }
+        layout {
+            sequence: 50
+            region: @solicitud-traslado
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                margin-right-none
+            ]
+            height: 1
+        }
+    )
+
+    pageItem P60_INVENT_REC (
+        type: hidden
+        layout {
+            sequence: 110
+            region: @solicitud-traslado
+            slot: regionBody
+        }
+    )
+
+    pageItem P60_OBSERVACION_SOL (
+        type: textField
+        label {
+            label: 0bservación Solicitud
+            alignment: left
+        }
+        settings {
+            textCase: upper
+        }
+        layout {
+            sequence: 80
+            region: @solicitud-traslado
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    pageItem P60_PRODUCTO_BUSCAR (
+        type: textField
+        label {
+            label: Buscar Producto
+            alignment: left
+        }
+        settings {
+            textCase: upper
+        }
+        layout {
+            sequence: 40
+            region: @solicitud-traslado
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    pageItem P60_PRODUCTO_ID (
+        type: numberField
+        label {
+            label: ID de Producto
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @solicitud-traslado
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    pageItem P60_PRODUCTO_ID_AUX (
+        type: hidden
+        layout {
+            sequence: 100
+            region: @solicitud-traslado
+            slot: regionBody
+        }
+    )
+
+    pageItem P60_SEDE_DESTINO (
+        type: selectList
+        label {
+            label: Sede Solicita (Destino)
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @drm-tsede-sede-por-rol-cerrado
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @solicitud-traslado
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: [
+                #DEFAULT#
+                margin-left-none
+            ]
+            height: 1
+        }
+    )
+
+    pageItem P60_SEDE_ORIGEN (
+        type: selectList
+        label {
+            label: Sede Envía (Origen)
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT sede_sede
+                     , sede_id
+                  FROM drm_tsede
+                 WHERE sede_id NOT IN (0, 999, :P60_SEDE_DESTINO)
+                ```
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        cascadingLov {
+            parentItems: P60_SEDE_DESTINO
+            itemsToSubmit: P60_SEDE_DESTINO
+        }
+        layout {
+            sequence: 20
+            region: @solicitud-traslado
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+    )
+
+    button solicitar (
+        buttonName: Solicitar
+        label: Solicitar
+        layout {
+            sequence: 120
+            region: @solicitud-traslado
+            slot: regionBody
+            startNewRow: false
+            columnSpan: 1
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--large
+                t-Button--primary
+                t-Button--gapTop
+            ]
+        }
+        behavior {
+            action: triggerAction
+        }
+
+        triggerAction native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    BEGIN
+                        --
+                        INSERT INTO drm_ttraslado ( TRASLADO_TCLASEMOV
+                                                  , TRASLADO_TINVENT_ENV
+                                                  , TRASLADO_TINVENT_REC
+                                                  , TRASLADO_CANTIDAD
+                                                  , TRASLADO_TUSUARIO_SOL
+                                                  , TRASLADO_FECHA_SOL
+                                                  , TRASLADO_OBSERVACION_SOL
+                                                  )
+                        VALUES ( 4
+                               , :P60_INVENT_ENV
+                               , :P60_INVENT_REC
+                               , :P60_CANTIDAD
+                               , DRM_QSYSAPP.get_usuario_id (:APP_USER)
+                               , LOCALTIMESTAMP
+                               , :P60_OBSERVACION_SOL
+                               )   
+                        ;                           
+                        --                         
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P60_INVENT_ENV
+                    P60_INVENT_REC
+                    P60_CANTIDAD
+                    P60_OBSERVACION_SOL
+                ]
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        triggerAction native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    // Obtener los valores de los items
+                    var cantidad = apex.item("P60_CANTIDAD").getValue();
+                    var existencia = apex.item("P60_EXISTENCIA_ORG").getValue();
+                    
+                    // Convertir a números
+                    cantidad = parseFloat(cantidad);
+                    existencia = parseFloat(existencia);
+                    
+                    // Validar que cantidad no sea nulo o vacío
+                    if (!apex.item("P60_CANTIDAD").getValue() || cantidad === null) {
+                        apex.message.showErrors([{
+                            type: "error",
+                            location: "inline",
+                            pageItem: "P60_CANTIDAD",
+                            message: "La cantidad es requerida."
+                        }]);
+                        apex.item("P60_CANTIDAD").setFocus();
+                        return false;
+                    }
+                    
+                    // Validar que cantidad no sea cero
+                    if (cantidad <= 0) {
+                        apex.message.showErrors([{
+                            type: "error",
+                            location: "inline",
+                            pageItem: "P60_CANTIDAD",
+                            message: "La cantidad debe ser mayor a cero."
+                        }]);
+                        apex.item("P60_CANTIDAD").setFocus();
+                        return false;
+                    }
+                    
+                    // Validar que cantidad no supere la existencia
+                    if (cantidad > existencia) {
+                        apex.message.showErrors([{
+                            type: "error",
+                            location: "inline",
+                            pageItem: "P60_CANTIDAD",
+                            message: "La cantidad solicitada (" + cantidad + ") no puede superar la existencia disponible (" + existencia + ")."
+                        }]);
+                        apex.item("P60_CANTIDAD").setFocus();
+                        return false;
+                    }
+                    
+                    // Si todas las validaciones pasan, limpiar errores previos
+                    apex.message.clearErrors();
+                    
+                    // Aquí puedes continuar con la lógica de tu solicitud
+                    // Por ejemplo, ejecutar un proceso o acción adicional
+                    return true;
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        triggerAction native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @entradas
+            }
+            execution {
+                sequence: 30
+            }
+            clientSideCondition {
+                type: item>value
+                item: P60_CANTIDAD
+                value: 0
+            }
+        )
+
+    )
+
+    dynamicAction al-cambiar-incluir (
+        name: Al  Cambiar Incluir
+        execution {
+            sequence: 50
+        }
+        when {
+            selectionType: items
+            items: P60_INCLUIR_PROCESADOS
+        }
+
+        action refresh-entradas (
+            name: Refresh Entradas
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @entradas
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action refresh-salidas (
+            name: Refresh Salidas
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @salidas
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction inicializar-seccion (
+        name: Inicializar Seccion
+        execution {
+            sequence: 60
+        }
+        when {
+            event: ready
+        }
+
+        action native-clear (
+            action: clear
+            affectedElements {
+                selectionType: items
+                items: [
+                    P60_PRODUCTO_ID
+                    P60_CANTIDAD
+                    P60_OBSERVACION_SOL
+                ]
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction refrescar-sede-origen (
+        name: Refrescar Sede Origen
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P60_SEDE_DESTINO
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P60_SEDE_DESTINO
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: items
+                items: P60_SEDE_ORIGEN
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+    )
+
+    dynamicAction setear-existencia-origen (
+        name: Setear Existencia Origen
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P60_INVENT_ENV
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P60_INVENT_ENV
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    BEGIN
+                        SELECT env.invent_existencia
+                             , env.invent_tproducto
+                             , rec.invent_id
+                          INTO :P60_EXISTENCIA_ORG
+                             , :P60_PRODUCTO_ID_AUX
+                             , :P60_INVENT_REC
+                          FROM drm_tinvent env
+                             , drm_tinvent rec
+                         WHERE env.invent_tproducto = rec.invent_tproducto
+                           AND env.invent_id = :P60_INVENT_ENV
+                           AND env.invent_tsede = :P60_SEDE_ORIGEN
+                           AND rec.invent_tsede = :P60_SEDE_DESTINO
+                        ;
+                    END; 
+                    ```
+                itemsToSubmit: [
+                    P60_INVENT_ENV
+                    P60_SEDE_ORIGEN
+                    P60_SEDE_DESTINO
+                ]
+                itemsToReturn: [
+                    P60_EXISTENCIA_ORG
+                    P60_PRODUCTO_ID_AUX
+                    P60_INVENT_REC
+                ]
+                showProcessing: true
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction valida-solo-numeros (
+        name: Valida Solo Numeros
+        execution {
+            sequence: 40
+        }
+        when {
+            event: keyup
+            selectionType: items
+            items: P60_CANTIDAD
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    // Permitir solo dígitos 0-9
+                    var valor = $v('P60_CANTIDAD');
+                    var valorLimpio = valor.replace(/[^0-9]/g, '');
+                    
+                    if (valor !== valorLimpio) {
+                        apex.item('P60_CANTIDAD').setValue(valorLimpio);
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process inicializar-items-traslado (
+        name: Inicializar Items Traslado
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN
+                    :P60_INVENT_ENV := NULL;
+                    :P60_PRODUCTO_BUSCAR := NULL;
+                    :P60_PRODUCTO_ID := NULL;
+                    :P60_CANTIDAD := NULL;
+                    :P60_INCLUIR_PROCESADOS := 2;
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 93588260282163004
+        }
+    )
+
+    branch (
+        execution {
+            sequence: 10
+            point: afterSubmit
+        }
+        behavior {
+            target: {
+                page: 60
+                clearCache: 60
+            }
+        }
+    )
+
+)
+

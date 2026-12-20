@@ -1,0 +1,346 @@
+page 807 (
+    name: Parametros Operacionales
+    alias: PARAMETROS-OPERACIONALES
+    title: Parametros Operacionales
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region parametros-operacionales (
+        name: Parametros Operacionales
+        title: Parámetros Operacionales
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                
+                /*
+                select PARAMEMPRESA_ID
+                     , (select empresa_empresa from drm_tempresa where empresa_id = paramempresa_tempresa) PARAMEMPRESA_TMPRESA
+                     , PARAMEMPRESA_PARAMEMPRESA
+                     , PARAMEMPRESA_TIPODATO
+                     , PARAMEMPRESA_NUMBER
+                    -- , PARAMEMPRESA_CHAR
+                    -- , PARAMEMPRESA_DATE
+                     , PARAMEMPRESA_DESCRIPCION
+                     , PARAMEMPRESA_ACTIVO
+                     , CREATED
+                     , CREATED_BY
+                     , UPDATED
+                     , UPDATED_BY
+                  from DRM_TPARAMEMPRESA
+                */
+                  select PARAMEMPRESA_ID
+                     , PARAMEMPRESA_TEMPRESA
+                     , PARAMEMPRESA_PARAMEMPRESA
+                     , PARAMEMPRESA_CODIGO
+                     , PARAMEMPRESA_DESCRIPCION
+                     , CASE 
+                        WHEN PARAMEMPRESA_TIPODATO = 'NUMBER' THEN TO_CHAR(PARAMEMPRESA_NUMBER, '999G999G990D00')
+                        WHEN PARAMEMPRESA_TIPODATO = 'CHAR' THEN PARAMEMPRESA_CHAR
+                        WHEN PARAMEMPRESA_TIPODATO = 'DATE' THEN TO_CHAR(PARAMEMPRESA_DATE, 'DD/MM/YYYY')
+                       END CASE PARAMEMPRESA_DATO
+                     , PARAMEMPRESA_ACTIVO
+                  from DRM_TPARAMEMPRESA
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 808
+                items: {
+                    P808_PARAMEMPRESA_ID: \#PARAMEMPRESA_ID#\
+                }
+                action: resetPagination
+            }
+            linkIcon: <span role="img" aria-label="Edit" class="fa fa-edit" title="Edit"></span>
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            searchField: false
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            includeActionsMenu: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 45032951390567547
+        }
+
+        column PARAMEMPRESA_ACTIVO (
+            type: hidden
+            heading {
+                heading: Activo  (S/N)
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column PARAMEMPRESA_CODIGO (
+            type: hidden
+            heading {
+                heading: Código
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column PARAMEMPRESA_DATO (
+            type: plainText
+            heading {
+                heading: Valor
+                alignment: center
+            }
+            layout {
+                sequence: 30
+                columnAlignment: center
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column PARAMEMPRESA_DESCRIPCION (
+            type: plainText
+            heading {
+                heading: Descripción de Parámetro
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column PARAMEMPRESA_ID (
+            type: hidden
+            heading {
+                heading: Paramempresa ID
+            }
+            layout {
+                sequence: 0
+            }
+            source {
+                primaryKey: true
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column PARAMEMPRESA_PARAMEMPRESA (
+            type: plainText
+            heading {
+                heading: Parámetro
+                alignment: center
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column PARAMEMPRESA_TEMPRESA (
+            type: hidden
+            heading {
+                heading: Paramempresa Tempresa
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        savedReport 1144754 (
+            visibility: alternativeDefault
+            name: CASHEA
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn PARAMEMPRESA_ACTIVO (
+                sequence: 5
+            )
+
+            displayColumn PARAMEMPRESA_CODIGO (
+                sequence: 3
+            )
+
+            displayColumn PARAMEMPRESA_DATO (
+                sequence: 2
+            )
+
+            displayColumn PARAMEMPRESA_DESCRIPCION (
+                sequence: 4
+            )
+
+            displayColumn PARAMEMPRESA_PARAMEMPRESA (
+                sequence: 1
+            )
+
+            filter ir-condition (
+                column: PARAMEMPRESA_PARAMEMPRESA
+                operator: contains
+                value: CASHEA
+            )
+
+        )
+
+        savedReport 450434 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn PARAMEMPRESA_ACTIVO (
+                sequence: 5
+            )
+
+            displayColumn PARAMEMPRESA_CODIGO (
+                sequence: 3
+            )
+
+            displayColumn PARAMEMPRESA_DATO (
+                sequence: 2
+            )
+
+            displayColumn PARAMEMPRESA_DESCRIPCION (
+                sequence: 4
+            )
+
+            displayColumn PARAMEMPRESA_PARAMEMPRESA (
+                sequence: 1
+            )
+
+        )
+
+        savedReport 812041 (
+            visibility: alternativeDefault
+            name: Tasas Dolar
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn PARAMEMPRESA_ACTIVO (
+                sequence: 4
+            )
+
+            displayColumn PARAMEMPRESA_DATO (
+                sequence: 2
+            )
+
+            displayColumn PARAMEMPRESA_DESCRIPCION (
+                sequence: 3
+            )
+
+            displayColumn PARAMEMPRESA_PARAMEMPRESA (
+                sequence: 1
+            )
+
+            filter ir-condition (
+                column: PARAMEMPRESA_PARAMEMPRESA
+                operator: in
+                value: TASA DOLAR  BCV,TASA DOLAR PARALELO
+            )
+
+        )
+
+        savedReport 934061 (
+            visibility: alternativeDefault
+            name: Rangos Descuentos
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn PARAMEMPRESA_ACTIVO (
+                sequence: 5
+            )
+
+            displayColumn PARAMEMPRESA_CODIGO (
+                sequence: 3
+            )
+
+            displayColumn PARAMEMPRESA_DATO (
+                sequence: 2
+            )
+
+            displayColumn PARAMEMPRESA_DESCRIPCION (
+                sequence: 4
+            )
+
+            displayColumn PARAMEMPRESA_PARAMEMPRESA (
+                sequence: 1
+            )
+
+            filter ir-condition (
+                column: PARAMEMPRESA_PARAMEMPRESA
+                operator: contains
+                value: VENTA RANGO
+            )
+
+        )
+
+    )
+
+)
+

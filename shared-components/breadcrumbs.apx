@@ -1,0 +1,359 @@
+breadcrumb breadcrumb (
+    name: Breadcrumb
+
+    entry administration (
+        name: Administration
+        pageNumber: 10000
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 10000
+            }
+        }
+    )
+
+    entry atributos-motos (
+        name: Atributos Motos
+        pageNumber: 36
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @gestiónn-administrativa
+        }
+        link {
+            target: {
+                page: 36
+            }
+        }
+    )
+
+    entry auditoria-inventario (
+        name: Auditoria Inventario
+        pageNumber: 10060
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 10060
+            }
+        }
+    )
+
+    entry carga-inventarios (
+        name: Carga Inventarios
+        pageNumber: 33
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 33
+            }
+        }
+    )
+
+    entry clientes (
+        name: Clientes
+        pageNumber: 27
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @administration
+        }
+        link {
+            target: {
+                page: 27
+            }
+        }
+    )
+
+    entry condiciones-moto (
+        name: Condiciones Moto
+        pageNumber: 725
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @administration
+        }
+        link {
+            target: {
+                page: 725
+            }
+        }
+    )
+
+    entry configuración-dr-multimarcas (
+        name: Configuración DR MultiMarcas
+        pageNumber: 721
+        execution {
+            sequence: 20
+        }
+        appearance {
+            parentEntry: @dr-multimarcas
+        }
+        link {
+            target: {
+                page: 701
+            }
+        }
+    )
+
+    entry configuración-tienda-haojin (
+        name: Configuración DR MultiMarcas
+        pageNumber: 520
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @gestión-tienda-haojin
+        }
+        link {
+            target: {
+                page: 520
+            }
+        }
+    )
+
+    entry dashboard-md-haojin (
+        name: Dashboard DR Multimarcas
+        pageNumber: 510
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @gestión-tienda-haojin
+        }
+        link {
+            target: {
+                page: 510
+            }
+        }
+    )
+
+    entry devolución (
+        name: Devolución
+        pageNumber: 50
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 50
+            }
+        }
+    )
+
+    entry dr-multimarcas (
+        name: DR MultiMarcas
+        pageNumber: 721
+        execution {
+            sequence: 50
+        }
+        link {
+            target: {
+                page: 701
+            }
+        }
+    )
+
+    entry formas-de-pago (
+        name: Formas de Pago
+        pageNumber: 31
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @administration
+        }
+        link {
+            target: {
+                page: 31
+            }
+        }
+    )
+
+    entry gestión-tienda-haojin (
+        name: Gestión DR Multimarcas
+        pageNumber: 501
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 501
+            }
+        }
+    )
+
+    entry gestiónn-administrativa (
+        name: Gestiónn Administrativa
+        pageNumber: 801
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 801
+            }
+        }
+    )
+
+    entry h2-estatus-unidad-moto-h (
+        name: <h2>Estatus Unidad Moto</h2>
+        pageNumber: 727
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @administration
+        }
+        link {
+            target: {
+                page: 727
+            }
+        }
+    )
+
+    entry home (
+        name: Home
+        pageNumber: 1
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+    )
+
+    entry maestro-de-productos-haojin (
+        name: Productos DR MultiMarcas
+        pageNumber: 552
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @gestión-tienda-haojin
+        }
+        link {
+            target: {
+                page: 552
+            }
+        }
+    )
+
+    entry notificaciones (
+        name: Notificaciones
+        pageNumber: 100
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @home
+        }
+        link {
+            target: {
+                page: 100
+            }
+        }
+    )
+
+    entry notificaciones-archivadas (
+        name: Notificaciones Archivadas
+        pageNumber: 103
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @notificaciones
+        }
+        link {
+            target: {
+                page: 103
+            }
+        }
+    )
+
+    entry ordenes (
+        name: Ordenes
+        pageNumber: 901
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 901
+            }
+        }
+    )
+
+    entry pagar-saldos-ordenes-cashea (
+        name: Pagar Saldos Ordenes CASHEA
+        pageNumber: 961
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @ordenes
+        }
+        link {
+            target: {
+                page: 961
+            }
+        }
+    )
+
+    entry traslado-entre-sedes (
+        name: Traslado Entre Sedes
+        pageNumber: 60
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 60
+            }
+        }
+    )
+
+    entry venta-productos-haojin (
+        name: Ventas DR MultiMarcas
+        pageNumber: 562
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @gestión-tienda-haojin
+        }
+        link {
+            target: {
+                page: 562
+            }
+        }
+    )
+
+    entry órdenes-haojin (
+        name: Órdenes DR MultiMarcas
+        pageNumber: 825
+        execution {
+            sequence: 40
+        }
+        appearance {
+            parentEntry: @gestión-tienda-haojin
+        }
+        link {
+            target: {
+                page: 825
+            }
+        }
+    )
+
+)
+

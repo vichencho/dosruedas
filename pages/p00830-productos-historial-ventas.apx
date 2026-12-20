@@ -1,0 +1,321 @@
+page 830 (
+    name: Productos Historial Ventas
+    alias: PRODUCTOS-HISTORIAL-VENTAS
+    title: Productos Historial Ventas
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region productos-historial-ventas (
+        name: Productos Historial Ventas
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT producto_id
+                     , producto_producto AS producto
+                     , orden_fecha
+                     , orden_id
+                     , sede_id
+                     , sede_sede
+                     , usuario_id
+                     , usuario_usuario
+                     , ordeninvent_cantidad
+                     , ordeninvent_quedaron
+                  FROM drm_vproducto_historialventas
+                UNION ALL
+                SELECT invent_tproducto
+                     , (select producto_producto from drm_tproducto where producto_id = invent_tproducto) AS producto
+                     , SYSDATE
+                     , NULL
+                     , invent_tsede
+                     , (select sede_sede from drm_tsede where sede_id = invent_tsede) AS sede_sede
+                     , NULL
+                     , 'Existencia Actual'
+                     , NULL
+                     , invent_existencia
+                  FROM drm_tinvent
+                ORDER BY sede_id, producto asc, orden_fecha asc
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: [
+                #DEFAULT#
+                t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        advanced {
+            savedReportMappingIdentifier: 39465249890412608
+        }
+
+        column ORDENINVENT_CANTIDAD (
+            type: plainText
+            heading {
+                heading: Cantidad Orden
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column ORDENINVENT_QUEDARON (
+            type: plainText
+            heading {
+                heading: Quedaron Inventario
+                alignment: end
+            }
+            layout {
+                sequence: 90
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column ORDEN_FECHA (
+            type: plainText
+            heading {
+                heading: Fecha Orden
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column ORDEN_ID (
+            type: plainText
+            heading {
+                heading: Orden Id
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column PRODUCTO (
+            type: link
+            heading {
+                heading: Producto
+            }
+            layout {
+                sequence: 30
+            }
+            link {
+                target: {
+                    page: 3
+                    items: {
+                        P3_PRODUCTO_ID: #PRODUCTO_ID#
+                        IN_PRODUCTO_ID: #PRODUCTO_ID#
+                    }
+                    clearCache: 3
+                }
+                linkText: #PRODUCTO#
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column PRODUCTO_ID (
+            type: plainText
+            heading {
+                heading: Producto Id
+                alignment: end
+            }
+            layout {
+                sequence: 100
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column SEDE_ID (
+            type: hidden
+            heading {
+                heading: Sede Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column SEDE_SEDE (
+            type: plainText
+            heading {
+                heading: *
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column USUARIO_ID (
+            type: hidden
+            heading {
+                heading: Usuario Id
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column USUARIO_USUARIO (
+            type: plainText
+            heading {
+                heading: Usuario
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ORDENINVENT_CANTIDAD (
+                sequence: 7
+            )
+
+            displayColumn ORDENINVENT_QUEDARON (
+                sequence: 8
+            )
+
+            displayColumn ORDEN_FECHA (
+                sequence: 4
+            )
+
+            displayColumn ORDEN_ID (
+                sequence: 5
+            )
+
+            displayColumn PRODUCTO (
+                sequence: 2
+            )
+
+            displayColumn PRODUCTO_ID (
+                sequence: 3
+            )
+
+            displayColumn SEDE_SEDE (
+                sequence: 1
+            )
+
+            displayColumn USUARIO_USUARIO (
+                sequence: 6
+            )
+
+            sort (
+                column: ORDEN_FECHA
+                sort {
+                    sequence: 1
+                }
+            )
+
+            controlBreak (
+                column: SEDE_SEDE
+                layout {
+                    sequence: 1
+                }
+            )
+
+            controlBreak (
+                column: PRODUCTO
+                layout {
+                    sequence: 2
+                }
+            )
+
+        )
+
+    )
+
+)
+

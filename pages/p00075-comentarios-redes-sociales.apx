@@ -1,0 +1,79 @@
+page 75 (
+    name: Comentarios Redes Sociales
+    alias: COMENTARIOS-REDES-SOCIALES
+    title: Comentarios Redes Sociales
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region comentarios-redes-sociales (
+        name: Comentarios Redes Sociales
+        type: calendar
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select smm.id
+                     , smm.platform
+                     , smm.sender_id
+                     , smm.sender_name
+                     , to_char(smm.message_created_at, 'HH24:MI') as hora
+                     , smm.message_created_at as event_date
+                     , smm.platform || ' - ' ||
+                       to_char(smm.message_created_at, 'HH24:MI') || ' - ' ||
+                       smm.message_text as tooltip
+                     , smm.platform || ' - ' ||
+                       to_char(smm.message_created_at, 'HH24:MI') || '<br> ' ||
+                       smm.message_text as tooltip2
+                     , smm.permalink_url
+                  from social_media_messages smm
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        settings {
+            displayColumn: SENDER_NAME
+            startDateColumn: EVENT_DATE
+            pkColumn: ID
+            showTime: true
+            supplementalInfo: &TOOLTIP2!RAW.
+            calendarViewsAndNavigation: [
+                month
+                week
+                day
+                list
+                navigation
+            ]
+            viewEditLink: {
+                page: 76
+                items: {
+                    P76_ID: &ID.
+                }
+                clearCache: [
+                    Y
+                    76
+                ]
+            }
+        }
+    )
+
+)
+
