@@ -1,0 +1,12 @@
+lov drm-tusuario-usuario-usuario (
+    name: DRM_TUSUARIO.USUARIO_USUARIO
+    source {
+        tableName: DRM_TUSUARIO
+    }
+    columnMapping {
+        return: USUARIO_ID
+        display: USUARIO_USUARIO
+        defaultSort: USUARIO_USUARIO
+    }
+)
+

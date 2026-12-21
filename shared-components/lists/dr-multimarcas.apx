@@ -1,0 +1,95 @@
+list dr-multimarcas (
+    name: DR MultiMarcas
+
+    entry configuración-dr-multimarca (
+        label: Configuración DR MultiMarca
+        icon {
+            imageIconCssClasses: fa-wrench
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 720
+            }
+        }
+        security {
+            authorizationScheme: @drm-mm-gestion-admin
+        }
+    )
+
+    entry estadísticas (
+        label: Estadísticas
+        icon {
+            imageIconCssClasses: fa-combo-chart
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-superadmin
+        }
+    )
+
+    entry ordenes-dr-multimarca (
+        label: Ordenes DR MultiMarca
+        icon {
+            imageIconCssClasses: fa-line-chart
+        }
+        layout {
+            sequence: 50
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+        security {
+            authorizationScheme: @drm-mm-gestion-oper
+        }
+    )
+
+    entry productos-dr-multimarca (
+        label: Productos DR MultiMarca
+        icon {
+            imageIconCssClasses: fa-motorcycle
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 752
+            }
+        }
+        security {
+            authorizationScheme: @drm-mm-gestion-admin
+        }
+    )
+
+    entry ventas-dr-multimarca (
+        label: Ventas DR MultiMarca
+        icon {
+            imageIconCssClasses: fa-credit-card-terminal
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 762
+            }
+        }
+        security {
+            authorizationScheme: @drm-mm-gestion-oper
+        }
+    )
+
+)
+

@@ -12,9 +12,6 @@ page 101 (
         height: 600
         cssClasses: notif-detail-dialog
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     css {
         inline:
             ```css
@@ -135,10 +132,6 @@ page 101 (
                 font-weight: bold;
             }
             ```
-    }
-    security {
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region adunto (
@@ -700,7 +693,7 @@ page 101 (
             sequence: 20
         }
         when {
-            event: unload
+            event: pagehide
         }
 
         action native-dialog-close (

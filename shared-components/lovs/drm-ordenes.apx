@@ -1,0 +1,21 @@
+lov drm-ordenes (
+    name: DRM_ORDENES
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            SELECT orden_id
+                 , LPAD(TO_CHAR(orden_id), 10, '0') || ' => ' ||
+                   TO_CHAR(created, 'DD/MM/YYYY HH:MI') ||' => ' ||
+                   created_by descripcion
+              FROM drm_torden
+             WHERE orden_status = 'ACTIVA'
+            ORDER BY orden_id DESC
+            ```
+    }
+    columnMapping {
+        return: ORDEN_ID
+        display: DESCRIPCION
+    }
+)
+

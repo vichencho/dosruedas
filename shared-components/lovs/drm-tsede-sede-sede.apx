@@ -1,0 +1,12 @@
+lov drm-tsede-sede-sede (
+    name: DRM_TSEDE.SEDE_SEDE
+    source {
+        tableName: DRM_TSEDE
+    }
+    columnMapping {
+        return: SEDE_ID
+        display: SEDE_SEDE
+        defaultSort: SEDE_SEDE
+    }
+)
+

@@ -1,0 +1,12 @@
+lov drm-tinvent-created-by (
+    name: DRM_TINVENT.CREATED_BY
+    source {
+        tableName: DRM_TINVENT
+    }
+    columnMapping {
+        return: INVENT_ID
+        display: CREATED_BY
+        defaultSort: CREATED_BY
+    }
+)
+

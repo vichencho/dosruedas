@@ -1,0 +1,12 @@
+lov drm-tmarca-marca (
+    name: DRM_TMARCA_MARCA
+    source {
+        tableName: DRM_TMARCA
+    }
+    columnMapping {
+        return: MARCA_ID
+        display: MARCA_MARCA
+        defaultSort: MARCA_MARCA
+    }
+)
+

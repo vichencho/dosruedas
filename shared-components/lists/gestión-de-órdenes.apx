@@ -1,0 +1,59 @@
+list gestión-de-órdenes (
+    name: Gestión de Órdenes
+
+    entry cierre-órdenes-de-venta (
+        label: Cierre Órdenes de Venta
+        icon {
+            imageIconCssClasses: fa-abacus
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 813
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-sedeadmin
+        }
+    )
+
+    entry conciliación-pagos-órdenes-cashea (
+        label: Órdenes CASHEA
+        icon {
+            imageIconCssClasses: fa-donut-chart
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 815
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    entry visualización-órdenes-de-venta (
+        label: Visualización Órdenes de Venta
+        icon {
+            imageIconCssClasses: fa-analytics
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 812
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-sedeadmin
+        }
+    )
+
+)
+

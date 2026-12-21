@@ -1,0 +1,20 @@
+lov drm-tipos-clientes-din (
+    name: DRM_TIPOS_CLIENTES_DIN
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            SELECT 'Cliente Normal'             Display, 1 Return FROM dual
+            UNION
+            SELECT 'Cliente Mayorista'          Display, 2 Return FROM dual WHERE drm_qsysapp.is_super_administrator(:APP_USER)
+            UNION
+            SELECT 'Cliente Especial/Promoción' Display, 3 Return FROM dual WHERE drm_qsysapp.is_super_administrator(:APP_USER) OR drm_qsysapp.is_sede_administrator(:APP_USER)
+            ```
+    }
+    columnMapping {
+        return: RETURN
+        display: DISPLAY
+        defaultSort: RETURN
+    }
+)
+

@@ -1,0 +1,20 @@
+lov drm-ingreso-egreso (
+    name: DRM_INGRESO_EGRESO
+    source {
+        location: staticValues
+    }
+
+    entry e (
+        sequence: 2
+        display: Egreso
+        return: E
+    )
+
+    entry i (
+        sequence: 1
+        display: Ingreso
+        return: I
+    )
+
+)
+

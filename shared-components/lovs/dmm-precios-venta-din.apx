@@ -1,0 +1,54 @@
+lov dmm-precios-venta-din (
+    name: DMM_PRECIOS_VENTA_DIN
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            -- 0. PRECIO CERO (Siempre disponible)
+            SELECT '- Seleccionar -' AS d,
+                   '0' AS r
+            FROM dmm_tproducto m
+            WHERE m.producto_id = :PRODUCTO_ID
+              AND m.producto_tcategoria != 1 
+            
+            UNION ALL
+            
+            -- 1. PRECIO NORMAL (Siempre disponible)
+            SELECT 'Normal ($' || TO_CHAR(m.producto_pnormal, '999G999G990D00') || ')' AS d,
+                   TO_CHAR(m.producto_pnormal, '999G999G990D00') AS r
+            FROM dmm_tproducto m
+            WHERE m.producto_id = :PRODUCTO_ID
+              AND m.producto_tcategoria != 1 
+            
+            UNION ALL
+            
+            -- 2. PRECIO CLIENTE ESPECIAL
+            SELECT 'Cliente Esp ($' || TO_CHAR(m.producto_pcliente, '999G999G990D00') || ')' AS d,
+                   TO_CHAR(m.producto_pcliente, '999G999G990D00') AS r
+            FROM dmm_tproducto m
+            WHERE m.producto_id = :PRODUCTO_ID
+              AND m.producto_pcliente IS NOT NULL
+              AND m.producto_aprueba_pcliente = 'S'
+              AND m.producto_tcategoria != 1 
+            
+            UNION ALL
+            
+            -- 3. PRECIO GERENTE
+            SELECT 'Gerente ($' || TO_CHAR(m.producto_pjefe, '999G999G990D00') || ')' AS d,
+                   TO_CHAR(m.producto_pjefe, '999G999G990D00') AS r
+            FROM dmm_tproducto m
+            WHERE m.producto_id = :PRODUCTO_ID
+              AND m.producto_pjefe IS NOT NULL
+              AND m.producto_aprueba_pjefe = 'S'
+              AND m.producto_tcategoria != 1 
+            
+            ORDER BY r asc
+            ```
+    }
+    columnMapping {
+        return: R
+        display: D
+        oracleTextIndex: D
+    }
+)
+

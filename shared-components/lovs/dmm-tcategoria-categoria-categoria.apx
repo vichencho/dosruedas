@@ -1,0 +1,12 @@
+lov dmm-tcategoria-categoria-categoria (
+    name: DMM_TCATEGORIA.CATEGORIA_CATEGORIA
+    source {
+        tableName: DMM_TCATEGORIA
+    }
+    columnMapping {
+        return: CATEGORIA_ID
+        display: CATEGORIA_CATEGORIA
+        defaultSort: CATEGORIA_CATEGORIA
+    }
+)
+

@@ -1,0 +1,12 @@
+lov drm-trol-rol-rol (
+    name: DRM_TROL.ROL_ROL
+    source {
+        tableName: DRM_TROL
+    }
+    columnMapping {
+        return: ROL_ID
+        display: ROL_ROL
+        defaultSort: ROL_ROL
+    }
+)
+

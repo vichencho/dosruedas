@@ -1,0 +1,26 @@
+lov drm-divisa-pago (
+    name: DRM_DIVISA_PAGO
+    source {
+        location: staticValues
+    }
+
+    entry usd (
+        sequence: 2
+        display: Pago en Dólares (USD)
+        return: USD
+    )
+
+    entry usd-ves (
+        sequence: 3
+        display: Pago Divisa Fraccionada (USD/VES)
+        return: USD-VES
+    )
+
+    entry ves (
+        sequence: 1
+        display: Pago en Bolívares (VES)
+        return: VES
+    )
+
+)
+

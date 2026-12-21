@@ -14,7 +14,6 @@ page 763 (
         chained: false
     }
     navigation {
-        cursorFocus: doNotFocusCursor
         warnOnUnsavedChanges: false
     }
     javaScript {
@@ -118,8 +117,6 @@ page 763 (
     }
     security {
         authorizationScheme: @drm-rol-vendedor
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region articulos-preorden (
@@ -189,9 +186,6 @@ page 763 (
                 t-Report--altRowsDefault
                 t-Report--rowHighlight
             ]
-        }
-        pagination {
-            type: nextAndPreviousLinks
         }
 
         column UNIDADMOTO_APLICO_GARANTIA (

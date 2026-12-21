@@ -1,0 +1,38 @@
+lov drm-columna-campo (
+    name: DRM_COLUMNA_CAMPO
+    source {
+        location: staticValues
+    }
+
+    entry invent-existencia (
+        sequence: 5
+        display: Existencia/Stock Físico
+        return: INVENT_EXISTENCIA
+    )
+
+    entry invent-pcosto (
+        sequence: 1
+        display: Precio de Costo
+        return: INVENT_PCOSTO
+    )
+
+    entry invent-pr (
+        sequence: 2
+        display: Precio Normal (Principal)
+        return: INVENT_PR1
+    )
+
+    entry invent-pr-2 (
+        sequence: 3
+        display: Precio Mayorista
+        return: INVENT_PR2
+    )
+
+    entry invent-pr-3 (
+        sequence: 4
+        display: Precio Promoción/Cliente Especial
+        return: INVENT_PR3
+    )
+
+)
+

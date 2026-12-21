@@ -6,9 +6,6 @@ page 565 (
         pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     javaScript {
         functionAndGlobalVariableDeclaration:
             ```javascript-browser
@@ -121,8 +118,6 @@ page 565 (
     }
     security {
         authorizationScheme: @drm-hao-gestion-oper
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region bolivares (
@@ -654,9 +649,6 @@ page 565 (
         appearance {
             template: @/optional-floating
             templateOptions: #DEFAULT#
-        }
-        validation {
-            valueRequired: true
         }
         default {
             type: static

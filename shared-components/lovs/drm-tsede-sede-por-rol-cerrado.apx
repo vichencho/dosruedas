@@ -1,0 +1,27 @@
+lov drm-tsede-sede-por-rol-cerrado (
+    name: DRM_TSEDE_SEDE_POR_ROL_CERRADO
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            select * 
+              from DRM_TSEDE
+             where sede_id = CASE
+                                WHEN drm_qsysapp.is_super_administrator(:APP_USER) 
+                                  OR drm_qsysapp.is_developer(:APP_USER)
+                                  OR drm_qsysapp.is_sub_gerente(:APP_USER)
+                                  OR drm_qsysapp.is_Depositario(:APP_USER)
+                                THEN sede_id
+                             ELSE 
+                                drm_qsysapp.user_sede(:APP_USER)
+                             END
+               and sede_id not in (0, 999)
+            ```
+    }
+    columnMapping {
+        return: SEDE_ID
+        display: SEDE_SEDE
+        defaultSort: SEDE_ID
+    }
+)
+

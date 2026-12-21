@@ -1,0 +1,41 @@
+list gestion-de-órdenes-venta-motos (
+    name: Gestion de Órdenes Venta Motos
+
+    entry cierre-órdenes-de-venta-motos (
+        label: Cierre Órdenes de Venta Motos
+        icon {
+            imageIconCssClasses: fa-abacus
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 823
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-sedeadmin
+        }
+    )
+
+    entry visualización-órdenes-venta-motos (
+        label: Visualización Órdenes Venta Motos
+        icon {
+            imageIconCssClasses: fa-accessor-one
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 822
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-sedeadmin
+        }
+    )
+
+)
+

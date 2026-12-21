@@ -1,0 +1,95 @@
+list gestión-tienda-haojin (
+    name: Gestión Tienda HAOJIN
+
+    entry configuración-dr-multimarca (
+        label: Configuración DR Multimarcas
+        icon {
+            imageIconCssClasses: fa-wrench
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 520
+            }
+        }
+        security {
+            authorizationScheme: @hao-gestion-admin
+        }
+    )
+
+    entry estadísticas (
+        label: Dashboard DR Multimarcas
+        icon {
+            imageIconCssClasses: fa-combo-chart
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 510
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-superadmin
+        }
+    )
+
+    entry ordenes-dr-multimarca (
+        label: Órdenes DR Multimarcas
+        icon {
+            imageIconCssClasses: fa-line-chart
+        }
+        layout {
+            sequence: 50
+        }
+        link {
+            target: {
+                page: 825
+            }
+        }
+        security {
+            authorizationScheme: @drm-hao-gestion-oper
+        }
+    )
+
+    entry productos-dr-multimarca (
+        label: Productos DR Multimarcas
+        icon {
+            imageIconCssClasses: fa-motorcycle
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 552
+            }
+        }
+        security {
+            authorizationScheme: @hao-gestion-admin
+        }
+    )
+
+    entry ventas-dr-multimarca (
+        label: Ventas DR Multimarcas
+        icon {
+            imageIconCssClasses: fa-credit-card-terminal
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 562
+            }
+        }
+        security {
+            authorizationScheme: @drm-hao-gestion-oper
+        }
+    )
+
+)
+

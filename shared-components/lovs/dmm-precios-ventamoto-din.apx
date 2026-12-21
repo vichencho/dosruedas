@@ -1,0 +1,64 @@
+lov dmm-precios-ventamoto-din (
+    name: DMM_PRECIOS_VENTAMOTO_DIN
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            -- 1. PRECIO NORMAL (Siempre disponible)
+            SELECT 'Normal ($' || TO_CHAR(m.producto_pnormal, '999G999G990D00') || ')' AS d,
+                   m.producto_pnormal AS r
+            FROM dmm_tproducto m
+            WHERE m.producto_id = :UNIDADMOTO_TPRODUCTO
+            
+            UNION ALL
+            
+            -- 2. PRECIO CLIENTE ESPECIAL
+            SELECT 'Cliente Especial ($' || TO_CHAR(m.producto_pcliente, '999G999G990D00') || ')' AS d,
+                   m.producto_pcliente AS r
+            FROM dmm_tproducto m
+            WHERE m.producto_id = :UNIDADMOTO_TPRODUCTO
+              AND m.producto_pcliente IS NOT NULL
+              AND m.producto_aprueba_pcliente = 'S'
+            
+            UNION ALL
+            
+            -- 3. PRECIO GERENTE
+            SELECT 'Gerente ($' || TO_CHAR(m.producto_pjefe, '999G999G990D00') || ')' AS d,
+                   m.producto_pjefe AS r
+            FROM dmm_tproducto m
+            WHERE m.producto_id = :UNIDADMOTO_TPRODUCTO
+              AND m.producto_pjefe IS NOT NULL
+              AND m.producto_aprueba_pjefe = 'S'
+            
+            UNION ALL
+            
+            -- 4. PRECIOS POR VOLUMEN
+            SELECT 'Dscto X 2 Unidades ($' || TO_CHAR(m.producto_ppor2, '999G999G990D00') || ')' AS d, m.producto_ppor2 AS r
+            FROM dmm_tproducto m WHERE m.producto_id = :UNIDADMOTO_TPRODUCTO AND :P762_CANTIDAD_SELECCIONADA = 2 AND m.producto_ppor2 IS NOT NULL
+            UNION ALL
+            SELECT 'Dscto X 3 Unidades ($' || TO_CHAR(m.producto_ppor3, '999G999G990D00') || ')' AS d, m.producto_ppor3 AS r
+            FROM dmm_tproducto m WHERE m.producto_id = :UNIDADMOTO_TPRODUCTO AND :P762_CANTIDAD_SELECCIONADA = 3 AND m.producto_ppor3 IS NOT NULL
+            UNION ALL
+            SELECT 'Dscto X 4 Unidades ($' || TO_CHAR(m.producto_ppor4, '999G999G990D00') || ')' AS d, m.producto_ppor4 AS r
+            FROM dmm_tproducto m WHERE m.producto_id = :UNIDADMOTO_TPRODUCTO AND :P762_CANTIDAD_SELECCIONADA = 4 AND m.producto_ppor4 IS NOT NULL
+            UNION ALL
+            SELECT 'Dscto X 5 Unidades ($' || TO_CHAR(m.producto_ppor5, '999G999G990D00') || ')' AS d, m.producto_ppor5 AS r
+            FROM dmm_tproducto m WHERE m.producto_id = :UNIDADMOTO_TPRODUCTO AND :P762_CANTIDAD_SELECCIONADA = 5 AND m.producto_ppor5 IS NOT NULL
+            
+            UNION ALL
+            
+            SELECT 'Dscto X Imperfección ($' || TO_CHAR(m.producto_pnormal - NVL(u.unidadmoto_descuento, 0), '999G999G990D00') || ')' AS d,
+                   (m.producto_pnormal - NVL(u.unidadmoto_descuento, 0)) AS r
+            FROM dmm_tproducto m
+            INNER JOIN dmm_tunidadmoto u ON m.producto_id = u.unidadmoto_tproducto
+                   AND u.unidadmoto_id = :UNIDADMOTO_ID
+                   AND u.unidadmoto_descuento > 0
+            ORDER BY r       
+            ```
+    }
+    columnMapping {
+        return: R
+        display: D
+    }
+)
+

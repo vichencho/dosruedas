@@ -1,0 +1,23 @@
+lov drm-categoriapadre-lov (
+    name: DRM_CATEGORIAPADRE_LOV
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            SELECT LPAD(' ', (LEVEL-1)*4, ' ') || CATEGORIA_CATEGORIA AS DISPLAY_VALUE,
+                   CATEGORIA_ID AS RETURN_VALUE
+            FROM DRM_TCATEGORIA
+            WHERE CATEGORIA_ACTIVO = 'S'
+              AND CATEGORIA_ID != NVL(:P805_CATEGORIA_ID, -1) -- Evitar auto-referencia
+            START WITH CATEGORIA_TCATEGORIA IS NULL
+            CONNECT BY PRIOR CATEGORIA_ID = CATEGORIA_TCATEGORIA
+            ORDER SIBLINGS BY CATEGORIA_CATEGORIA
+            
+            ```
+    }
+    columnMapping {
+        return: RETURN_VALUE
+        display: DISPLAY_VALUE
+    }
+)
+

@@ -1,0 +1,20 @@
+lov hao-categoria-haojin (
+    name: HAO_CATEGORIA_HAOJIN
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            SELECT CATEGORIA_CATEGORIA AS DISPLAY_VALUE,
+                   CATEGORIA_ID AS RETURN_VALUE
+            FROM HAO_TCATEGORIA
+            WHERE CATEGORIA_ACTIVO = 'S'
+            ```
+    }
+    columnMapping {
+        return: RETURN_VALUE
+        display: DISPLAY_VALUE
+        defaultSort: DISPLAY_VALUE
+        sortDirection: descNullsFirst
+    }
+)
+

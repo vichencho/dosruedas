@@ -1,0 +1,13 @@
+lov drm-trol-rol-cerrado (
+    name: DRM_TROL_ROL_CERRADO
+    source {
+        tableName: DRM_TROL
+        whereClause: rol_id > 1
+    }
+    columnMapping {
+        return: ROL_ID
+        display: ROL_ROL
+        defaultSort: ROL_ROL
+    }
+)
+

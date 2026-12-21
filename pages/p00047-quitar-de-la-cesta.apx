@@ -13,9 +13,6 @@ page 47 (
         maxWidth: 1000
         chained: false
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     javaScript {
         fileUrls: #APP_FILES#JavaScript/solo-numeros.js
         functionAndGlobalVariableDeclaration:
@@ -131,8 +128,6 @@ page 47 (
     }
     security {
         authorizationScheme: @drm-rol-vendedor
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region buttons (

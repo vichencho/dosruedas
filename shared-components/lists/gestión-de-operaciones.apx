@@ -1,0 +1,117 @@
+list gestión-de-operaciones (
+    name: Gestión de Operaciones
+
+    entry ajustes-varios (
+        label: Ajustes Varios
+        icon {
+            imageIconCssClasses: fa-file-wrench
+        }
+        layout {
+            sequence: 70
+        }
+        link {
+            target: {
+                page: 10100
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry carga-de-inventarios (
+        label: Carga de Inventarios
+        icon {
+            imageIconCssClasses: fa-accessor-more
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 2
+                items: {
+                    P2_VA_HACIA: 33
+                }
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry devoluciones (
+        label: Devolución/Anulación Órdenes Venta
+        icon {
+            imageIconCssClasses: fa-arrows-h
+        }
+        layout {
+            sequence: 50
+        }
+        link {
+            target: {
+                page: 50
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    entry responder-redes-sociales (
+        label: Responder Redes Sociales
+        icon {
+            imageIconCssClasses: fa-bell
+        }
+        layout {
+            sequence: 80
+        }
+        link {
+            target: {
+                page: 75
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-vendedor
+        }
+    )
+
+    entry traslados-entre-sedes (
+        label: Traslado Inventario Entre Sedes
+        icon {
+            imageIconCssClasses: fa-exchange
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 60
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-sedeadmin
+        }
+    )
+
+    entry ventas (
+        label: Ventas
+        icon {
+            imageIconCssClasses: fa-cart-arrow-down
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 40
+                clearCache: 40
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-vendedor
+        }
+    )
+
+)
+

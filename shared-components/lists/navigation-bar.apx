@@ -1,0 +1,392 @@
+list navigation-bar (
+    name: Navigation Bar
+
+    entry about (
+        label: About
+        icon {
+            imageIconCssClasses: fa-question-circle-o
+        }
+        layout {
+            sequence: 70
+        }
+        userDefinedAttributes {
+            2: icon-only
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+        config {
+            buildOption: @feature-about-page
+        }
+    )
+
+    entry about-page (
+        label: About Page
+        icon {
+            imageIconCssClasses: fa-info-circle-o
+        }
+        layout {
+            sequence: 100
+            parentEntry: @about
+        }
+        link {
+            target: {
+                page: 10050
+                clearCache: 10050
+            }
+        }
+        config {
+            buildOption: @feature-about-page
+        }
+    )
+
+    entry app-user (
+        label: &APP_USER.
+        icon {
+            imageIconCssClasses: fa-user
+        }
+        layout {
+            sequence: 160
+        }
+        link {
+            target: {
+                type: url
+                url: #
+            }
+        }
+        userDefinedAttributes {
+            2: has-username
+        }
+    )
+
+    entry ayuda-de-página (
+        label: Ayuda de Página
+        icon {
+            imageIconCssClasses: fa-question-circle-o
+        }
+        layout {
+            sequence: 80
+            parentEntry: @about
+        }
+        link {
+            target: {
+                page: 10051
+                items: {
+                    P10051_PAGE_ID: &APP_PAGE_ID.
+                }
+            }
+        }
+        userDefinedAttributes {
+            2: icon-only
+        }
+        config {
+            buildOption: @feature-about-page
+        }
+    )
+
+    entry cambiar-password (
+        label: Cambiar Password
+        icon {
+            imageIconCssClasses: fa-user-secret
+        }
+        layout {
+            sequence: 180
+            parentEntry: @app-user
+        }
+        link {
+            target: {
+                page: 20020
+            }
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                SELECT 1
+                  FROM drm_tusuario
+                 WHERE LOWER(usuario_usuario) = LOWER(:APP_USER)
+                   AND usuario_passchangeable = 'S'
+                ```
+        }
+    )
+
+    entry cerrar-sesión (
+        label: Cerrar Sesión
+        icon {
+            imageIconCssClasses: fa-sign-out
+        }
+        layout {
+            sequence: 169
+            parentEntry: @app-user
+        }
+        link {
+            target: {
+                type: url
+                url: #javascript:void(0);
+            }
+        }
+        serverSideCondition {
+            type: userIsAuthenticated
+        }
+    )
+
+    entry comentarios (
+        label: Comentarios
+        icon {
+            imageIconCssClasses: fa-comment
+        }
+        layout {
+            sequence: 130
+        }
+    )
+
+    entry configuración (
+        label: Configuración
+        icon {
+            imageIconCssClasses: fa-gear
+        }
+        layout {
+            sequence: 161
+            parentEntry: @app-user
+        }
+        link {
+            target: {
+                page: 20000
+            }
+        }
+        config {
+            buildOption: @feature-user-settings
+        }
+    )
+
+    entry crear-comentario (
+        label: Crear Comentario
+        icon {
+            imageIconCssClasses: fa-commenting-o
+        }
+        layout {
+            sequence: 131
+            parentEntry: @comentarios
+        }
+        link {
+            target: {
+                page: 11040
+            }
+        }
+    )
+
+    entry feedback (
+        label: Feedback
+        icon {
+            imageIconCssClasses: fa-comment-o
+        }
+        layout {
+            sequence: 60
+        }
+        link {
+            target: {
+                page: 10040
+                items: {
+                    P10040_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 10040
+                action: resetPagination
+            }
+        }
+        userDefinedAttributes {
+            2: icon-only
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: apex_util.feedback_enabled
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+        config {
+            buildOption: @feature-feedback
+        }
+    )
+
+    entry g-notif-no-vistas (
+        label: &G_NOTIF_NO_VISTAS.
+        icon {
+            imageIconCssClasses: fa-bell
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 100
+                clearCache: 100
+            }
+        }
+        userDefinedAttributes {
+            2: notif-bell-nav
+        }
+        security {
+            authorizationScheme: @drm-rol-depositario
+        }
+    )
+
+    entry install-app (
+        label: Install App
+        icon {
+            imageIconCssClasses: fa-cloud-download
+        }
+        layout {
+            sequence: 50
+        }
+        isCurrent {
+            type: never
+        }
+        link {
+            target: {
+                type: url
+                url: #action$a-pwa-install
+            }
+        }
+        userDefinedAttributes {
+            2: a-pwaInstall
+        }
+        security {
+            authorizationScheme: @drm-rol-depositario
+        }
+    )
+
+    entry list_item (
+        label: ---
+        layout {
+            sequence: 90
+            parentEntry: @about
+        }
+        link {
+            target: {
+                type: url
+                url: separator
+            }
+        }
+    )
+
+    entry list_item-2 (
+        label: ---
+        layout {
+            sequence: 168
+            parentEntry: @app-user
+        }
+        link {
+            target: {
+                type: url
+                url: separator
+            }
+        }
+        serverSideCondition {
+            type: userIsAuthenticated
+        }
+    )
+
+    entry orden-dr (
+        label: Orden DR
+        icon {
+            imageIconCssClasses: &SHOPPING_CART_ICON.
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 42
+                clearCache: 1
+            }
+        }
+        userDefinedAttributes {
+            1: &SHOPPING_CART_ITEMS.
+            2: js-shopping-cart-item
+        }
+        security {
+            authorizationScheme: @drm-rol-vendedor
+        }
+    )
+
+    entry orden-hao (
+        label: Orden MM
+        icon {
+            imageIconCssClasses: &SHOPPING_CART_ICON_HAO.
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 565
+                clearCache: 565
+            }
+        }
+        userDefinedAttributes {
+            1: &SHOPPING_CART_ITEMS_HAO.
+            2: js-shopping-cart-item-hao
+        }
+        security {
+            authorizationScheme: @drm-hao-gestion-oper
+        }
+    )
+
+    entry orden-mm (
+        label: Orden MM
+        icon {
+            imageIconCssClasses: &SHOPPING_CART_ICON_MM.
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 765
+                clearCache: 1
+            }
+        }
+        userDefinedAttributes {
+            1: &SHOPPING_CART_ITEMS_MM.
+            2: js-shopping-cart-item-mm
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry sede-usuario (
+        label: &SEDE_USUARIO.
+        icon {
+            imageIconCssClasses: fa-map-marker-face-smile
+            altAttribute: Tiene Acceso a las Sedes
+        }
+        layout {
+            sequence: 170
+        }
+        link {
+            target: {
+                type: url
+                url: #
+            }
+        }
+    )
+
+    entry ver-comentarios (
+        label: Ver Comentarios
+        icon {
+            imageIconCssClasses: fa-comment-o
+        }
+        layout {
+            sequence: 132
+            parentEntry: @comentarios
+        }
+        link {
+            target: {
+                page: 70
+            }
+        }
+    )
+
+)
+

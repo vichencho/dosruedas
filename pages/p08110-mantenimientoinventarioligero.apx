@@ -6,9 +6,6 @@ page 8110 (
         pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     javaScript {
         functionAndGlobalVariableDeclaration:
             ```javascript-browser
@@ -68,8 +65,6 @@ page 8110 (
     }
     security {
         authorizationScheme: @drm-rol-vendedor
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region inventario (
@@ -159,7 +154,7 @@ page 8110 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AN
@@ -177,7 +172,7 @@ page 8110 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AM
@@ -194,7 +189,7 @@ page 8110 (
             }
             source {
                 primaryKey: true
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: A
@@ -215,7 +210,7 @@ page 8110 (
                 formatMask: 999G999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: D
@@ -239,7 +234,7 @@ page 8110 (
                 formatMask: 999G999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: H
@@ -255,7 +250,7 @@ page 8110 (
                 sequence: 140
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: Z
@@ -271,7 +266,7 @@ page 8110 (
                 sequence: 90
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: AO
@@ -292,7 +287,7 @@ page 8110 (
                 formatMask: 999G999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AE
@@ -313,7 +308,7 @@ page 8110 (
                 formatMask: 999G999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AF
@@ -331,7 +326,7 @@ page 8110 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AD
@@ -357,7 +352,7 @@ page 8110 (
                 linkText: #PRODUCTO_PRODUCTO#
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: AB
@@ -373,7 +368,7 @@ page 8110 (
                 sequence: 60
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: Y

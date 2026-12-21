@@ -1,0 +1,235 @@
+list navigation-menu (
+    name: Navigation Menu
+
+    entry administración-del-sistema (
+        label: Administración del Sistema
+        icon {
+            imageIconCssClasses: fa-user-wrench
+        }
+        layout {
+            sequence: 10000
+        }
+        link {
+            target: {
+                page: 10000
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry auditoria-inventario (
+        label: Auditoria Inventario
+        icon {
+            imageIconCssClasses: fa-medkit
+        }
+        layout {
+            sequence: 90
+            parentEntry: @administración-del-sistema
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                10060
+                10061
+            ]
+        }
+        link {
+            target: {
+                page: 10060
+            }
+        }
+    )
+
+    entry dashboard (
+        label: Dashboard
+        icon {
+            imageIconCssClasses: fa-dashboard
+        }
+        layout {
+            sequence: 20
+        }
+        isCurrent {
+            type: pages
+            pages: 800
+        }
+        link {
+            target: {
+                page: 800
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-superadmin
+        }
+    )
+
+    entry dr-multimarca (
+        label: DR MultiMarca (deprecada)
+        icon {
+            imageIconCssClasses: fa-motorcycle
+        }
+        layout {
+            sequence: 70
+        }
+        link {
+            target: {
+                page: 701
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry gestión-administrativa (
+        label: Gestión Administrativa
+        icon {
+            imageIconCssClasses: fa-server-wrench
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 801
+            }
+        }
+        security {
+            authorizationScheme: @drm-menu-gestion-admin
+        }
+    )
+
+    entry gestión-operativa (
+        label: Gestión Operativa
+        icon {
+            imageIconCssClasses: fa-bolt
+        }
+        layout {
+            sequence: 40
+        }
+        isCurrent {
+            type: pages
+            pages: 901
+        }
+        link {
+            target: {
+                page: 901
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-vendedor
+        }
+    )
+
+    entry home (
+        label: Home
+        icon {
+            imageIconCssClasses: fa-home
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+    )
+
+    entry relación-desarrollo-sistema (
+        label: Relación Desarrollo Sistema
+        icon {
+            imageIconCssClasses: fa-bookmark
+        }
+        layout {
+            sequence: 80
+            parentEntry: @administración-del-sistema
+        }
+        isCurrent {
+            type: pages
+            pages: 20090
+        }
+        link {
+            target: {
+                page: 20090
+            }
+        }
+    )
+
+    entry tienda-haojin (
+        label: DR Multimarcas
+        icon {
+            imageIconCssClasses: fa-motorcycle
+        }
+        layout {
+            sequence: 60
+        }
+        link {
+            target: {
+                page: 501
+            }
+        }
+        security {
+            authorizationScheme: @hao-gestion-admin
+        }
+    )
+
+    entry ver-órdenes-venta-usuario (
+        label: Órdenes Venta DRM Usuario
+        layout {
+            sequence: 45
+            parentEntry: @gestión-operativa
+        }
+        link {
+            target: {
+                page: 812
+                clearCache: 812
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-vendedor
+        }
+    )
+
+    entry órdenes (
+        label: Órdenes
+        icon {
+            imageIconCssClasses: fa-line-chart
+        }
+        layout {
+            sequence: 35
+            parentEntry: @gestión-administrativa
+        }
+        isCurrent {
+            type: pages
+            pages: 802
+        }
+        link {
+            target: {
+                page: 802
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-sedeadmin
+        }
+    )
+
+    entry órdenes-venta-usuario-md-haojin (
+        label: Órdenes Venta MD HAOJIN Usuario
+        layout {
+            sequence: 46
+            parentEntry: @gestión-operativa
+        }
+        link {
+            target: {
+                page: 825
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-vendedor
+        }
+    )
+
+)
+

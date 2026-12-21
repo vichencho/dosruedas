@@ -1,0 +1,26 @@
+lov drm-incluir-ventamoto (
+    name: DRM_INCLUIR_VENTAMOTO
+    source {
+        location: staticValues
+    }
+
+    entry lov_data (
+        sequence: 1
+        display: NO INCLUYE VENTA MOTOS
+        return: 0
+    )
+
+    entry lov_data-2 (
+        sequence: 2
+        display: INCLUYE VENTA MOTOS
+        return: 1
+    )
+
+    entry lov_data-3 (
+        sequence: 3
+        display: SOLO VENTA MOTOS
+        return: 9
+    )
+
+)
+

@@ -12,13 +12,6 @@ page 61 (
         height: 800
         maxWidth: 1300
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
-    security {
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
-    }
 
     region accion-traslado (
         name: Accion Traslado

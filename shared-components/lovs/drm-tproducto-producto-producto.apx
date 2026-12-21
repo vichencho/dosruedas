@@ -1,0 +1,12 @@
+lov drm-tproducto-producto-producto (
+    name: DRM_TPRODUCTO.PRODUCTO_PRODUCTO
+    source {
+        tableName: DRM_TPRODUCTO
+    }
+    columnMapping {
+        return: PRODUCTO_ID
+        display: PRODUCTO_PRODUCTO
+        defaultSort: PRODUCTO_PRODUCTO
+    }
+)
+

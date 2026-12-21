@@ -14,7 +14,6 @@ page 564 (
         chained: false
     }
     navigation {
-        cursorFocus: doNotFocusCursor
         warnOnUnsavedChanges: false
     }
     javaScript {
@@ -127,8 +126,6 @@ page 564 (
     }
     security {
         authorizationScheme: @drm-hao-gestion-oper
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region buttons (

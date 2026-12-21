@@ -12,13 +12,8 @@ page 17 (
             t-Dialog--noPadding
         ]
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     security {
         authorizationScheme: @administration-rights
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
     help {
         helpText:
@@ -155,7 +150,7 @@ page 17 (
                 sequence: 95
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: V
@@ -174,7 +169,7 @@ page 17 (
                 sequence: 105
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: W
@@ -190,7 +185,7 @@ page 17 (
                 sequence: 85
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: U
@@ -206,7 +201,7 @@ page 17 (
                 sequence: 75
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: T
@@ -224,7 +219,7 @@ page 17 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: K
@@ -241,7 +236,7 @@ page 17 (
             }
             source {
                 primaryKey: true
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: A
@@ -262,7 +257,7 @@ page 17 (
                 formatMask: 999G999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: D
@@ -283,7 +278,7 @@ page 17 (
                 formatMask: 999G999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: H
@@ -304,7 +299,7 @@ page 17 (
                 formatMask: 999G999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: I
@@ -325,7 +320,7 @@ page 17 (
                 formatMask: 999G999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: J
@@ -341,7 +336,7 @@ page 17 (
                 sequence: 35
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: P
@@ -359,7 +354,7 @@ page 17 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: Q
@@ -383,7 +378,7 @@ page 17 (
                 lastUpdatedColumn: PRODUCTO_LASTUPDATE
             }
             source {
-                dataType: OTHER
+                dataType: other
             }
             columnFilter {
                 type: none
@@ -402,7 +397,7 @@ page 17 (
                 sequence: 55
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: R
@@ -418,7 +413,7 @@ page 17 (
                 sequence: 65
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: S

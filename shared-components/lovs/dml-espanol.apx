@@ -1,0 +1,26 @@
+lov dml-espanol (
+    name: DML_ESPANOL
+    source {
+        location: staticValues
+    }
+
+    entry delete (
+        sequence: 3
+        display: ELIMINACIÓN
+        return: DELETE
+    )
+
+    entry insert (
+        sequence: 2
+        display: INSERCIÓN
+        return: INSERT
+    )
+
+    entry update (
+        sequence: 1
+        display: MODIFICACIÓN
+        return: UPDATE
+    )
+
+)
+

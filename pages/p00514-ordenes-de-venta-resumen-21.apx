@@ -11,9 +11,6 @@ page 514 (
         width: 1000
         maxWidth: 1400
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     css {
         inline:
             ```css
@@ -58,8 +55,6 @@ page 514 (
     }
     security {
         authorizationScheme: @drm-rol-sedeadmin
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region ordenes-de-venta (
@@ -172,7 +167,7 @@ page 514 (
                 sequence: 70
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: J
@@ -188,7 +183,7 @@ page 514 (
                 sequence: 130
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: R
@@ -204,7 +199,7 @@ page 514 (
                 sequence: 110
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: P
@@ -220,7 +215,7 @@ page 514 (
                 sequence: 80
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: K
@@ -243,7 +238,7 @@ page 514 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: X
@@ -269,7 +264,7 @@ page 514 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: S
@@ -294,7 +289,7 @@ page 514 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: L
@@ -316,7 +311,7 @@ page 514 (
                 columnAlignment: center
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AA
@@ -332,7 +327,7 @@ page 514 (
                 sequence: 60
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: I
@@ -348,7 +343,7 @@ page 514 (
                 sequence: 50
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: H
@@ -370,7 +365,7 @@ page 514 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: N
@@ -390,7 +385,7 @@ page 514 (
                 sequence: 120
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: Q

@@ -10,13 +10,6 @@ page 10061 (
     dialog {
         chained: false
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
-    security {
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
-    }
 
     region auditoria-inventario-detalle (
         name: Auditoria Inventario Detalle

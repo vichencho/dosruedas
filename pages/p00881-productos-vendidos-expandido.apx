@@ -9,13 +9,8 @@ page 881 (
     dialog {
         width: 900
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     security {
         authorizationScheme: @drm-rol-superadmin
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region productos-vendidos (
@@ -97,7 +92,7 @@ page 881 (
                 sequence: 50
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: U
@@ -118,7 +113,7 @@ page 881 (
                 formatMask: 999G999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: W
@@ -138,7 +133,7 @@ page 881 (
                 sequence: 20
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: I
@@ -160,7 +155,7 @@ page 881 (
                 group: @sede-que-vendió
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: Z
@@ -181,7 +176,7 @@ page 881 (
                 columnAlignment: center
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: T

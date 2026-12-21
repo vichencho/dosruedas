@@ -10,9 +10,6 @@ page 70 (
             dm-Page--center
         ]
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     css {
         inline:
             ```css
@@ -82,10 +79,6 @@ page 70 (
                 font-size: inherit !important;
             }
             ```
-    }
-    security {
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region libro-notas (
@@ -193,9 +186,6 @@ page 70 (
                 #DEFAULT#
                 t-Comments--chat
             ]
-        }
-        pagination {
-            type: nextAndPreviousLinks
         }
 
         column ACTIONS (
@@ -514,9 +504,6 @@ page 70 (
                 t-Report--altRowsDefault
                 t-Report--rowHighlight
             ]
-        }
-        pagination {
-            type: nextAndPreviousLinks
         }
 
         column D (

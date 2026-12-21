@@ -1,6 +1,9 @@
 {
   "app" : {
     "id" : 105,
+    "sessionStateProtection" : {
+      "checksumSalt" : "9A121541FD3A6B96E3C53FB5BF7C2A24767FAFAFF3D306467E75E286D1945420"
+    },
     "runtime" : {
       "debugging" : true
     }

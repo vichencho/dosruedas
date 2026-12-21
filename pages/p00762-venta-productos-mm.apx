@@ -7,9 +7,6 @@ page 762 (
         pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     javaScript {
         functionAndGlobalVariableDeclaration:
             ```javascript-browser
@@ -308,8 +305,6 @@ page 762 (
     }
     security {
         authorizationScheme: @drm-mm-gestion-oper
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
     help {
         helpText:

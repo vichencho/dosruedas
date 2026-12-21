@@ -1,0 +1,20 @@
+list configuracion-haojin (
+    name: Configuracion HAOJIN
+
+    entry tasas-cambio-monetario (
+        label: Parámetros Tienda HAOJIN
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+)
+

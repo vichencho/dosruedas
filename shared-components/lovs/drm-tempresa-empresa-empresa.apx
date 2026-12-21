@@ -1,0 +1,12 @@
+lov drm-tempresa-empresa-empresa (
+    name: DRM_TEMPRESA.EMPRESA_EMPRESA
+    source {
+        tableName: DRM_TEMPRESA
+    }
+    columnMapping {
+        return: EMPRESA_ID
+        display: EMPRESA_EMPRESA
+        defaultSort: EMPRESA_EMPRESA
+    }
+)
+

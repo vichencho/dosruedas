@@ -10,13 +10,6 @@ page 10062 (
     dialog {
         width: 800
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
-    security {
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
-    }
 
     region auditoria-inventario (
         name: Auditoria Inventario
@@ -128,7 +121,7 @@ page 10062 (
                 sequence: 83
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: I
@@ -144,7 +137,7 @@ page 10062 (
                 sequence: 0
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: A
@@ -161,7 +154,7 @@ page 10062 (
             }
             source {
                 primaryKey: true
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: D
@@ -177,7 +170,7 @@ page 10062 (
                 sequence: 113
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: L
@@ -194,7 +187,7 @@ page 10062 (
                 sequence: 53
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: F
@@ -211,7 +204,7 @@ page 10062 (
                 sequence: 103
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: K
@@ -228,7 +221,7 @@ page 10062 (
                 sequence: 93
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: J
@@ -245,7 +238,7 @@ page 10062 (
                 sequence: 63
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: G
@@ -262,7 +255,7 @@ page 10062 (
                 sequence: 3
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: C
@@ -279,7 +272,7 @@ page 10062 (
                 sequence: 73
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: H
@@ -299,7 +292,7 @@ page 10062 (
                 sequence: 43
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: E
@@ -320,7 +313,7 @@ page 10062 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: Q
@@ -338,7 +331,7 @@ page 10062 (
                 columnAlignment: center
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: R

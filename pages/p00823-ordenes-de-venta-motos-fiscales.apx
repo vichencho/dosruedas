@@ -6,9 +6,6 @@ page 823 (
         pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     css {
         inline:
             ```css
@@ -29,8 +26,6 @@ page 823 (
     }
     security {
         authorizationScheme: @drm-rol-sedeadmin
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region filtros (

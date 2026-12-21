@@ -1,0 +1,326 @@
+list application-administration (
+    name: Application Administration
+
+    entry auditoria (
+        label: Auditoria
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 110
+        }
+        link {
+            target: {
+                page: 23
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+    )
+
+    entry categorías (
+        label: Categorías
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 4
+            }
+        }
+        userDefinedAttributes {
+            1: Aquí ayuda de la página Categorías
+        }
+    )
+
+    entry categorías-haojin (
+        label: Categorías HAOJIN
+        icon {
+            imageIconCssClasses: fa-table-edit
+        }
+        layout {
+            sequence: 22
+        }
+        link {
+            target: {
+                page: 554
+            }
+        }
+    )
+
+    entry categorías-mm (
+        label: Categorías MM
+        icon {
+            imageIconCssClasses: fa-table-edit
+        }
+        layout {
+            sequence: 21
+        }
+        link {
+            target: {
+                page: 754
+            }
+        }
+    )
+
+    entry clases-movimientos (
+        label: Clases Movimientos
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 50
+        }
+        link {
+            target: {
+                page: 11
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry clientes (
+        label: Clientes
+        icon {
+            imageIconCssClasses: fa-users-alt
+        }
+        layout {
+            sequence: 120
+        }
+        link {
+            target: {
+                page: 27
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry colores (
+        label: Colores
+        icon {
+            imageIconCssClasses: fa-paint-brush
+        }
+        layout {
+            sequence: 150
+        }
+        link {
+            target: {
+                page: 721
+            }
+        }
+    )
+
+    entry empresas (
+        label: Empresas
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 60
+        }
+        link {
+            target: {
+                page: 13
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry estatus-de-unidades-motos (
+        label: Estatus de Unidades Motos
+        layout {
+            sequence: 160
+        }
+        link {
+            target: {
+                page: 727
+            }
+        }
+    )
+
+    entry formas-de-pago (
+        label: Formas de Pago
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 130
+        }
+        link {
+            target: {
+                page: 31
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry inventarios (
+        label: Inventarios
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 80
+        }
+        link {
+            target: {
+                page: 17
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+    )
+
+    entry maestro-de-productos (
+        label: Maestro de Productos
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 2
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+    )
+
+    entry parametros-de-empresa (
+        label: Parametros de Empresa
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 70
+        }
+        link {
+            target: {
+                page: 15
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+    )
+
+    entry roles (
+        label: Roles
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 90
+        }
+        link {
+            target: {
+                page: 19
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry sedes (
+        label: Sedes
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 6
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry sedes-inventarios (
+        label: Sedes Inventarios
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 100
+        }
+        link {
+            target: {
+                page: 21
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+    )
+
+    entry tipo-nivel-condicion-moto (
+        label: Tipo/Nivel Condicion Moto
+        icon {
+            imageIconCssClasses: fa-server-wrench
+        }
+        layout {
+            sequence: 140
+        }
+        link {
+            target: {
+                page: 725
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry usuarios (
+        label: Usuarios
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 9
+            }
+        }
+        userDefinedAttributes {
+            1: Manage component
+        }
+    )
+
+)
+

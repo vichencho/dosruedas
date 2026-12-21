@@ -1,0 +1,12 @@
+lov drm-tparametros (
+    name: DRM_TPARAMETROS
+    source {
+        tableName: DRM_TPARAMEMPRESA
+    }
+    columnMapping {
+        return: PARAMEMPRESA_ID
+        display: PARAMEMPRESA_PARAMEMPRESA
+        defaultSort: PARAMEMPRESA_PARAMEMPRESA
+    }
+)
+

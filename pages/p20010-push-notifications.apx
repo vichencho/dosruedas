@@ -15,15 +15,10 @@ page 20010 (
         resizable: false
     }
     navigation {
-        cursorFocus: doNotFocusCursor
         warnOnUnsavedChanges: false
     }
     javaScript {
         executeWhenPageLoads: apex.pwa.initPushSubscriptionPage();
-    }
-    security {
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
     help {
         helpText: This page contains the settings for controlling push notification subscription for the current user.

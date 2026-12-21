@@ -1,0 +1,12 @@
+lov drm-tproducto-producto-marca (
+    name: DRM_TPRODUCTO.PRODUCTO_MARCA_2
+    source {
+        tableName: DRM_VPRODUCTO_DESCRIPCION
+    }
+    columnMapping {
+        return: PRODUCTO_ID
+        display: PRODUCTO_MARCA_2
+        defaultSort: PRODUCTO_MARCA_2
+    }
+)
+

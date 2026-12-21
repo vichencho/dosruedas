@@ -7,7 +7,6 @@ page 910 (
         templateOptions: #DEFAULT#
     }
     navigation {
-        cursorFocus: doNotFocusCursor
         warnOnUnsavedChanges: false
     }
     css {
@@ -32,7 +31,7 @@ page 910 (
     }
     security {
         authorizationScheme: @drm-rol-subgerente
-        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: true
     }
     advanced {
         enableDuplicatePageSubmissions: false
@@ -70,6 +69,9 @@ page 910 (
                 #DEFAULT#
                 t-AVPList--leftAligned
             ]
+        }
+        pagination {
+            type: showAll
         }
         performance {
             maxRowsToProcess: 500
@@ -292,9 +294,6 @@ page 910 (
                 t-Report--inline
             ]
         }
-        pagination {
-            type: nextAndPreviousLinks
-        }
         performance {
             maxRowsToProcess: 5000
         }
@@ -483,6 +482,9 @@ page 910 (
                 t-MediaList--showDesc
                 t-MediaList--stack
             ]
+        }
+        pagination {
+            type: showAll
         }
         performance {
             maxRowsToProcess: 500

@@ -6,9 +6,6 @@ page 825 (
         pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     css {
         inline:
             ```css
@@ -22,8 +19,6 @@ page 825 (
     }
     security {
         authorizationScheme: @drm-hao-gestion-oper
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region breadcrumb (

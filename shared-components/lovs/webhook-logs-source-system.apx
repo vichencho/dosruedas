@@ -1,0 +1,12 @@
+lov webhook-logs-source-system (
+    name: WEBHOOK_LOGS.SOURCE_SYSTEM
+    source {
+        tableName: WEBHOOK_LOGS
+    }
+    columnMapping {
+        return: ID
+        display: SOURCE_SYSTEM
+        defaultSort: SOURCE_SYSTEM
+    }
+)
+

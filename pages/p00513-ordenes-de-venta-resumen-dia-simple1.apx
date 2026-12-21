@@ -11,9 +11,6 @@ page 513 (
         width: 1000
         maxWidth: 1400
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     css {
         inline:
             ```css
@@ -66,8 +63,6 @@ page 513 (
     }
     security {
         authorizationScheme: @drm-rol-sedeadmin
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region ordenes-de-venta (
@@ -182,7 +177,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: J
@@ -207,7 +202,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: R
@@ -232,7 +227,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: P
@@ -257,7 +252,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: K
@@ -284,7 +279,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: X
@@ -310,7 +305,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: S
@@ -336,7 +331,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: L
@@ -358,7 +353,7 @@ page 513 (
                 columnAlignment: center
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: Y
@@ -379,7 +374,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: I
@@ -404,7 +399,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: H
@@ -430,7 +425,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: N
@@ -455,7 +450,7 @@ page 513 (
                 formatMask: 999G999G999G990D00
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: Q

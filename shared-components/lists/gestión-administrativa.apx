@@ -1,0 +1,243 @@
+list gestión-administrativa (
+    name: Gestión Administrativa
+
+    entry atributos-motos (
+        label: Atributos Motos
+        icon {
+            imageIconCssClasses: fa-design
+        }
+        layout {
+            sequence: 80
+        }
+        link {
+            target: {
+                page: 36
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    entry depósitos-productos-sedes (
+        label: Depósitos Productos-Sedes
+        icon {
+            imageIconCssClasses: fa-tiles-8
+        }
+        layout {
+            sequence: 100
+        }
+        link {
+            target: {
+                page: 2
+                items: {
+                    P2_VA_HACIA: 603
+                }
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-depositario
+        }
+    )
+
+    entry depósitos-sedes-productos (
+        label: Depósitos Sedes-Productos
+        layout {
+            sequence: 90
+        }
+        link {
+            target: {
+                page: 602
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-depositario
+        }
+    )
+
+    entry historial-productos-ventas (
+        label: Historial Productos Ventas
+        icon {
+            imageIconCssClasses: fa-clipboard-clock
+        }
+        layout {
+            sequence: 120
+        }
+        link {
+            target: {
+                page: 830
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry maestro-de-marcas (
+        label: Maestro de Marcas
+        icon {
+            imageIconCssClasses: fa-server-bookmark
+        }
+        layout {
+            sequence: 70
+        }
+        link {
+            target: {
+                page: 25
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    entry maestro-de-productos (
+        label: Maestro de Productos
+        icon {
+            imageIconCssClasses: fa-barcode
+        }
+        layout {
+            sequence: 50
+        }
+        link {
+            target: {
+                page: 2
+                items: {
+                    P2_VA_HACIA: 3
+                }
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    entry mantenimiento-cuentas-bancos (
+        label: Mantenimiento Cuentas Bancos
+        icon {
+            imageIconCssClasses: fa-city
+        }
+        layout {
+            sequence: 110
+        }
+        link {
+            target: {
+                page: 910
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-developer
+        }
+    )
+
+    entry mantenimiento-de-inventarios (
+        label: Mantenimiento de Inventarios
+        icon {
+            imageIconCssClasses: fa-cubes
+        }
+        layout {
+            sequence: 60
+        }
+        link {
+            target: {
+                page: 811
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-sedeadmin
+        }
+    )
+
+    entry parámetros (
+        label: Parámetros
+        icon {
+            imageIconCssClasses: fa-gears
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 809
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    entry parámetros-de-empresa (
+        label: Parámetros de Empresa
+        icon {
+            imageIconCssClasses: fa-paperclip
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 807
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    entry solicitudes-reposición-inventario (
+        label: Solicitudes de Productos
+        icon {
+            imageIconCssClasses: fa-recycle
+        }
+        layout {
+            sequence: 130
+        }
+        link {
+            target: {
+                page: 832
+                clearCache: 832
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    entry usuarios (
+        label: Usuarios
+        icon {
+            imageIconCssClasses: fa-address-card-o
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 9
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+    entry ver-roles-y-usuarios (
+        label: Ver Roles y Usuarios
+        icon {
+            imageIconCssClasses: fa-address-card-o
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 8
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-superadmin
+        }
+    )
+
+)
+

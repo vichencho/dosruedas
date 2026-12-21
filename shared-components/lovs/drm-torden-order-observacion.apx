@@ -1,0 +1,12 @@
+lov drm-torden-order-observacion (
+    name: DRM_TORDEN.ORDER_OBSERVACION
+    source {
+        tableName: DRM_TORDEN
+    }
+    columnMapping {
+        return: ORDEN_ID
+        display: ORDER_OBSERVACION
+        defaultSort: ORDER_OBSERVACION
+    }
+)
+

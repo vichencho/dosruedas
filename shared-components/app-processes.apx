@@ -1,6 +1,5 @@
 appProcess ejecutar-limpieza-cesta (
     name: EJECUTAR_LIMPIEZA_CESTA
-    type: executeCode
     source {
         plsqlCode:
             ```plsql
@@ -28,7 +27,6 @@ appProcess ejecutar-limpieza-cesta (
 
 appProcess ejecutar-limpieza-cesta-hao (
     name: EJECUTAR_LIMPIEZA_CESTA_HAO
-    type: executeCode
     source {
         plsqlCode:
             ```plsql
@@ -56,7 +54,6 @@ appProcess ejecutar-limpieza-cesta-hao (
 
 appProcess ejecutar-limpieza-cesta-mm (
     name: EJECUTAR_LIMPIEZA_CESTA_MM
-    type: executeCode
     source {
         plsqlCode:
             ```plsql
@@ -84,7 +81,6 @@ appProcess ejecutar-limpieza-cesta-mm (
 
 appProcess initialize-shopping-cart-header (
     name: " Initialize Shopping Cart Header"
-    type: executeCode
     source {
         plsqlCode:
             ```plsql
@@ -109,7 +105,6 @@ appProcess initialize-shopping-cart-header (
 
 appProcess initialize-shopping-cart-header-hao (
     name: INITIALIZE SHOPPING CART HEADER HAO
-    type: executeCode
     source {
         plsqlCode:
             ```plsql
@@ -134,7 +129,6 @@ appProcess initialize-shopping-cart-header-hao (
 
 appProcess initialize-shopping-cart-header-mm (
     name: "  Initialize Shopping Cart Header MM"
-    type: executeCode
     source {
         plsqlCode:
             ```plsql
@@ -159,7 +153,6 @@ appProcess initialize-shopping-cart-header-mm (
 
 appProcess refresh-notif-count (
     name: REFRESH_NOTIF_COUNT
-    type: executeCode
     source {
         plsqlCode:
             ```plsql

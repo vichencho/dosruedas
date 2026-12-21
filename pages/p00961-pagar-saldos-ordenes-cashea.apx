@@ -10,9 +10,6 @@ page 961 (
             ui-dialog--stretch
         ]
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     javaScript {
         functionAndGlobalVariableDeclaration:
             ```javascript-browser
@@ -208,10 +205,6 @@ page 961 (
             }
             */
             ```
-    }
-    security {
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region GRID_ORDENES (

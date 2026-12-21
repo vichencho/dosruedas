@@ -10,6 +10,7 @@ page 9999 (
         ]
     }
     navigation {
+        cursorFocus: firstItemOnPage
         warnOnUnsavedChanges: false
     }
     css {
@@ -27,8 +28,6 @@ page 9999 (
     }
     security {
         authentication: public
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region dosruedas (

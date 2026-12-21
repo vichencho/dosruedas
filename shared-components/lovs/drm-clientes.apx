@@ -1,0 +1,12 @@
+lov drm-clientes (
+    name: DRM_CLIENTES
+    source {
+        tableName: DRM_TCLIENTE
+    }
+    columnMapping {
+        return: CLIENTE_ID
+        display: CLIENTE_NOMBRE
+        defaultSort: CLIENTE_NOMBRE
+    }
+)
+

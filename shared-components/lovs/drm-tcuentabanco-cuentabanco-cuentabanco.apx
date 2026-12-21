@@ -1,0 +1,12 @@
+lov drm-tcuentabanco-cuentabanco-cuentabanco (
+    name: DRM_TCUENTABANCO.CUENTABANCO_CUENTABANCO
+    source {
+        tableName: DRM_TCUENTABANCO
+    }
+    columnMapping {
+        return: CUENTABANCO_ID
+        display: CUENTABANCO_CUENTABANCO
+        defaultSort: CUENTABANCO_CUENTABANCO
+    }
+)
+

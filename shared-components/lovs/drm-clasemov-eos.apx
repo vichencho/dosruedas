@@ -1,0 +1,20 @@
+lov drm-clasemov-eos (
+    name: DRM_CLASEMOV_EOS
+    source {
+        location: staticValues
+    }
+
+    entry lov_data (
+        sequence: 1
+        display: Entrada
+        return: 1
+    )
+
+    entry lov_data-2 (
+        sequence: 2
+        display: Salida
+        return: -1
+    )
+
+)
+

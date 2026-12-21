@@ -14,7 +14,6 @@ page 764 (
         chained: false
     }
     navigation {
-        cursorFocus: doNotFocusCursor
         warnOnUnsavedChanges: false
     }
     javaScript {
@@ -127,8 +126,6 @@ page 764 (
     }
     security {
         authorizationScheme: @drm-rol-vendedor
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region buttons (

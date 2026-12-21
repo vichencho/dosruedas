@@ -1,0 +1,35 @@
+list configuracion-multimarca (
+    name: Configuracion MultiMArca
+
+    entry colores (
+        label: Colores
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 721
+            }
+        }
+        security {
+            authorizationScheme: @drm-mm-gestion-admin
+        }
+    )
+
+    entry tasas-cambio-monetario (
+        label: Tasas Cambio Monetario
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+        security {
+            authorizationScheme: @drm-rol-subgerente
+        }
+    )
+
+)
+

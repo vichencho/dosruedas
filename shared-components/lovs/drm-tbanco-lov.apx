@@ -1,0 +1,18 @@
+lov drm-tbanco-lov (
+    name: DRM_TBANCO_LOV
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            SELECT banco_id value
+                 , banco_banco display
+              FROM drm_tbanco
+            ```
+    }
+    columnMapping {
+        return: VALUE
+        display: DISPLAY
+        defaultSort: DISPLAY
+    }
+)
+

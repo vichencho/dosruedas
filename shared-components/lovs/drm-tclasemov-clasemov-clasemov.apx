@@ -1,0 +1,12 @@
+lov drm-tclasemov-clasemov-clasemov (
+    name: DRM_TCLASEMOV.CLASEMOV_CLASEMOV
+    source {
+        tableName: DRM_TCLASEMOV
+    }
+    columnMapping {
+        return: CLASEMOV_ID
+        display: CLASEMOV_CLASEMOV
+        defaultSort: CLASEMOV_CLASEMOV
+    }
+)
+

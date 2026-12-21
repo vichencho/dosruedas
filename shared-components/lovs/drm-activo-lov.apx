@@ -1,0 +1,20 @@
+lov drm-activo-lov (
+    name: DRM_ACTIVO_LOV
+    source {
+        location: staticValues
+    }
+
+    entry n (
+        sequence: 2
+        display: NO
+        return: N
+    )
+
+    entry s (
+        sequence: 1
+        display: SI
+        return: S
+    )
+
+)
+

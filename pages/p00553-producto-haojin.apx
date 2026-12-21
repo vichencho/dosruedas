@@ -14,9 +14,6 @@ page 553 (
         maxWidth: 1200
         chained: false
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     css {
         inline:
             ```css
@@ -41,8 +38,6 @@ page 553 (
     }
     security {
         authorizationScheme: @hao-gestion-admin
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region buttons (

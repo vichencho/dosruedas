@@ -1,0 +1,12 @@
+lov drm-tcategoria-categoria-categoria (
+    name: DRM_TCATEGORIA.CATEGORIA_CATEGORIA
+    source {
+        tableName: DRM_TCATEGORIA
+    }
+    columnMapping {
+        return: CATEGORIA_ID
+        display: CATEGORIA_CATEGORIA
+        defaultSort: CATEGORIA_CATEGORIA
+    }
+)
+

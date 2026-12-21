@@ -1,0 +1,26 @@
+lov drm-tipos-clientes (
+    name: DRM_TIPOS_CLIENTES
+    source {
+        location: staticValues
+    }
+
+    entry lov_data (
+        sequence: 1
+        display: Cliente Normal
+        return: 1
+    )
+
+    entry lov_data-2 (
+        sequence: 2
+        display: Cliente Mayorista
+        return: 2
+    )
+
+    entry lov_data-3 (
+        sequence: 3
+        display: Cliente Especial/Promoción
+        return: 3
+    )
+
+)
+

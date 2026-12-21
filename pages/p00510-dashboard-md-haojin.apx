@@ -6,9 +6,6 @@ page 510 (
         pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     javaScript {
         executeWhenPageLoads:
             ```javascript-browser
@@ -223,8 +220,6 @@ page 510 (
     }
     security {
         authorizationScheme: @drm-rol-superadmin
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region breadcrumb (
@@ -516,6 +511,9 @@ page 510 (
         chartLayout {
             height: 410
         }
+        performance {
+            lazyLoading: true
+        }
         settings {
             zoomAndScroll: delayed
         }
@@ -655,6 +653,9 @@ page 510 (
                 t-Report--altRowsDefault
                 t-Report--rowHighlight
             ]
+        }
+        pagination {
+            type: showAll
         }
 
         column CANT_PRODUCTOS_DISTINTOS (
@@ -841,6 +842,9 @@ page 510 (
         chartLayout {
             height: 400
         }
+        performance {
+            lazyLoading: true
+        }
         value {
             format: currency
             decimalPlaces: 2
@@ -920,6 +924,9 @@ page 510 (
         }
         chartLayout {
             height: 400
+        }
+        performance {
+            lazyLoading: true
         }
         value {
             format: currency
@@ -1126,6 +1133,9 @@ page 510 (
         chartLayout {
             height: 400
         }
+        performance {
+            lazyLoading: true
+        }
 
         series conteo-ventas (
             name: Conteo Ventas
@@ -1215,6 +1225,9 @@ page 510 (
         }
         chartLayout {
             height: 400
+        }
+        performance {
+            lazyLoading: true
         }
 
         series monto-ventas (
@@ -1306,6 +1319,9 @@ page 510 (
         chartLayout {
             height: 400
         }
+        performance {
+            lazyLoading: true
+        }
 
         series conteo-cantidades (
             name: Conteo Cantidades
@@ -1395,6 +1411,9 @@ page 510 (
         chartLayout {
             height: 400
         }
+        performance {
+            lazyLoading: true
+        }
 
         series monto-ventas (
             name: Monto Ventas
@@ -1480,6 +1499,9 @@ page 510 (
         }
         chartLayout {
             height: 400
+        }
+        performance {
+            lazyLoading: true
         }
         legend {
             show: false
@@ -1575,6 +1597,9 @@ page 510 (
         }
         chartLayout {
             height: 400
+        }
+        performance {
+            lazyLoading: true
         }
 
         series ventas-totales-usd (

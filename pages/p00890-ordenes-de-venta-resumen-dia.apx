@@ -11,9 +11,6 @@ page 890 (
         width: 1000
         maxWidth: 1400
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
     css {
         inline:
             ```css
@@ -34,8 +31,6 @@ page 890 (
     }
     security {
         authorizationScheme: @drm-rol-sedeadmin
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
     }
 
     region ordenes-de-venta (

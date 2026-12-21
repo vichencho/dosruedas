@@ -1,0 +1,25 @@
+lov drm-trol-menorgerente (
+    name: DRM_TROL_MENORGERENTE
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            SELECT rol_id, rol_rol
+              FROM drm_trol
+             WHERE rol_id > CASE
+                                WHEN DRM_QSYSAPP.Is_Developer(v('APP_USER'))
+                                THEN 0
+                                WHEN DRM_QSYSAPP.Is_Super_Administrator(v('APP_USER'))
+                                THEN 1
+                                WHEN DRM_QSYSAPP.Is_Sub_Gerente(v('APP_USER')) 
+                                THEN 2
+                                ELSE 999
+                            END;
+            ```
+    }
+    columnMapping {
+        return: ROL_ID
+        display: ROL_ROL
+    }
+)
+

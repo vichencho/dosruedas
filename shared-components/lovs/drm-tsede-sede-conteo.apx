@@ -1,0 +1,13 @@
+lov drm-tsede-sede-conteo (
+    name: DRM_TSEDE_SEDE_CONTEO
+    source {
+        tableName: DRM_TSEDE
+        whereClause: sede_id NOT IN (0,999)
+    }
+    columnMapping {
+        return: SEDE_ID
+        display: SEDE_SEDE
+        defaultSort: SEDE_SEDE
+    }
+)
+

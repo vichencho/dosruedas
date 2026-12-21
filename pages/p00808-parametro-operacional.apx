@@ -12,13 +12,6 @@ page 808 (
         height: 620
         maxWidth: 1000
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
-    security {
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
-    }
 
     region parametro-operacional (
         name: Parametro Operacional
@@ -134,9 +127,6 @@ page 808 (
         appearance {
             template: @/required-floating
             templateOptions: #DEFAULT#
-        }
-        validation {
-            valueRequired: true
         }
         source {
             formRegion: @parametro-operacional

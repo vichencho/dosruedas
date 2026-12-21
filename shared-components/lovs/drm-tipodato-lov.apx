@@ -1,0 +1,26 @@
+lov drm-tipodato-lov (
+    name: DRM_TIPODATO_LOV
+    source {
+        location: staticValues
+    }
+
+    entry char (
+        sequence: 2
+        display: Alfanumérico
+        return: CHAR
+    )
+
+    entry date (
+        sequence: 3
+        display: Fecha
+        return: DATE
+    )
+
+    entry number (
+        sequence: 1
+        display: Numérico
+        return: NUMBER
+    )
+
+)
+

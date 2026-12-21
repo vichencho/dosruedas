@@ -6,13 +6,6 @@ page 60 (
         pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
-    navigation {
-        cursorFocus: doNotFocusCursor
-    }
-    security {
-        pageAccessProtection: argumentsMustHaveChecksum
-        formAutoComplete: false
-    }
 
     region breadcrumb (
         name: Breadcrumb
@@ -140,7 +133,7 @@ page 60 (
                 linkText: #ACCION#
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: Z
@@ -156,7 +149,7 @@ page 60 (
                 sequence: 250
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: V
@@ -172,7 +165,7 @@ page 60 (
                 sequence: 260
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: W
@@ -188,7 +181,7 @@ page 60 (
                 sequence: 230
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: U
@@ -206,7 +199,7 @@ page 60 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AA
@@ -222,7 +215,7 @@ page 60 (
                 sequence: 50
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: D
@@ -238,7 +231,7 @@ page 60 (
                 sequence: 30
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: C
@@ -255,7 +248,7 @@ page 60 (
                 sequence: 20
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: B
@@ -273,7 +266,7 @@ page 60 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: H
@@ -293,7 +286,7 @@ page 60 (
                 formatMask: DD/MM/YYYY HH24:MI:SS
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: P
@@ -313,7 +306,7 @@ page 60 (
                 formatMask: DD/MM/YYYY HH24:MI:SS
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: Q
@@ -333,7 +326,7 @@ page 60 (
                 formatMask: DD/MM/YYYY HH24:MI:SS
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: O
@@ -350,7 +343,7 @@ page 60 (
             }
             source {
                 primaryKey: true
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: A
@@ -367,7 +360,7 @@ page 60 (
                 sequence: 210
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: S
@@ -384,7 +377,7 @@ page 60 (
                 sequence: 220
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: T
@@ -401,7 +394,7 @@ page 60 (
                 sequence: 200
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: R
@@ -417,7 +410,7 @@ page 60 (
                 sequence: 60
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: E
@@ -433,7 +426,7 @@ page 60 (
                 sequence: 70
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: F
@@ -449,7 +442,7 @@ page 60 (
                 sequence: 80
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: G
@@ -465,7 +458,7 @@ page 60 (
                 sequence: 120
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: K
@@ -481,7 +474,7 @@ page 60 (
                 sequence: 150
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: M
@@ -497,7 +490,7 @@ page 60 (
                 sequence: 100
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: I
@@ -513,7 +506,7 @@ page 60 (
                 sequence: 270
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: X
@@ -529,7 +522,7 @@ page 60 (
                 sequence: 280
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: Y
@@ -545,7 +538,7 @@ page 60 (
                 sequence: 130
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: L
@@ -561,7 +554,7 @@ page 60 (
                 sequence: 160
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: N
@@ -578,7 +571,7 @@ page 60 (
                 sequence: 110
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: J
@@ -594,7 +587,7 @@ page 60 (
                 sequence: 290
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: AB
@@ -777,7 +770,7 @@ page 60 (
                 linkText: #ACCION#
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: Z
@@ -793,7 +786,7 @@ page 60 (
                 sequence: 260
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: V
@@ -809,7 +802,7 @@ page 60 (
                 sequence: 270
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: W
@@ -827,7 +820,7 @@ page 60 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AC
@@ -843,7 +836,7 @@ page 60 (
                 sequence: 250
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: U
@@ -861,7 +854,7 @@ page 60 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AB
@@ -879,7 +872,7 @@ page 60 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: AA
@@ -895,7 +888,7 @@ page 60 (
                 sequence: 60
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: D
@@ -912,7 +905,7 @@ page 60 (
                 sequence: 30
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: C
@@ -929,7 +922,7 @@ page 60 (
                 sequence: 40
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: B
@@ -947,7 +940,7 @@ page 60 (
                 columnAlignment: end
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: H
@@ -967,7 +960,7 @@ page 60 (
                 formatMask: DD/MM/YYYY HH24:MI:SS
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: P
@@ -987,7 +980,7 @@ page 60 (
                 formatMask: DD/MM/YYYY HH24:MI:SS
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: Q
@@ -1007,7 +1000,7 @@ page 60 (
                 formatMask: DD/MM/YYYY HH24:MI:SS
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: O
@@ -1024,7 +1017,7 @@ page 60 (
             }
             source {
                 primaryKey: true
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: A
@@ -1041,7 +1034,7 @@ page 60 (
                 sequence: 210
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: S
@@ -1058,7 +1051,7 @@ page 60 (
                 sequence: 220
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: T
@@ -1075,7 +1068,7 @@ page 60 (
                 sequence: 200
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: R
@@ -1091,7 +1084,7 @@ page 60 (
                 sequence: 70
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: E
@@ -1107,7 +1100,7 @@ page 60 (
                 sequence: 80
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: F
@@ -1123,7 +1116,7 @@ page 60 (
                 sequence: 90
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: G
@@ -1139,7 +1132,7 @@ page 60 (
                 sequence: 130
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: K
@@ -1155,7 +1148,7 @@ page 60 (
                 sequence: 150
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: M
@@ -1171,7 +1164,7 @@ page 60 (
                 sequence: 110
             }
             source {
-                dataType: NUMBER
+                dataType: number
             }
             advanced {
                 endUserAlias: I
@@ -1187,7 +1180,7 @@ page 60 (
                 sequence: 280
             }
             source {
-                dataType: DATE
+                dataType: date
             }
             advanced {
                 endUserAlias: X
@@ -1203,7 +1196,7 @@ page 60 (
                 sequence: 290
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: Y
@@ -1219,7 +1212,7 @@ page 60 (
                 sequence: 140
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: L
@@ -1235,7 +1228,7 @@ page 60 (
                 sequence: 160
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: N
@@ -1251,7 +1244,7 @@ page 60 (
                 sequence: 120
             }
             source {
-                dataType: STRING
+                dataType: varchar2
             }
             advanced {
                 endUserAlias: J
