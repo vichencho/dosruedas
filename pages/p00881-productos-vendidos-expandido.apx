@@ -61,16 +61,21 @@ page 881 (
             ]
         }
         pagination {
-            type: rowRangesXToY
-        }
-        performance {
-            maxRowsToProcess: 1000000
+            type: rowRangesXToYOfZ
+            maxRowsToDisplay: 1000000
         }
         searchBar {
             rowsPerPageSelector: true
         }
         actionsMenu {
             includeActionsMenu: false
+        }
+        heading {
+            fixedTo: region
+            maxReportHeight: 6000
+        }
+        componentAdvanced {
+            maxRowsPerPageInSelector: 1000000
         }
         advanced {
             savedReportMappingIdentifier: 185803705482615983
