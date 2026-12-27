@@ -6,6 +6,9 @@ page 832 (
         pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
+    security {
+        authorizationScheme: @drm-rol-vendedor
+    }
 
     region solicitudes-requerimientos-productos (
         name: Solicitudes Requerimientos Productos
