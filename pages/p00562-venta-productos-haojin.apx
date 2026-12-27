@@ -2202,8 +2202,8 @@ page 562 (
         behavior {
             action: redirectThisApp
             target: {
-                page: 753
-                clearCache: 753
+                page: 553
+                clearCache: 553
             }
             warnOnUnsavedChanges: doNotCheck
         }

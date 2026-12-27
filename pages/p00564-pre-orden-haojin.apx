@@ -86,7 +86,6 @@ page 564 (
                 , $('#P564_PRECIO_SELECCIONADO_2')   
                 , $('#P564_PRODUCTO_PCOSTO')   
                 , $('#P564_OBSERVACION')   
-             //   , $('#P763_FRACCION_VES_2')   
                 
             ];
             readOnlyItems.forEach(function(item) {

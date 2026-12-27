@@ -52,33 +52,6 @@ appProcess ejecutar-limpieza-cesta-hao (
     }
 )
 
-appProcess ejecutar-limpieza-cesta-mm (
-    name: EJECUTAR_LIMPIEZA_CESTA_MM
-    source {
-        plsqlCode:
-            ```plsql
-            BEGIN
-                DMM_QORDERS.Clear_Cart;
-                --
-                apex_json.open_object;
-                apex_json.write('status', 'success');
-                apex_json.close_object;
-            END;
-            ```
-    }
-    execution {
-        sequence: 11
-        point: ajaxCallback
-    }
-    serverSideCondition {
-        type: itemIsNotNull
-        item: SHOPPING_CART_ITEMS_MM
-    }
-    security {
-        authorizationScheme: mustNotBePublicUser
-    }
-)
-
 appProcess initialize-shopping-cart-header (
     name: " Initialize Shopping Cart Header"
     source {
@@ -124,30 +97,6 @@ appProcess initialize-shopping-cart-header-hao (
     }
     execution {
         sequence: 3
-    }
-)
-
-appProcess initialize-shopping-cart-header-mm (
-    name: "  Initialize Shopping Cart Header MM"
-    source {
-        plsqlCode:
-            ```plsql
-            -- Initialize shopping cart navigation bar to show appropriate icon and count MM
-            DECLARE
-                l_cnt NUMBER := dmm_qorders.get_quantity;
-            BEGIN
-                IF l_cnt > 0 THEN
-                    :SHOPPING_CART_ITEMS_MM := l_cnt;
-                    :SHOPPING_CART_ICON_MM := 'fa-cart-full';
-                ELSE
-                    :SHOPPING_CART_ITEMS_MM := '';
-                    :SHOPPING_CART_ICON_MM := 'fa-cart-empty';
-                END IF;
-            END;
-            ```
-    }
-    execution {
-        sequence: 2
     }
 )
 

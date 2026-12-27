@@ -157,7 +157,7 @@ page 103 (
                     tiempo_transcurrido,
                     creador_nombre,
                     CASE WHEN tiene_adjunto = 'S' THEN 
-                        '<span class="fa fa-paperclip" title="' || notif_adjunto_nombre || '"></span>' 
+                        '<span class="fa fa-paperclip" title="' || apex_escape.html_attribute(notif_adjunto_nombre) || '"></span>'
                     ELSE NULL END as adjunto,
                     -- Link para ver detalle
                     APEX_PAGE.GET_URL(
@@ -260,13 +260,10 @@ page 103 (
         )
 
         column ADJUNTO (
-            type: themeTemplateComponent/avatar
+            type: plainText
             heading {
                 heading: Adjunto
                 alignment: center
-            }
-            settings {
-                type: image
             }
             layout {
                 sequence: 9
@@ -277,6 +274,9 @@ page 103 (
             }
             advanced {
                 endUserAlias: I
+            }
+            security {
+                escapeSpecialChars: false
             }
             enableUsersTo {
                 sort: false

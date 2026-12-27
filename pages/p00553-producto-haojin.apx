@@ -2350,7 +2350,7 @@ page 553 (
                 ```sql
                 SELECT 1
                   FROM hao_tproducto p
-                 WHERE p.producto_id = :P753_PRODUCTO_ID
+                 WHERE p.producto_id = :P553_PRODUCTO_ID
                    AND ( -- Motivo 1: Tiene stock en alguna sede/estado
                         (NVL(p.producto_existencia_vr, 0) + NVL(p.producto_enventa_vr, 0) + NVL(p.producto_apartados_vr, 0) + NVL(p.producto_entraslado_vr, 0) + NVL(p.producto_consignados_vr, 0) +
                          NVL(p.producto_existencia_la, 0) + NVL(p.producto_enventa_la, 0) + NVL(p.producto_apartados_la, 0) + NVL(p.producto_entraslado_la, 0) + NVL(p.producto_consignados_la, 0) +

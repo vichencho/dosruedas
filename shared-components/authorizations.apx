@@ -86,43 +86,6 @@ authorization drm-menu-gestion-admin (
     }
 )
 
-authorization drm-mm-gestion-admin (
-    name: drm_mm_gestion_admin
-    type: plSqlFunctionBody
-    settings {
-        plsqlFunctionBody:
-            ```plsql
-            DECLARE
-               v_user_role_id   NUMBER;
-            BEGIN
-               SELECT usuario_trol
-               INTO   v_user_role_id 
-               FROM   drm_tusuario
-               WHERE UPPER(usuario_usuario) = UPPER(:APP_USER);
-               IF v_user_role_id IN (1, 2, 9       -- Developer, Gerente y Sub-Gerente
-                                   , 12            -- Depositario
-                                   , 13            -- Gestor MultiMarcas
-                                    ) THEN
-                  RETURN TRUE;
-               ELSE
-                  RETURN FALSE;
-               END IF;
-            EXCEPTION
-               WHEN NO_DATA_FOUND THEN
-                  RETURN FALSE;
-               WHEN OTHERS THEN
-                  RETURN FALSE;
-            END;
-            ```
-    }
-    error {
-        errorMessage: Usted debe tener un mínimo de privilegio de Administración para acceder a este módulo de gestión.
-    }
-    advanced {
-        evaluationType: perSession
-    }
-)
-
 authorization drm-mm-gestion-oper (
     name: drm_mm_gestion_oper
     type: plSqlFunctionBody

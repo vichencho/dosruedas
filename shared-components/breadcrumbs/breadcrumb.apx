@@ -88,22 +88,6 @@ breadcrumb breadcrumb (
         }
     )
 
-    entry configuración-dr-multimarcas (
-        name: Configuración DR MultiMarcas
-        pageNumber: 721
-        execution {
-            sequence: 20
-        }
-        appearance {
-            parentEntry: @dr-multimarcas
-        }
-        link {
-            target: {
-                page: 701
-            }
-        }
-    )
-
     entry configuración-tienda-haojin (
         name: Configuración DR MultiMarcas
         pageNumber: 520
@@ -145,19 +129,6 @@ breadcrumb breadcrumb (
         link {
             target: {
                 page: 50
-            }
-        }
-    )
-
-    entry dr-multimarcas (
-        name: DR MultiMarcas
-        pageNumber: 721
-        execution {
-            sequence: 50
-        }
-        link {
-            target: {
-                page: 701
             }
         }
     )

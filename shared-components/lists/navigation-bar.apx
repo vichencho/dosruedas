@@ -332,29 +332,6 @@ list navigation-bar (
         }
     )
 
-    entry orden-mm (
-        label: Orden MM
-        icon {
-            imageIconCssClasses: &SHOPPING_CART_ICON_MM.
-        }
-        layout {
-            sequence: 30
-        }
-        link {
-            target: {
-                page: 765
-                clearCache: 1
-            }
-        }
-        userDefinedAttributes {
-            1: &SHOPPING_CART_ITEMS_MM.
-            2: js-shopping-cart-item-mm
-        }
-        security {
-            authorizationScheme: @drm-rol-developer
-        }
-    )
-
     entry sede-usuario (
         label: &SEDE_USUARIO.
         icon {

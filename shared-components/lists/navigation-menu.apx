@@ -64,24 +64,6 @@ list navigation-menu (
         }
     )
 
-    entry dr-multimarca (
-        label: DR MultiMarca (deprecada)
-        icon {
-            imageIconCssClasses: fa-motorcycle
-        }
-        layout {
-            sequence: 70
-        }
-        link {
-            target: {
-                page: 701
-            }
-        }
-        security {
-            authorizationScheme: @drm-rol-developer
-        }
-    )
-
     entry gestión-administrativa (
         label: Gestión Administrativa
         icon {

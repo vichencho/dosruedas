@@ -52,21 +52,6 @@ list application-administration (
         }
     )
 
-    entry categorías-mm (
-        label: Categorías MM
-        icon {
-            imageIconCssClasses: fa-table-edit
-        }
-        layout {
-            sequence: 21
-        }
-        link {
-            target: {
-                page: 754
-            }
-        }
-    )
-
     entry clases-movimientos (
         label: Clases Movimientos
         icon {
@@ -103,21 +88,6 @@ list application-administration (
         }
         security {
             authorizationScheme: @drm-rol-developer
-        }
-    )
-
-    entry colores (
-        label: Colores
-        icon {
-            imageIconCssClasses: fa-paint-brush
-        }
-        layout {
-            sequence: 150
-        }
-        link {
-            target: {
-                page: 721
-            }
         }
     )
 
