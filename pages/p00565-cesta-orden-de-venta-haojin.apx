@@ -2343,7 +2343,7 @@ page 565 (
             sequence: 20
         }
         successMessage {
-            successMessage: Orden MD HAOJIN &P565_ORDEN_ID. creada correctamente
+            successMessage: Orden DR MultiMarcas &P565_ORDEN_ID. creada correctamente
         }
         advanced {
             executionMappingIdentifier: 36101996317429483
