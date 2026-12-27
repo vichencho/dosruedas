@@ -2,7 +2,7 @@ list configuracion-haojin (
     name: Configuracion HAOJIN
 
     entry tasas-cambio-monetario (
-        label: Parámetros Tienda HAOJIN
+        label: Parámetros DR MultiMarcas
         layout {
             sequence: 10
         }
