@@ -143,22 +143,6 @@ page 4 (
             }
         )
 
-        column CATEGORIA_VENTAMOTO (
-            type: plainText
-            heading {
-                heading: Categoria Venta Moto
-            }
-            layout {
-                sequence: 32
-            }
-            source {
-                dataType: varchar2
-            }
-            advanced {
-                endUserAlias: I
-            }
-        )
-
         column CREATED (
             type: plainText
             heading {
@@ -244,7 +228,7 @@ page 4 (
             }
 
             displayColumn CATEGORIA_ACTIVO (
-                sequence: 4
+                sequence: 3
             )
 
             displayColumn CATEGORIA_CATEGORIA (
@@ -253,10 +237,6 @@ page 4 (
 
             displayColumn CATEGORIA_TCATEGORIA (
                 sequence: 2
-            )
-
-            displayColumn CATEGORIA_VENTAMOTO (
-                sequence: 3
             )
 
             sort (

@@ -270,6 +270,7 @@ page 961 (
                 excel
                 pdf
             ]
+            sendAsEmail: false
         }
         advanced {
             savedReportMappingIdentifier: 50475500138211428

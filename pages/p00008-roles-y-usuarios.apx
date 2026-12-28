@@ -85,6 +85,7 @@ page 8 (
                 pdf
                 excel
             ]
+            sendAsEmail: false
         }
         advanced {
             savedReportMappingIdentifier: 42283070070770282
@@ -367,6 +368,7 @@ page 8 (
                 pdf
                 excel
             ]
+            sendAsEmail: false
         }
         advanced {
             savedReportMappingIdentifier: 42293997126770439

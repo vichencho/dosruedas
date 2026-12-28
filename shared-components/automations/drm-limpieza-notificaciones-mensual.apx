@@ -2,7 +2,6 @@ automation drm-limpieza-notificaciones-mensual (
     name: DRM_LIMPIEZA_NOTIFICACIONES_MENSUAL
     execution {
         scheduleExpression: FREQ=MONTHLY;BYMONTHDAY=15;BYHOUR=23;BYMINUTE=0;BYSECOND=0
-        scheduleStatus: active
         actionsInitiatedOn: always
     }
     actionExecution {

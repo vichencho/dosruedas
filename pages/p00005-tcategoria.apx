@@ -163,36 +163,6 @@ page 5 (
         }
     )
 
-    pageItem P5_CATEGORIA_VENTAMOTO (
-        type: selectList
-        label {
-            label: Categoria Ventamoto
-            alignment: left
-        }
-        lov {
-            type: sharedComponent
-            lov: @drm-activo-lov
-            displayExtraValues: false
-            displayNullValue: false
-        }
-        layout {
-            sequence: 50
-            region: @tcategoria
-            slot: regionBody
-            alignment: left
-        }
-        appearance {
-            template: @/optional-floating
-            templateOptions: #DEFAULT#
-            height: 1
-        }
-        source {
-            formRegion: @tcategoria
-            column: CATEGORIA_VENTAMOTO
-            dataType: varchar2
-        }
-    )
-
     pageItem P5_CREATED (
         type: hidden
         layout {

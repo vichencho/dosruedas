@@ -1200,16 +1200,16 @@ page 565 (
                     P565_UNIDADES_USD
                     P565_TOTAL_VES
                     P565_TOTAL_USD
-                    " P565_PAGOMOVIL"
-                    " P565_PAGOMOVIL_VES"
-                    " P565_BIOPAGO"
-                    " P565_BIOPAGO_VES"
-                    " P565_EFECTIVO"
-                    " P565_EFECTIVO_VES"
-                    " P565_ZELLE"
-                    " P565_ZELLE_USD"
-                    " P565_CRYPTO"
-                    " P565_CRYPTO_USD"
+                    P565_PAGOMOVIL
+                    P565_PAGOMOVIL_VES
+                    P565_BIOPAGO
+                    P565_BIOPAGO_VES
+                    P565_EFECTIVO
+                    P565_EFECTIVO_VES
+                    P565_ZELLE
+                    P565_ZELLE_USD
+                    P565_CRYPTO
+                    P565_CRYPTO_USD
                 ]
                 showProcessing: true
             }
@@ -2343,7 +2343,7 @@ page 565 (
             sequence: 20
         }
         successMessage {
-            successMessage: Orden DR MultiMarcas &P565_ORDEN_ID. creada correctamente
+            successMessage: Orden MD HAOJIN &P565_ORDEN_ID. creada correctamente
         }
         advanced {
             executionMappingIdentifier: 36101996317429483

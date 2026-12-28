@@ -2644,6 +2644,34 @@ page 553 (
             }
         )
 
+        action inicia-valor-desccripcion (
+            name: Inicia Valor Descripcion
+            action: setValue
+            settings {
+                value: "MOTO "
+            }
+            affectedElements {
+                selectionType: items
+                items: P553_PRODUCTO_PRODUCTO
+            }
+            execution {
+                sequence: 50
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action inicia-valor-desccripcion_1 (
+            name: Inicia Valor Descripcion
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P553_PRODUCTO_PRODUCTO
+            }
+            execution {
+                sequence: 40
+            }
+        )
+
         action muestra-existencia-sedes (
             name: Muestra Existencia Sedes
             action: show

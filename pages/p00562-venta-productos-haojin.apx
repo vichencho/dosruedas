@@ -530,7 +530,7 @@ page 562 (
                 ```
             pageItemsToSubmit: [
                 P562_BUSCAR
-                " P562_BUSCAR_PLACA"
+                P562_BUSCAR_PLACA
                 P562_PRODUCTO_ID_LOAD
             ]
         }

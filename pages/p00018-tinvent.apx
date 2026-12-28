@@ -1254,17 +1254,17 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_TPRODUCTO
-                    " P18_INVENT_TSEDE"
-                    " P18_INVENT_PCOSTO"
-                    " P18_INVENT_PR1"
-                    " P18_INVENT_PR2"
-                    " P18_INVENT_PR3"
-                    " P18_INVENT_EXISTENCIA"
-                    " P18_INVENT_PROMOCION"
-                    " P18_INVENT_APLICA_DCTOVEN_VES"
-                    " P18_INVENT_APLICA_DCTOVEN_USD"
-                    " P18_INVENT_APLICA_GANANCIAESPVP"
-                    " P18_INVENT_CONSIGNADOS"
+                    P18_INVENT_TSEDE
+                    P18_INVENT_PCOSTO
+                    P18_INVENT_PR1
+                    P18_INVENT_PR2
+                    P18_INVENT_PR3
+                    P18_INVENT_EXISTENCIA
+                    P18_INVENT_PROMOCION
+                    P18_INVENT_APLICA_DCTOVEN_VES
+                    P18_INVENT_APLICA_DCTOVEN_USD
+                    P18_INVENT_APLICA_GANANCIAESPVP
+                    P18_INVENT_CONSIGNADOS
                 ]
             }
             execution {
@@ -1338,7 +1338,7 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_PR1
-                    " P18_INVENT_PCOSTO"
+                    P18_INVENT_PCOSTO
                 ]
                 suppressChangeEvent: true
             }
@@ -1391,7 +1391,7 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_PR2
-                    " P18_INVENT_PCOSTO"
+                    P18_INVENT_PCOSTO
                 ]
                 suppressChangeEvent: true
             }
@@ -1444,7 +1444,7 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_PR3
-                    " P18_INVENT_PCOSTO"
+                    P18_INVENT_PCOSTO
                 ]
                 suppressChangeEvent: true
             }
@@ -1498,7 +1498,7 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_PR3_PCT
-                    " P18_INVENT_PCOSTO"
+                    P18_INVENT_PCOSTO
                 ]
                 suppressChangeEvent: true
             }
@@ -1553,7 +1553,7 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_PR2_PCT
-                    " P18_INVENT_PCOSTO"
+                    P18_INVENT_PCOSTO
                 ]
                 suppressChangeEvent: true
             }
@@ -1610,7 +1610,7 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_PR1_PCT
-                    " P18_INVENT_PCOSTO"
+                    P18_INVENT_PCOSTO
                 ]
                 suppressChangeEvent: true
             }
@@ -1664,7 +1664,7 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_PR1
-                    " P18_INVENT_PCOSTO"
+                    P18_INVENT_PCOSTO
                 ]
                 suppressChangeEvent: true
             }
@@ -1706,7 +1706,7 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_PR2
-                    " P18_INVENT_PCOSTO"
+                    P18_INVENT_PCOSTO
                 ]
                 suppressChangeEvent: true
             }
@@ -1748,7 +1748,7 @@ page 18 (
                     ```
                 itemsToSubmit: [
                     P18_INVENT_PR3
-                    " P18_INVENT_PCOSTO"
+                    P18_INVENT_PCOSTO
                 ]
                 suppressChangeEvent: true
             }

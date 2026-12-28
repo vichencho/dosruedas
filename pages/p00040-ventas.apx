@@ -891,19 +891,6 @@ page 40 (
                 }
             )
 
-            highlight ir-condition-3 (
-                condition {
-                    column: INVENT_EXISTENCIA
-                    value: 0
-                }
-                colors {
-                    background: #fee2e2
-                }
-                execution {
-                    sequence: 10
-                }
-            )
-
             highlight ir-condition-4 (
                 condition {
                     column: INVENT_PROMOCION

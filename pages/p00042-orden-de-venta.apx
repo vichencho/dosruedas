@@ -2199,7 +2199,7 @@ page 42 (
                     P42_FRACCION_INICIAL_VES
                 ]
                 itemsToReturn: [
-                    "P42_TOTAL_USD "
+                    P42_TOTAL_USD
                     P42_TOTAL_VES
                 ]
                 suppressChangeEvent: true
@@ -2331,16 +2331,16 @@ page 42 (
                     P42_UNIDADES_USD
                     P42_TOTAL_VES
                     P42_TOTAL_USD
-                    " P42_PAGOMOVIL"
-                    " P42_PAGOMOVIL_VES"
-                    " P42_BIOPAGO"
-                    " P42_BIOPAGO_VES"
-                    " P42_EFECTIVO"
-                    " P42_EFECTIVO_VES"
-                    " P42_ZELLE"
-                    " P42_ZELLE_USD"
-                    " P42_CRYPTO"
-                    " P42_CRYPTO_USD"
+                    P42_PAGOMOVIL
+                    P42_PAGOMOVIL_VES
+                    P42_BIOPAGO
+                    P42_BIOPAGO_VES
+                    P42_EFECTIVO
+                    P42_EFECTIVO_VES
+                    P42_ZELLE
+                    P42_ZELLE_USD
+                    P42_CRYPTO
+                    P42_CRYPTO_USD
                 ]
                 showProcessing: true
             }

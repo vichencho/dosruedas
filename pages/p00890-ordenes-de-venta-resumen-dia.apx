@@ -138,6 +138,7 @@ page 890 (
                 pdf
                 excel
             ]
+            sendAsEmail: false
         }
         advanced {
             savedReportMappingIdentifier: 137259641041337793

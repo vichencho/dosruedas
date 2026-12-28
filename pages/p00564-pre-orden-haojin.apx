@@ -1225,7 +1225,7 @@ page 564 (
                     ```
                 itemsToSubmit: [
                     P564_SUBTOTAL
-                    " P564_FRACCION_USD"
+                    P564_FRACCION_USD
                 ]
                 itemsToReturn: P564_FRACCION_VES
                 showProcessing: true

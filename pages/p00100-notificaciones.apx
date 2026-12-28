@@ -276,12 +276,12 @@ page 100 (
             advanced {
                 endUserAlias: I
             }
-            security {
-                escapeSpecialChars: false
-            }
             enableUsersTo {
                 sort: false
                 filter: false
+            }
+            security {
+                escapeSpecialChars: false
             }
         )
 
