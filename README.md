@@ -39,6 +39,7 @@ La definición declara **Release 0.9** y el metadato APEXLang indica **26.2.0+34
 | [workspace-components/](workspace-components/) | Definiciones de componentes de workspace, incluidas credenciales y servicio de IA. |
 | [supporting-objects/](supporting-objects/) | Metadatos de objetos de soporte; el script de desinstalación está vacío y no hay scripts de instalación del esquema. |
 | [deployments/](deployments/) | Metadatos de despliegue de la aplicación. |
+| [database/](database/) | Proyecto SQLcl con definiciones exportadas del esquema de desarrollo; consultar su README para conocer el alcance y las exclusiones. |
 | [page-groups.apx](page-groups.apx) | Grupos de páginas definidos en la exportación. |
 | [db_model.md](db_model.md) | Inventario local de tablas y vistas, sus columnas y, cuando se documentan, restricciones e índices. Está excluido de Git. |
 
