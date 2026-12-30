@@ -47,3 +47,47 @@ Una exportación de desarrollo no demuestra paridad con producción ni constituy
 por sí sola una línea base de despliegue. Comparar ambos ambientes y definir cómo
 registrar la línea base antes de preparar o ejecutar migraciones. No incluir
 credenciales, wallets ni datos reales en el repositorio.
+
+## Ambiente de pruebas
+
+El workspace `WS_DOSRM_TEST` utiliza el esquema `WKSP_WSDOSRMTEST` en la misma
+base de datos de desarrollo. Se cargaron objetos y datos de desarrollo mediante
+Data Pump con remapeo de esquema. No se importó la aplicación APEX.
+
+Se excluyeron los objetos de webhook y redes sociales identificados, los objetos
+internos `DBTOOLS$`, los enlaces de base de datos y los trabajos programados.
+No se importaron objetos de credenciales externas ni se configuró ORDS; no se
+ha descartado que existan referencias sensibles en datos o código. Se concedió
+al esquema de pruebas ejecución de `SYS.DBMS_CRYPTO`, requerida por el código.
+
+Los objetos importados se verificaron como válidos y se compararon conteos de
+algunas tablas y valores de algunas secuencias. Esto no sustituye una comparación
+integral de restricciones, dependencias, datos e identidades ni pruebas
+funcionales. Los usuarios de aplicación se copiaron con sus datos; tratarlos
+como credenciales y restringir el acceso al ambiente de pruebas.
+
+El conteo global de restricciones de clave primaria difiere entre origen y
+destino; debe investigarse considerando los objetos excluidos antes de asumir
+equivalencia estructural.
+
+Tras la importación se detectaron 36 defaults de secuencias que seguían
+apuntando al esquema de desarrollo. Se corrigieron 34 para usar las secuencias
+de `WKSP_WSDOSRMTEST`, conservando `DEFAULT ON NULL`. Se verificaron los
+máximos existentes y se probó el default de auditoría con una inserción
+revertida; las comprobaciones consumieron valores de secuencias de pruebas.
+
+**Pendiente:** `DRM_TSEDE.SEDE_ID` y `DRM_TCLASEMOV.CLASEMOV_ID` conservan
+los defaults que apuntan a desarrollo, por decisión del usuario de no
+modificar todavía sus secuencias. No usar esos defaults en pruebas: podrían
+consumir secuencias de desarrollo. En pruebas, `DRM_SSEDE` continuaba en 6
+aunque existe la sede 999; `DRM_SCLASEMOV` continuaba en 8, un ID ya existente.
+Es necesario resolver ambas secuencias y corregir sus defaults antes de usar
+esas columnas con generación automática.
+
+En una revisión textual de 90 paquetes, procedimientos, funciones, triggers y
+vistas de pruebas, las únicas referencias explícitas al esquema de desarrollo
+aparecieron en comentarios de `DRM_QUSUARIO`. Esta revisión no garantiza la
+ausencia de dependencias dinámicas o indirectas.
+
+El esquema de pruebas comparte la base con desarrollo: no se debe asumir
+aislamiento de red ni que una operación sobre la base completa sea inocua.
