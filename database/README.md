@@ -91,22 +91,21 @@ SQLcl: `JAVA_TOOL_OPTIONS='-Duser.language=en -Duser.country=US'`. La utilidad
 busca el texto `Validation successful`; con salida localizada puede devolver
 error aunque la validación informe que fue correcta.
 
-## Etapa 2 experimental: solicitudes
+## Etapa 2 experimental: solicitudes (antecedente)
 
-El prototipo está instalado **únicamente** en `WKSP_WSDOSRMTEST`, aplicación
+El prototipo se instaló **únicamente** en `WKSP_WSDOSRMTEST`, aplicación
 107 de `WS_DOSRM_TEST`. Sus fuentes y pruebas están en `tests/`, fuera de
 `src/database/` y de cualquier flujo de despliegue. Los scripts comprueban
 explícitamente la base y el contenedor `G7F19E205F7D93A_MYAPEXDEV`, además del
 workspace y esquema. No adaptarlos ni ejecutarlos en desarrollo o producción.
 
-**No es una funcionalidad operativa:** `ENVIADA` y `RECIBIDA` no mueven ni
-reservan inventario; no hay autorización por rol o sede ni integración con
-APEX. El identificador de usuario recibido por la API se comprueba como activo,
-pero no autentica ni autoriza al llamador. No se concedieron permisos de uso
-del paquete a otros esquemas. La integración transaccional de inventario y la
-seguridad quedan pendientes para etapas posteriores.
+En la etapa 2, `ENVIADA` y `RECIBIDA` se simulaban sin afectar inventario.
+La etapa 3 reemplaza ese comportamiento en el esquema de pruebas; sus límites
+y su ejecutor se indican más abajo. Ninguna de las dos etapas está integrada
+con APEX ni implementa autorización.
 
-El paquete experimental `DRM_QSOLICITUD` administra cabeceras y líneas:
+En la etapa 2, el paquete experimental `DRM_QSOLICITUD` administraba cabeceras
+y líneas así:
 
 - Una solicitud activa por sede incluye los estados `ABIERTA`, `SOLICITADA`
   y `ENVIADA`, protegida además por un índice único condicional.
@@ -145,7 +144,9 @@ SQL
 La instalación debe mostrar `ETAPA2_INSTALADA_EN_PRUEBAS`; no confiar solo en
 el código de salida de SQLcl, que puede no reflejar un fallo de conexión.
 
-Para repetir las pruebas, desde la raíz del repositorio:
+La siguiente prueba corresponde exclusivamente a una instalación que todavía
+esté en etapa 2. **No ejecutarla sobre etapa 3**: comprueba deliberadamente el
+comportamiento simulado anterior.
 
 ```bash
 SQLCL_BIN=/ruta/absoluta/a/sql \
@@ -165,3 +166,59 @@ concurrente usa dos sesiones reales, mantiene bloqueada una sede libre unos
 usando esa sede. Si se interrumpe abruptamente, inspeccionar la marca mostrada
 antes de limpiar exclusivamente el registro correspondiente. Las secuencias
 avanzan incluso tras revertir o limpiar los datos.
+
+## Etapa 3 experimental: reserva y transferencia
+
+Se creó `DEPOSITO` (sede 6, empresa 1 y sigla `DEP`) en
+`WKSP_WSDOSRMTEST`, junto con 2969 registros de inventario inicializados en
+cero para los productos entonces existentes. Las inserciones activaron la
+auditoría habitual del esquema. La sede queda persistente en pruebas. Para
+productos nuevos, el trigger existente crea también su inventario en depósito.
+
+La migración experimental agrega el origen a la solicitud y reemplaza el cuerpo
+de `DRM_QSOLICITUD` únicamente en ese esquema:
+
+- Al enviar, reserva en `INVENT_ENTRASLADO` la cantidad de cada línea,
+  descontando de la disponibilidad lo ya comprometido en venta, apartado y
+  traslado. No cambia la existencia física. Si falta inventario o stock en
+  cualquier línea, rechaza todo el envío y revierte sus reservas parciales.
+- Al recibir, descuenta la existencia y la reserva del depósito y acredita la
+  existencia de la sede, en la misma transacción; registra la recepción y abre
+  automáticamente una nueva solicitud vacía. Un fallo revierte la operación
+  completa. El rechazo conserva las líneas sin mover inventario.
+- Los productos se procesan en orden y el índice único conserva una sola
+  solicitud activa por sede. El paquete no confirma transacciones.
+
+**No utilizar operacionalmente ni desplegar.** Aún no hay autenticación,
+autorización por usuario/rol/sede, interfaz APEX ni bloqueo de ventas en el
+depósito. El usuario suministrado a la API no es una credencial. No se han
+corregido los procesos existentes de ventas y traslados: algunos comprueban
+disponibilidad sin bloquear la fila y pueden competir incorrectamente con este
+módulo. Es obligatoria su revisión y corrección, seguida de pruebas integradas,
+antes de considerar seguro el uso compartido del inventario.
+
+Los archivos `tests/etapa3_deposito.sql` y `tests/etapa3_instalar.sql` ya se
+ejecutaron en pruebas. No repetirlos sobre los objetos existentes: comprueban
+la identidad del destino y condiciones previas. La migración verifica que no
+haya solicitudes anteriores y que el cuerpo de etapa 2 coincida con la versión
+revisada. El DDL confirma implícitamente: si falla parcialmente, inspeccionar
+el esquema y reparar de forma explícita antes de reintentar.
+
+Para repetir las pruebas de etapa 3:
+
+```bash
+SQLCL_BIN=/ruta/absoluta/a/sql \
+DOSRUEDAS_TEST_DB_NAME=G7F19E205F7D93A_MYAPEXDEV \
+DOSRUEDAS_TEST_CONTAINER=G7F19E205F7D93A_MYAPEXDEV \
+DOSRUEDAS_TEST_CONNECTION=my_apex \
+bash database/tests/run-etapa3.sh
+```
+
+La prueba funcional crea productos sintéticos y revierte sus operaciones.
+La concurrente confirma temporalmente un producto, dos solicitudes y su
+inventario, observa el bloqueo entre dos sesiones y elimina exclusivamente
+el fixture identificado. Imprime su marca para facilitar la inspección si se
+interrumpe. Requiere dos sedes libres, conexión con privilegios de prueba,
+acceso a `V$SESSION` y `V$TRANSACTION`, y Python 3; no ejecutarla a la vez que
+otras pruebas sobre esas sedes. Las secuencias avanzan aun después de la
+limpieza. Estos tests no prueban concurrencia con los procesos preexistentes.
