@@ -1,0 +1,3 @@
+No completé la implementación. La reserva de inventario debe coordinarse con ventas y traslados existentes; además, el cálculo de sede no reconoce todavía el nuevo rol. No sería seguro entregar el flujo sin resolver y probar esas interacciones.
+
+No modifiqué archivos ni ejecuté DDL o cambios funcionales en la base. Validé la exportación APEX actual: pasó con advertencias preexistentes. Las consultas de inspección pueden haber quedado en la bitácora de SQLcl.

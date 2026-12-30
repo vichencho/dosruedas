@@ -48,46 +48,45 @@ por sí sola una línea base de despliegue. Comparar ambos ambientes y definir c
 registrar la línea base antes de preparar o ejecutar migraciones. No incluir
 credenciales, wallets ni datos reales en el repositorio.
 
-## Ambiente de pruebas
+## Prueba inicial del entorno de depósito
 
-El workspace `WS_DOSRM_TEST` utiliza el esquema `WKSP_WSDOSRMTEST` en la misma
-base de datos de desarrollo. Se cargaron objetos y datos de desarrollo mediante
-Data Pump con remapeo de esquema. No se importó la aplicación APEX.
+El script `tests/run-etapa1.sh` comprueba la base y el contenedor indicados, la
+aplicación 107 del workspace `WS_DOSRM_TEST` y su esquema `WKSP_WSDOSRMTEST`.
+Luego crea un producto sintético, verifica el inventario generado para las sedes
+y revierte los datos. El fixture escribe en el esquema de pruebas; las
+secuencias utilizadas avanzan aunque se revierta la transacción.
 
-Se excluyeron los objetos de webhook y redes sociales identificados, los objetos
-internos `DBTOOLS$`, los enlaces de base de datos y los trabajos programados.
-No se importaron objetos de credenciales externas ni se configuró ORDS; no se
-ha descartado que existan referencias sensibles en datos o código. Se concedió
-al esquema de pruebas ejecución de `SYS.DBMS_CRYPTO`, requerida por el código.
+Ejecutar desde la raíz del repositorio con una conexión SQLcl guardada. Indicar
+en `DOSRUEDAS_TEST_DB_NAME` y `DOSRUEDAS_TEST_CONTAINER` los valores `DB_NAME` y
+`CON_NAME` previamente confirmados del entorno descartable, no simplemente los
+de cualquier conexión activa:
 
-Los objetos importados se verificaron como válidos y se compararon conteos de
-algunas tablas y valores de algunas secuencias. Esto no sustituye una comparación
-integral de restricciones, dependencias, datos e identidades ni pruebas
-funcionales. Los usuarios de aplicación se copiaron con sus datos; tratarlos
-como credenciales y restringir el acceso al ambiente de pruebas.
+```bash
+SQLCL_BIN=/ruta/absoluta/a/sql \
+DOSRUEDAS_TEST_DB_NAME=nombre_confirmado_de_la_base_de_pruebas \
+DOSRUEDAS_TEST_CONTAINER=contenedor_confirmado_de_pruebas \
+DOSRUEDAS_TEST_CONNECTION=my_apex \
+bash database/tests/run-etapa1.sh
+```
 
-El conteo global de restricciones de clave primaria difiere entre origen y
-destino; debe investigarse considerando los objetos excluidos antes de asumir
-equivalencia estructural.
+La conexión debe permitir consultar `APEX_APPLICATIONS` y los objetos del
+esquema de pruebas. El script falla si el destino, el default de inventario o
+los triggers activos no coinciden con lo revisado, o si estos últimos tienen
+dependencias directas externas no previstas. No ejecuta DDL ni prepara usuarios
+de APEX.
 
-Tras la importación se detectaron 36 defaults de secuencias que seguían
-apuntando al esquema de desarrollo. Se corrigieron 34 para usar las secuencias
-de `WKSP_WSDOSRMTEST`, conservando `DEFAULT ON NULL`. Se verificaron los
-máximos existentes y se probó el default de auditoría con una inserción
-revertida; las comprobaciones consumieron valores de secuencias de pruebas.
+El esquema de pruebas comparte base con desarrollo. Los defaults de
+`DRM_TSEDE.SEDE_ID` y `DRM_TCLASEMOV.CLASEMOV_ID` se corrigieron para usar las
+secuencias del esquema de pruebas, conservando `DEFAULT ON NULL`. Tras el
+ajuste se verificaron los próximos valores 6 y 10, respectivamente, sin
+consumirlos. La sede 999 está reservada: debe revisarse su tratamiento antes de
+que la secuencia de sedes alcance ese valor. Los próximos valores pueden cambiar
+con el uso.
 
-**Pendiente:** `DRM_TSEDE.SEDE_ID` y `DRM_TCLASEMOV.CLASEMOV_ID` conservan
-los defaults que apuntan a desarrollo, por decisión del usuario de no
-modificar todavía sus secuencias. No usar esos defaults en pruebas: podrían
-consumir secuencias de desarrollo. En pruebas, `DRM_SSEDE` continuaba en 6
-aunque existe la sede 999; `DRM_SCLASEMOV` continuaba en 8, un ID ya existente.
-Es necesario resolver ambas secuencias y corregir sus defaults antes de usar
-esas columnas con generación automática.
+Estas comprobaciones no detectan todas las dependencias dinámicas o indirectas
+y no sustituyen revisar efectos externos antes de agregar nuevas pruebas.
 
-En una revisión textual de 90 paquetes, procedimientos, funciones, triggers y
-vistas de pruebas, las únicas referencias explícitas al esquema de desarrollo
-aparecieron en comentarios de `DRM_QUSUARIO`. Esta revisión no garantiza la
-ausencia de dependencias dinámicas o indirectas.
-
-El esquema de pruebas comparte la base con desarrollo: no se debe asumir
-aislamiento de red ni que una operación sobre la base completa sea inocua.
+Para validar APEXLang con la utilidad de la skill, usar el idioma inglés en
+SQLcl: `JAVA_TOOL_OPTIONS='-Duser.language=en -Duser.country=US'`. La utilidad
+busca el texto `Validation successful`; con salida localizada puede devolver
+error aunque la validación informe que fue correcta.
