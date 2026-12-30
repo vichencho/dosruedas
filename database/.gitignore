@@ -6,4 +6,3 @@ var/*
 *.zip
 *.log
 **/.DS_Store
-tests/*

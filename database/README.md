@@ -90,3 +90,78 @@ Para validar APEXLang con la utilidad de la skill, usar el idioma inglés en
 SQLcl: `JAVA_TOOL_OPTIONS='-Duser.language=en -Duser.country=US'`. La utilidad
 busca el texto `Validation successful`; con salida localizada puede devolver
 error aunque la validación informe que fue correcta.
+
+## Etapa 2 experimental: solicitudes
+
+El prototipo está instalado **únicamente** en `WKSP_WSDOSRMTEST`, aplicación
+107 de `WS_DOSRM_TEST`. Sus fuentes y pruebas están en `tests/`, fuera de
+`src/database/` y de cualquier flujo de despliegue. Los scripts comprueban
+explícitamente la base y el contenedor `G7F19E205F7D93A_MYAPEXDEV`, además del
+workspace y esquema. No adaptarlos ni ejecutarlos en desarrollo o producción.
+
+**No es una funcionalidad operativa:** `ENVIADA` y `RECIBIDA` no mueven ni
+reservan inventario; no hay autorización por rol o sede ni integración con
+APEX. El identificador de usuario recibido por la API se comprueba como activo,
+pero no autentica ni autoriza al llamador. No se concedieron permisos de uso
+del paquete a otros esquemas. La integración transaccional de inventario y la
+seguridad quedan pendientes para etapas posteriores.
+
+El paquete experimental `DRM_QSOLICITUD` administra cabeceras y líneas:
+
+- Una solicitud activa por sede incluye los estados `ABIERTA`, `SOLICITADA`
+  y `ENVIADA`, protegida además por un índice único condicional.
+- Una solicitud con líneas pasa de `ABIERTA` a `SOLICITADA`. Inicialmente se
+  propone enviar la cantidad solicitada; en preparación se aceptan cantidades
+  enteras cero o mayores a la solicitada. Para enviar debe haber al menos una
+  unidad entre todas las líneas.
+- La recepción simulada registra las cantidades enviadas como recibidas,
+  conserva la solicitud `RECIBIDA` y permite crear otra `ABIERTA`. En esta
+  etapa la recepción no crea automáticamente la siguiente solicitud.
+- El rechazo se aplica a una solicitud `SOLICITADA`: conserva sus líneas y
+  cantidades como estaban, registra `RECHAZADA` y crea otra `ABIERTA` vacía
+  para la misma sede. Ambas operaciones forman parte de la misma transacción.
+- Se conservan las fechas y usuarios de emisión, envío, recepción o rechazo.
+  La API no ejecuta `COMMIT`; el llamador confirma o revierte la transacción.
+
+La instalación inicial se realizó con `tests/etapa2_instalar.sql`; su
+preverificación rechaza una instalación si existen los nombres de objetos o
+restricciones previstos. Oracle confirma implícitamente cada DDL: ante un
+fallo parcial, inspeccionar los objetos antes de tomar cualquier acción. No
+reinstalar encima del prototipo existente.
+
+Si se necesita instalar en ese mismo esquema después de una revisión explícita
+y con todos los nombres libres, desde la raíz del repositorio:
+
+```bash
+/ruta/absoluta/a/sql -S /nolog <<'SQL'
+whenever oserror exit failure rollback
+whenever sqlerror exit failure rollback
+connect -name my_apex
+@database/tests/etapa2_instalar.sql G7F19E205F7D93A_MYAPEXDEV G7F19E205F7D93A_MYAPEXDEV
+exit success rollback
+SQL
+```
+
+La instalación debe mostrar `ETAPA2_INSTALADA_EN_PRUEBAS`; no confiar solo en
+el código de salida de SQLcl, que puede no reflejar un fallo de conexión.
+
+Para repetir las pruebas, desde la raíz del repositorio:
+
+```bash
+SQLCL_BIN=/ruta/absoluta/a/sql \
+DOSRUEDAS_TEST_DB_NAME=G7F19E205F7D93A_MYAPEXDEV \
+DOSRUEDAS_TEST_CONTAINER=G7F19E205F7D93A_MYAPEXDEV \
+DOSRUEDAS_TEST_CONNECTION=my_apex \
+bash database/tests/run-etapa2.sh
+```
+
+La conexión necesita acceso a los objetos del esquema de pruebas,
+`APEX_APPLICATIONS`, `V$SESSION`, `V$TRANSACTION` y flashback de
+`DRM_TINVENT`; se requiere Python 3. La prueba funcional revierte sus cambios y
+compara las filas de inventario de los productos utilizados. La prueba
+concurrente usa dos sesiones reales, mantiene bloqueada una sede libre unos
+55 segundos, confirma temporalmente una cabecera identificada por una marca
+única y luego la elimina. Conviene ejecutarla cuando no haya otras pruebas
+usando esa sede. Si se interrumpe abruptamente, inspeccionar la marca mostrada
+antes de limpiar exclusivamente el registro correspondiente. Las secuencias
+avanzan incluso tras revertir o limpiar los datos.
