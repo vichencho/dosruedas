@@ -78,6 +78,8 @@ declare
     l_id1 number;
     l_id2 number;
     l_default varchar2(4000);
+    l_workspace number;
+    l_nombre_usuario varchar2(120);
 begin
     select count(*) into l_count from all_triggers
      where owner = 'WKSP_WSDOSRMTEST' and status = 'ENABLED'
@@ -123,10 +125,18 @@ begin
        and not exists (select 1 from wksp_wsdosrmtest.drm_tsolicitud q
                         where q.solicitud_tsede = s.sede_id
                           and q.solicitud_estado in ('ABIERTA', 'SOLICITADA', 'ENVIADA'));
-    select min(usuario_id) into l_usuario from wksp_wsdosrmtest.drm_tusuario where usuario_activo = 'S';
+    select min(u.usuario_id) into l_usuario from wksp_wsdosrmtest.drm_tusuario u
+    join wksp_wsdosrmtest.drm_trol r on r.rol_id = u.usuario_trol
+    where u.usuario_activo = 'S' and r.rol_activo = 'S'
+      and r.rol_id in (1, 2, 9) and r.rol_tsede = 999;
     if l_sede1 is null or l_sede1 = l_sede2 or l_usuario is null then
         raise_application_error(-20824, 'Se necesitan dos sedes libres y un usuario activo.');
     end if;
+    select workspace_id into l_workspace from apex_applications
+     where application_id = 107 and workspace = 'WS_DOSRM_TEST' and owner = 'WKSP_WSDOSRMTEST';
+    select usuario_usuario into l_nombre_usuario from wksp_wsdosrmtest.drm_tusuario where usuario_id = l_usuario;
+    apex_util.set_security_group_id(l_workspace);
+    apex_session.create_session(p_app_id => 107, p_page_id => 1, p_username => l_nombre_usuario);
     select producto_tcategoria, producto_tmarca into l_categoria, l_marca
       from wksp_wsdosrmtest.drm_tproducto where rownum = 1;
     l_producto := wksp_wsdosrmtest.drm_sproducto.nextval;
@@ -145,6 +155,7 @@ begin
     wksp_wsdosrmtest.drm_qsolicitud.guardar_linea(l_id2, l_producto, 4, l_usuario);
     wksp_wsdosrmtest.drm_qsolicitud.solicitar(l_id2, l_usuario);
     commit;
+    apex_session.delete_session;
     dbms_output.put_line('ETAPA3_FIXTURE:' || l_producto || ':' || l_deposito || ':' ||
                          l_usuario || ':' || l_id1 || ':' || l_id2);
 end;
@@ -153,8 +164,22 @@ end;
             r"ETAPA3_FIXTURE:(\d+):(\d+):(\d+):(\d+):(\d+)",
         )
         producto, deposito, usuario, id1, id2 = map(int, fixture.groups())
+        sesion_apex = f"""
+declare
+    l_workspace number;
+    l_nombre varchar2(120);
+begin
+    select workspace_id into l_workspace from apex_applications
+     where application_id = 107 and workspace = 'WS_DOSRM_TEST' and owner = 'WKSP_WSDOSRMTEST';
+    select usuario_usuario into l_nombre from wksp_wsdosrmtest.drm_tusuario where usuario_id = {usuario};
+    apex_util.set_security_group_id(l_workspace);
+    apex_session.create_session(p_app_id => 107, p_page_id => 1, p_username => l_nombre);
+end;
+/
+"""
         a = sqlcl.Session(
             f"""
+{sesion_apex}
 begin dbms_application_info.set_module('{module_a}', null); end;
 /
 begin wksp_wsdosrmtest.drm_qsolicitud.enviar({id1}, {usuario}); end;
@@ -162,6 +187,8 @@ begin wksp_wsdosrmtest.drm_qsolicitud.enviar({id1}, {usuario}); end;
 begin dbms_session.sleep(55); end;
 /
 commit;
+begin apex_session.delete_session; end;
+/
 prompt ETAPA3_A_CONFIRMADA
 """
         )
@@ -188,6 +215,7 @@ end;
             raise RuntimeError("No se observo la reserva sin confirmar.")
         b = sqlcl.Session(
             f"""
+{sesion_apex}
 begin dbms_application_info.set_module('{module_b}', null); end;
 /
 begin
@@ -199,6 +227,8 @@ begin
     rollback;
     dbms_output.put_line('ETAPA3_B_SIN_STOCK');
 end;
+/
+begin apex_session.delete_session; end;
 /
 """
         )

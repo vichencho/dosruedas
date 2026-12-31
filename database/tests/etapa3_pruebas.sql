@@ -15,6 +15,9 @@ declare
     l_count number;
     l_valor number;
     l_default varchar2(4000);
+    l_workspace number;
+    l_usuario_nombre varchar2(120);
+    l_sesion boolean := false;
 
     procedure comprobar(p_ok boolean, p_mensaje varchar2) is
     begin
@@ -32,6 +35,8 @@ begin
     select count(*) into l_count from apex_applications
      where application_id = 107 and workspace = 'WS_DOSRM_TEST' and owner = 'WKSP_WSDOSRMTEST';
     comprobar(l_count = 1, 'Aplicacion de pruebas incorrecta.');
+    select workspace_id into l_workspace from apex_applications
+     where application_id = 107 and workspace = 'WS_DOSRM_TEST' and owner = 'WKSP_WSDOSRMTEST';
     select count(*) into l_count from all_triggers
      where owner = 'WKSP_WSDOSRMTEST' and status = 'ENABLED'
        and ((table_name = 'DRM_TINVENT' and trigger_name = 'DRM_GINVENT')
@@ -66,10 +71,18 @@ begin
        and not exists (select 1 from wksp_wsdosrmtest.drm_tsolicitud q
                         where q.solicitud_tsede = s.sede_id
                           and q.solicitud_estado in ('ABIERTA', 'SOLICITADA', 'ENVIADA'));
-    select min(usuario_id) into l_usuario from wksp_wsdosrmtest.drm_tusuario where usuario_activo = 'S';
+    select min(u.usuario_id) into l_usuario from wksp_wsdosrmtest.drm_tusuario u
+     join wksp_wsdosrmtest.drm_trol r on r.rol_id = u.usuario_trol
+     where u.usuario_activo = 'S' and r.rol_activo = 'S'
+       and r.rol_id in (1, 2, 9) and r.rol_tsede = 999;
     select producto_tcategoria, producto_tmarca into l_categoria, l_marca
       from wksp_wsdosrmtest.drm_tproducto where rownum = 1;
     comprobar(l_sede is not null and l_usuario is not null, 'No hay sede libre o usuario activo.');
+    select usuario_usuario into l_usuario_nombre from wksp_wsdosrmtest.drm_tusuario
+     where usuario_id = l_usuario;
+    apex_util.set_security_group_id(l_workspace);
+    apex_session.create_session(p_app_id => 107, p_page_id => 1, p_username => l_usuario_nombre);
+    l_sesion := true;
     savepoint fixture_etapa3;
 
     l_p1 := wksp_wsdosrmtest.drm_sproducto.nextval;
@@ -193,10 +206,15 @@ begin
     rollback to fixture_etapa3;
     select count(*) into l_count from wksp_wsdosrmtest.drm_tproducto where producto_id in (l_p1, l_p2);
     comprobar(l_count = 0, 'No se revirtieron los productos de prueba.');
+    apex_session.delete_session;
+    l_sesion := false;
     dbms_output.put_line('ETAPA3_FUNCIONAL_OK_REVERTIDA');
 exception
     when others then
         rollback;
+        if l_sesion then
+            apex_session.delete_session;
+        end if;
         raise;
 end;
 /

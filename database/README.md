@@ -189,9 +189,10 @@ de `DRM_QSOLICITUD` únicamente en ese esquema:
 - Los productos se procesan en orden y el índice único conserva una sola
   solicitud activa por sede. El paquete no confirma transacciones.
 
-**No utilizar operacionalmente ni desplegar.** Aún no hay autenticación,
-autorización por usuario/rol/sede, interfaz APEX ni bloqueo de ventas en el
-depósito. El usuario suministrado a la API no es una credencial. No se han
+**No utilizar operacionalmente ni desplegar.** La etapa 4 incorpora controles
+experimentales de usuario, rol y sede a la API, pero aún no hay interfaz APEX
+para solicitudes ni aislamiento completo del rol de depósito en la
+aplicación. El usuario suministrado a la API no es una credencial. No se han
 corregido los procesos existentes de ventas y traslados: algunos comprueban
 disponibilidad sin bloquear la fila y pueden competir incorrectamente con este
 módulo. Es obligatoria su revisión y corrección, seguida de pruebas integradas,
@@ -222,3 +223,50 @@ interrumpe. Requiere dos sedes libres, conexión con privilegios de prueba,
 acceso a `V$SESSION` y `V$TRANSACTION`, y Python 3; no ejecutarla a la vez que
 otras pruebas sobre esas sedes. Las secuencias avanzan aun después de la
 limpieza. Estos tests no prueban concurrencia con los procesos preexistentes.
+
+## Etapa 4: seguridad experimental en base de datos
+
+En `WKSP_WSDOSRMTEST` se creó el rol activo `Administrador Sede Deposito`
+(identificador 19, sede 6), **sin asignarlo a usuarios permanentes**. El rol
+`Depositario` anterior no se modificó. No asignar el nuevo rol todavía: la
+aplicación 107 y las páginas compartidas aún no están aisladas para él.
+
+`DRM_QSEG_SOLICITUD` comprueba una sesión de la aplicación 107, su usuario
+APEX y que coincida con el usuario activo indicado a la API y con un rol
+activo. `DRM_QSOLICITUD` aplica además la matriz acordada:
+
+- Gestores/cajeros y supercajeros pueden crear, modificar, emitir y recibir
+  únicamente para su sede.
+- El administrador de depósito puede preparar, enviar y rechazar solicitudes.
+- Developer, Gerente y Sub Gerente pueden realizar ambas clases de operaciones
+  para cualquier sede.
+
+Estas comprobaciones son experimentales y no impiden que el propietario del
+esquema, u otra cuenta con privilegios directos sobre sus tablas, modifique
+datos. Las pruebas crean sesiones sintéticas mediante una API privilegiada:
+esto ejercita la autorización, pero **no verifica el inicio de sesión real**
+ni la seguridad de todas las páginas o procesos de APEX.
+
+El script `tests/etapa4_instalar.sql` ya se ejecutó en pruebas. Verifica la
+huella del cuerpo de etapa 3 y rechaza colisiones antes de crear el rol y los
+paquetes; los DDL implican confirmaciones. No repetirlo sobre la instalación
+existente sin revisar su estado.
+
+Para repetir las pruebas de autorización:
+
+```bash
+SQLCL_BIN=/ruta/absoluta/a/sql \
+DOSRUEDAS_TEST_DB_NAME=G7F19E205F7D93A_MYAPEXDEV \
+DOSRUEDAS_TEST_CONTAINER=G7F19E205F7D93A_MYAPEXDEV \
+DOSRUEDAS_TEST_CONNECTION=my_apex \
+bash database/tests/run-etapa4.sh
+```
+
+La prueba confirma temporalmente usuarios sintéticos sin credenciales y una
+solicitud, crea sesiones APEX de prueba y elimina los registros identificados.
+Comprueba los ocho roles de sede, los tres roles globales y los siete roles
+excluidos, incluido el `Depositario` anterior, además del nuevo administrador
+de depósito.
+Muestra la marca del fixture para una limpieza dirigida si se interrumpe.
+Las pruebas de etapa 3 ahora crean igualmente sesiones sintéticas y necesitan
+un usuario global activo de pruebas; no certifican la autenticación real.

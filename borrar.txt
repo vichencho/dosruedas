@@ -1,3 +1,4 @@
-No completé la implementación. La reserva de inventario debe coordinarse con ventas y traslados existentes; además, el cálculo de sede no reconoce todavía el nuevo rol. No sería seguro entregar el flujo sin resolver y probar esas interacciones.
-
-No modifiqué archivos ni ejecuté DDL o cambios funcionales en la base. Validé la exportación APEX actual: pasó con advertencias preexistentes. Las consultas de inspección pueden haber quedado en la bitácora de SQLcl.
+La API que preparaste para las solicitudes, quedarán para tal fin, ya que el control de componentes previo se define con los Authorization Scheme definidos en los shared components, también se aplican servers conditions y client conditions para atomizar sobre elementos de páginas, de tal manera que, amenos que coliden en algún punto, deben manejarse con sus respectivos ámbitos de acción. En el caso de la página, ya establecí el atributo 
+Security -> Authorization Scheme en 'drm_rol_subgerente', y si fala por definir en algunas páginas, se postergará como otro requerimiento.
+La página 18 también se configura en el builder, ya que en cuanto a autorizaciones y comportamiento de seguridad, tiene particularidades a nivel de items.
+aclaratoria; el usuario es 'prueba' no 'pruebas'.
