@@ -167,7 +167,7 @@ usando esa sede. Si se interrumpe abruptamente, inspeccionar la marca mostrada
 antes de limpiar exclusivamente el registro correspondiente. Las secuencias
 avanzan incluso tras revertir o limpiar los datos.
 
-## Etapa 3 experimental: reserva y transferencia
+## Etapa 3 experimental: reserva y transferencia (antecedente)
 
 Se creó `DEPOSITO` (sede 6, empresa 1 y sigla `DEP`) en
 `WKSP_WSDOSRMTEST`, junto con 2969 registros de inventario inicializados en
@@ -224,12 +224,14 @@ acceso a `V$SESSION` y `V$TRANSACTION`, y Python 3; no ejecutarla a la vez que
 otras pruebas sobre esas sedes. Las secuencias avanzan aun después de la
 limpieza. Estos tests no prueban concurrencia con los procesos preexistentes.
 
-## Etapa 4: seguridad experimental en base de datos
+## Etapa 4: seguridad experimental de solicitudes (antecedente)
 
 En `WKSP_WSDOSRMTEST` se creó el rol activo `Administrador Sede Deposito`
-(identificador 19, sede 6), **sin asignarlo a usuarios permanentes**. El rol
-`Depositario` anterior no se modificó. No asignar el nuevo rol todavía: la
-aplicación 107 y las páginas compartidas aún no están aisladas para él.
+(identificador 19, sede 6). El usuario de pruebas `pruebas` tiene asignado ese
+rol; el rol `Depositario` anterior no se modificó. La configuración de páginas
+y autorizaciones existentes se realiza manualmente en App Builder y sus
+validaciones pendientes se han postergado. No se ha certificado el aislamiento
+completo del rol en la aplicación.
 
 `DRM_QSEG_SOLICITUD` comprueba una sesión de la aplicación 107, su usuario
 APEX y que coincida con el usuario activo indicado a la API y con un rol
@@ -244,8 +246,17 @@ activo. `DRM_QSOLICITUD` aplica además la matriz acordada:
 Estas comprobaciones son experimentales y no impiden que el propietario del
 esquema, u otra cuenta con privilegios directos sobre sus tablas, modifique
 datos. Las pruebas crean sesiones sintéticas mediante una API privilegiada:
-esto ejercita la autorización, pero **no verifica el inicio de sesión real**
-ni la seguridad de todas las páginas o procesos de APEX.
+esto ejercita la autorización de la API, pero **no verifica el inicio de sesión
+real** ni la seguridad de todas las páginas o procesos de APEX. El usuario
+informó que probó manualmente el inicio de sesión, la gestión de inventario de
+depósito y el módulo de traslados existente con `pruebas`; esas pruebas no
+certifican por sí solas las rutas denegadas ni la concurrencia.
+
+La etapa 4 se cierra con el alcance acotado acordado para continuar la interfaz
+en pruebas. Quedan pendientes, como requerimiento posterior, la revisión de
+las páginas existentes y las pruebas negativas de acceso, incluida la
+prohibición de ventas directas desde depósito. Este cierre no autoriza el uso
+operativo ni sustituye las pruebas integradas de concurrencia.
 
 El script `tests/etapa4_instalar.sql` ya se ejecutó en pruebas. Verifica la
 huella del cuerpo de etapa 3 y rechaza colisiones antes de crear el rol y los
@@ -270,3 +281,64 @@ de depósito.
 Muestra la marca del fixture para una limpieza dirigida si se interrumpe.
 Las pruebas de etapa 3 ahora crean igualmente sesiones sintéticas y necesitan
 un usuario global activo de pruebas; no certifican la autenticación real.
+
+## Prototipo de orden de despacho
+
+El nuevo requerimiento sustituye funcionalmente la solicitud por una orden de
+despacho. En `WKSP_WSDOSRMTEST` se instalaron las tablas `DRM_TDESPACHO` y
+`DRM_TDESPACHODET`, sus secuencias, el índice de una orden activa por sede y
+la API `DRM_QDESPACHO`. Los objetos anteriores de solicitudes permanecen en
+pruebas y no se han borrado ni migrado. No deben utilizarse para el nuevo flujo.
+El script `tests/despacho_instalar.sql` ya se ejecutó; no repetirlo sobre los
+objetos existentes. Oracle confirma cada DDL implícitamente.
+
+Las columnas de referencias a sede, usuario, despacho y producto siguen los
+nombres `DESPACHO_TSEDE_*`, `DESPACHO_TUSUARIO_*`,
+`DESPACHODET_TDESPACHO` y `DESPACHODET_TPRODUCTO`. En la instalación anterior
+de pruebas se ejecutó `tests/despacho_renombrar_columnas.sql`, que conserva los
+datos, actualiza la API y verifica restricciones e índice. Comprueba el destino
+y la versión original del paquete y solo se aplica una vez. Si un DDL falla
+parcialmente, inspeccionar el esquema antes de cualquier reintento; Oracle no
+revierte automáticamente los DDL anteriores.
+
+- La orden pasa de `ABIERTA` a `DESPACHADA` y luego a `RECIBIDA`; existe como
+  máximo una orden activa por sede. Al recibir se crea otra `ABIERTA`.
+- Solo el administrador de depósito, rol 19, crea y modifica líneas, vacía y
+  despacha. Una línea se reserva al agregarla o aumentarla; al reducirla o
+  quitarla se libera la diferencia. Una línea en cero se elimina.
+- Quitar la última línea o vaciar la orden exige confirmación explícita. Si se
+  confirma, queda sin líneas, se liberan las reservas y conserva la cabecera
+  con estado `ABIERTA`, incluso si estaba `DESPACHADA`. La futura interfaz
+  debe mostrar la advertencia y no enviar la confirmación si se cancela.
+- Puede recibir el gestor/cajero o supercajero de la sede de destino, o un
+  gerente/subgerente para cualquier sede. El rol Developer no tiene permisos
+  operativos en este prototipo. Se corrige el despacho antes de recibirlo;
+  `RECIBIDA` no es editable.
+- La recepción comprueba la versión revisada de la orden, descuenta existencia
+  y reserva del depósito y acredita la sede en una transacción. Si la orden
+  cambió, exige revisarla nuevamente. La interfaz debe conservar la versión
+  mostrada al receptor hasta su confirmación; no debe sustituirla silenciosamente.
+  La API no ejecuta `COMMIT`.
+
+Para repetir las pruebas funcionales y de concurrencia:
+
+```bash
+SQLCL_BIN=/ruta/absoluta/a/sql \
+DOSRUEDAS_TEST_DB_NAME=G7F19E205F7D93A_MYAPEXDEV \
+DOSRUEDAS_TEST_CONTAINER=G7F19E205F7D93A_MYAPEXDEV \
+DOSRUEDAS_TEST_CONNECTION=my_apex \
+bash database/tests/run-despacho.sh
+```
+
+Requieren Python 3, acceso a `V$SESSION`, `V$TRANSACTION` y `V$LOCK`, y dos
+sedes sin orden activa. Crean usuarios y productos sintéticos identificados,
+confirman temporalmente el fixture y lo eliminan; las secuencias avanzan. Una
+interrupción puede exigir inspeccionar la marca mostrada antes de limpiar. Las
+sesiones APEX son sintéticas y no prueban autenticación real.
+
+**No utilizar operacionalmente ni desplegar.** Falta la interfaz APEX de
+despacho y su validación con usuarios autenticados. Las reservas usan
+`INVENT_ENTRASLADO`, compartido con procesos anteriores: la prueba concurrente
+solo cubre dos despachos nuevos. Sigue pendiente corregir y probar la
+concurrencia con ventas, traslados y otras ediciones de inventario, así como
+las validaciones aplazadas de las páginas existentes.
